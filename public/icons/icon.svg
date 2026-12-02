@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ingeniero Legal">
+  <rect width="512" height="512" rx="96" fill="#1E3A5F"/>
+  <path d="M104 112 L256 84 L408 112 L408 280 Q408 400 256 456 Q104 400 104 280 Z" fill="none" stroke="#DAEEE8" stroke-width="16" stroke-linejoin="round"/>
+  <g fill="#FFFFFF">
+    <circle cx="256" cy="158" r="14"/>
+    <rect x="160" y="184" width="192" height="14" rx="7"/>
+    <rect x="249" y="166" width="14" height="196"/>
+    <rect x="196" y="356" width="120" height="20" rx="6"/>
+    <path d="M138 282 A34 34 0 0 0 206 282 Z"/>
+    <path d="M306 282 A34 34 0 0 0 374 282 Z"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
+    <path d="M172 196 L140 282 M172 196 L204 282 M340 196 L308 282 M340 196 L372 282"/>
+  </g>
+</svg>

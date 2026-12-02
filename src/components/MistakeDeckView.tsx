@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAudio } from '../hooks/useAudio';
 import { Award, Layers, PlayCircle, Repeat } from 'lucide-react';
 import { MASTERY_REQUIRED_STREAK, type SessionOptions } from '../engine';
 import { UNITS_BY_ID } from '../data';
@@ -31,7 +32,11 @@ export function MistakeDeckView({ profile, pending, onToggleFirstMidterm, onStar
     ({ question }) => (unitFilter === 'all' || question.unitId === unitFilter) && (!filterOn || question.isFirstMidterm),
   );
 
-  const start = () => onStart(unitFilter === 'all' ? { mode: 'mistake-review' } : { mode: 'mistake-review', unitId: unitFilter });
+  const { playClick } = useAudio();
+  const start = () => {
+    playClick();
+    onStart(unitFilter === 'all' ? { mode: 'mistake-review' } : { mode: 'mistake-review', unitId: unitFilter });
+  };
 
   return (
     <div className="space-y-5">

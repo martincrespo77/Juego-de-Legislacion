@@ -1,11 +1,12 @@
 import { StrictMode } from 'react';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { UNITS_BY_ID } from '../data';
 import { STORAGE_KEY, createInitialProfile, saveProfile } from '../engine';
 import { UNIT_IDS, type Difficulty, type Question } from '../types/game';
+import { AUDIO_STORAGE_KEY, DEFAULT_AUDIO_PREFERENCES } from '../audio/preferences';
 import { answerCurrent, currentQuestion, goNext, sessionTotal, storedProfile } from './gameDriver';
 
 /** Reglas de XP escritas a mano: el test no debe reutilizar la fórmula del motor que verifica. */
@@ -274,5 +275,79 @@ describe('Estudio, glosario y perfil', () => {
       URL.createObjectURL = originalCreate;
       URL.revokeObjectURL = originalRevoke;
     }
+  });
+});
+
+describe('Sonido y ambiente de estudio', () => {
+  const storedAudio = () => JSON.parse(localStorage.getItem(AUDIO_STORAGE_KEY) ?? 'null') as unknown;
+
+  it('el header muestra los botones de Efectos y Música con aria-pressed y los persiste', async () => {
+    const { user, unmount } = renderApp();
+    const sound = screen.getByRole('group', { name: 'Sonido' });
+    const sfx = within(sound).getByRole('button', { name: 'Efectos de sonido' });
+    const music = within(sound).getByRole('button', { name: 'Música de fondo' });
+    expect(sfx).toHaveAttribute('aria-pressed', 'true');
+    expect(music).toHaveAttribute('aria-pressed', 'true');
+    // Sin beforeinstallprompt no se ofrece instalar.
+    expect(screen.queryByRole('button', { name: /Instalar app/ })).not.toBeInTheDocument();
+
+    await user.click(sfx);
+    await user.click(music);
+    expect(sfx).toHaveAttribute('aria-pressed', 'false');
+    expect(music).toHaveAttribute('aria-pressed', 'false');
+    // El foco se conserva en el botón (no se remonta).
+    expect(music).toHaveFocus();
+    expect(storedAudio()).toEqual({ ...DEFAULT_AUDIO_PREFERENCES, sfxEnabled: false, musicEnabled: false });
+
+    unmount();
+    renderApp();
+    expect(screen.getByRole('button', { name: 'Efectos de sonido' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Música de fondo' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('Perfil ofrece switches y volúmenes sincronizados con el header', async () => {
+    const { user } = renderApp();
+    await goToTab(user, /Perfil/);
+    const card = screen.getByRole('region', { name: 'Sonido y ambiente de estudio' });
+    const sfxSwitch = within(card).getByRole('switch', { name: 'Efectos de sonido' });
+    const musicSwitch = within(card).getByRole('switch', { name: 'Música de fondo' });
+    const sfxVolume = within(card).getByRole('slider', { name: 'Volumen de efectos' });
+    const musicVolume = within(card).getByRole('slider', { name: 'Volumen ambiental' });
+    expect(sfxSwitch).toHaveAttribute('aria-checked', 'true');
+    expect(sfxVolume).toHaveValue('60');
+    expect(musicVolume).toHaveValue('35');
+    expect(musicVolume).toHaveAttribute('aria-valuetext', '35%');
+
+    await user.click(musicSwitch);
+    expect(musicSwitch).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByRole('button', { name: 'Música de fondo' })).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.change(musicVolume, { target: { value: '80' } });
+    fireEvent.change(sfxVolume, { target: { value: '25' } });
+    expect(musicVolume).toHaveValue('80');
+    expect(storedAudio()).toEqual({ sfxEnabled: true, musicEnabled: false, sfxVolume: 0.25, musicVolume: 0.8 });
+  });
+
+  it('preferencias de audio corruptas no rompen el render', () => {
+    localStorage.setItem(AUDIO_STORAGE_KEY, '{"sfxVolume": "alto"');
+    renderApp();
+    expect(screen.getByRole('button', { name: 'Efectos de sonido' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('ofrece "Instalar app" cuando el navegador dispara beforeinstallprompt', async () => {
+    const { user } = renderApp();
+    const prompt = vi.fn(() => Promise.resolve());
+    const event = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+      prompt,
+      userChoice: Promise.resolve({ outcome: 'accepted' as const }),
+    });
+    act(() => {
+      window.dispatchEvent(event);
+    });
+    expect(event.defaultPrevented).toBe(true);
+    const install = await screen.findByRole('button', { name: /Instalar app/ });
+    await user.click(install);
+    expect(prompt).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole('button', { name: /Instalar app/ })).not.toBeInTheDocument());
   });
 });

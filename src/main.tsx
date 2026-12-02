@@ -13,3 +13,11 @@ createRoot(container).render(
     <App />
   </StrictMode>,
 );
+
+// Service Worker (PWA offline): sólo en el build de producción y si el navegador lo soporta.
+// En HTTP no seguro (p. ej. http://100.x.y.z por Tailscale) el navegador no lo expone y se omite sin error.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && window.isSecureContext) {
+  import('virtual:pwa-register')
+    .then(({ registerSW }) => registerSW({ immediate: true }))
+    .catch(() => undefined);
+}

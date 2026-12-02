@@ -5,6 +5,7 @@ import { UNIT_IDS, type UnitId } from '../types/game';
 import { BRANCH_THEME } from '../ui/theme';
 import { cx, stripDecorations } from '../ui/format';
 import { BranchBadge, Button, Card, FirstMidtermBadge, Segmented } from './ui/primitives';
+import { useAudio } from '../hooks/useAudio';
 
 const UNIT_OPTIONS = UNIT_IDS.map((id) => ({ value: id, label: id }));
 
@@ -15,6 +16,7 @@ interface StudyGuideViewProps {
 }
 
 export function StudyGuideView({ unitId, onSelectUnit, onPractice }: StudyGuideViewProps) {
+  const { playClick } = useAudio();
   const unit = UNITS_BY_ID[unitId];
   const theme = BRANCH_THEME[unit.branch];
 
@@ -26,7 +28,13 @@ export function StudyGuideView({ unitId, onSelectUnit, onPractice }: StudyGuideV
             <Presentation aria-hidden="true" className="h-6 w-6 text-inst" />
             Pizarrón y Guía Oral
           </h2>
-          <Button onClick={() => onPractice(unitId)} icon={<Play aria-hidden="true" className="h-4 w-4" />}>
+          <Button
+            onClick={() => {
+              playClick();
+              onPractice(unitId);
+            }}
+            icon={<Play aria-hidden="true" className="h-4 w-4" />}
+          >
             Practicar esta unidad (10 preguntas)
           </Button>
         </div>
@@ -103,6 +111,7 @@ export function StudyGuideView({ unitId, onSelectUnit, onPractice }: StudyGuideV
 
 function ProfessorQuestionItem({ id, question, answer }: { readonly id: string; readonly question: string; readonly answer: string }) {
   const [open, setOpen] = useState(false);
+  const { playClick } = useAudio();
   const panelId = `${id}-answer`;
   return (
     <li className="rounded-xl border border-line bg-card">
@@ -111,7 +120,10 @@ function ProfessorQuestionItem({ id, question, answer }: { readonly id: string; 
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => {
+            playClick();
+            setOpen((v) => !v);
+          }}
           className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl p-3 text-left font-semibold text-ink hover:bg-surface"
         >
           <span>{question}</span>

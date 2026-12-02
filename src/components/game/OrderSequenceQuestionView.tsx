@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, CheckCircle2, ListOrdered, X } from 'lucide-react';
 import type { OrderSequenceQuestion } from '../../types/game';
+import { useAudio } from '../../hooks/useAudio';
 import { cx } from '../../ui/format';
 import { Button } from '../ui/primitives';
 import { PromptText, type QuestionViewProps } from './shared';
@@ -17,6 +18,7 @@ export function OrderSequenceQuestionView({ question, displayOrder, record, onSu
   const [order, setOrder] = useState<readonly number[]>(() => [...displayOrder]);
   const [pendingFocus, setPendingFocus] = useState<{ readonly canonical: number; readonly direction: Direction } | null>(null);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
+  const { playSelect } = useAudio();
   const answered = record !== undefined;
   const matched = record?.evaluation.matchedPositions;
   const answeredItems = record?.answer.type === 'order-sequence' ? record.answer.orderedItems : undefined;
@@ -39,6 +41,7 @@ export function OrderSequenceQuestionView({ question, displayOrder, record, onSu
     const a = next[position] as number;
     next[position] = next[target] as number;
     next[target] = a;
+    playSelect();
     setOrder(next);
     setPendingFocus({ canonical: a, direction });
   };

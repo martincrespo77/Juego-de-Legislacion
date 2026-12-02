@@ -3,6 +3,7 @@ import { Star } from 'lucide-react';
 import type { LawBranch, Stars } from '../../types/game';
 import { BRANCH_THEME } from '../../ui/theme';
 import { cx } from '../../ui/format';
+import { useAudio } from '../../hooks/useAudio';
 
 // ---------------------------------------------------------------------------
 // Button
@@ -119,6 +120,7 @@ interface SwitchProps {
 
 export function Switch({ checked, onChange, label, description }: SwitchProps) {
   const id = useId();
+  const { playClick } = useAudio();
   const descriptionId = `${id}-desc`;
   return (
     <div className="flex items-start gap-3">
@@ -129,7 +131,10 @@ export function Switch({ checked, onChange, label, description }: SwitchProps) {
         aria-checked={checked}
         aria-label={label}
         aria-describedby={description ? descriptionId : undefined}
-        onClick={() => onChange(!checked)}
+        onClick={() => {
+          onChange(!checked);
+          playClick();
+        }}
         className={cx(
           'relative mt-0.5 inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border-2 motion-safe:transition-colors',
           checked ? 'border-parcial bg-parcial' : 'border-[#64748B] bg-surface',
@@ -169,6 +174,7 @@ interface SegmentedProps<T extends string> {
 }
 
 export function Segmented<T extends string>({ label, options, value, onChange }: SegmentedProps<T>) {
+  const { playClick } = useAudio();
   return (
     <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
       {options.map((option) => (
@@ -176,7 +182,10 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
           key={option.value}
           type="button"
           aria-pressed={option.value === value}
-          onClick={() => onChange(option.value)}
+          onClick={() => {
+            playClick();
+            onChange(option.value);
+          }}
           className={cx(
             'min-h-9 cursor-pointer rounded-lg border px-3 py-1.5 text-sm font-semibold motion-safe:transition-colors',
             option.value === value ? 'border-inst bg-inst text-white' : 'border-line bg-card text-ink hover:bg-surface',

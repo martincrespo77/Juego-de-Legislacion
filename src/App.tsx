@@ -14,6 +14,8 @@ import type { Question, UnitId } from './types/game';
 import type { ActiveSession, AnswerRecord, SessionResult, TabId } from './app/session';
 import { pendingMistakes } from './app/deck';
 import { useProfileStore } from './hooks/useProfileStore';
+import { useAudio } from './hooks/useAudio';
+import { AudioProvider } from './audio/AudioProvider';
 import { HeaderHud } from './components/HeaderHud';
 import { CampaignDashboard } from './components/CampaignDashboard';
 import { GameArena } from './components/game/GameArena';
@@ -30,7 +32,16 @@ type Screen =
   | { readonly kind: 'summary'; readonly result: SessionResult };
 
 export default function App() {
+  return (
+    <AudioProvider>
+      <AppShell />
+    </AudioProvider>
+  );
+}
+
+function AppShell() {
   const { profile, read, commit } = useProfileStore();
+  const { playFanfare } = useAudio();
   const [screen, setScreen] = useState<Screen>({ kind: 'tab', tab: 'campaign' });
   const [studyUnit, setStudyUnit] = useState<UnitId>('U1');
   const [notice, setNotice] = useState<string | null>(null);
@@ -84,6 +95,10 @@ export default function App() {
       const before = read();
       const finalize = finalizeSession(before, summary);
       commit(finalize.profile);
+      const rankBefore = getPlayerRank(before.xp);
+      const rankAfter = getPlayerRank(finalize.profile.xp);
+      // Cierre con estrellas o ascenso de rango: fanfarria breve.
+      if (finalize.stars >= 1 || rankAfter.current.title !== rankBefore.current.title) playFanfare();
       setScreen({
         kind: 'summary',
         result: {
@@ -91,13 +106,13 @@ export default function App() {
           records,
           summary,
           finalize,
-          rankBefore: getPlayerRank(before.xp),
-          rankAfter: getPlayerRank(finalize.profile.xp),
+          rankBefore,
+          rankAfter,
         },
       });
       window.scrollTo?.({ top: 0 });
     },
-    [read, commit],
+    [read, commit, playFanfare],
   );
 
   const toggleFirstMidterm = useCallback((next: boolean) => commit({ ...read(), onlyFirstMidtermFilter: next }), [read, commit]);

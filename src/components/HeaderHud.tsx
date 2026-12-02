@@ -1,7 +1,23 @@
-import { BookMarked, Flame, Layers, Map as MapIcon, Presentation, Scale, Sparkles, UserRound, type LucideIcon } from 'lucide-react';
+import {
+  BookMarked,
+  Download,
+  Flame,
+  Layers,
+  Map as MapIcon,
+  Music,
+  Presentation,
+  Scale,
+  Sparkles,
+  UserRound,
+  Volume2,
+  VolumeX,
+  type LucideIcon,
+} from 'lucide-react';
 import { getPlayerRank } from '../engine';
 import type { PlayerProfile } from '../types/game';
 import type { TabId } from '../app/session';
+import { useAudio } from '../hooks/useAudio';
+import { useInstallPrompt } from '../hooks/useInstallPrompt';
 import { cx, formatNumber } from '../ui/format';
 
 interface TabDef {
@@ -18,6 +34,11 @@ export const TABS: readonly TabDef[] = [
   { id: 'profile', label: 'Perfil', icon: UserRound },
 ];
 
+const HUD_ICON_BUTTON =
+  'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-2.5 motion-safe:transition-colors';
+const HUD_ON = 'border-inst bg-inst-soft text-inst hover:bg-surface';
+const HUD_OFF = 'border-line bg-card text-muted hover:text-ink';
+
 interface HeaderHudProps {
   readonly profile: PlayerProfile;
   readonly pendingMistakes: number;
@@ -30,6 +51,7 @@ interface HeaderHudProps {
 export function HeaderHud({ profile, pendingMistakes, activeTab, gameInProgress, onNavigate }: HeaderHudProps) {
   const rank = getPlayerRank(profile.xp);
   const progress = Math.round(rank.progressPercent);
+  const { playClick } = useAudio();
 
   return (
     <header className="border-b border-line bg-card shadow-card">
@@ -42,6 +64,7 @@ export function HeaderHud({ profile, pendingMistakes, activeTab, gameInProgress,
             <h1 className="text-lg font-extrabold leading-tight text-ink sm:text-xl">Ingeniero Legal · FIE 5.º Año</h1>
             <p className="text-sm text-muted">Legislación · Derecho aplicado a la ingeniería</p>
           </div>
+          <HudAudioControls />
         </div>
 
         <dl className="grid grid-cols-3 gap-2 text-sm sm:flex sm:items-center sm:gap-5" aria-label="Progreso del jugador">
@@ -95,7 +118,10 @@ export function HeaderHud({ profile, pendingMistakes, activeTab, gameInProgress,
                 <button
                   type="button"
                   aria-current={active ? 'page' : undefined}
-                  onClick={() => onNavigate(id)}
+                  onClick={() => {
+                    playClick();
+                    onNavigate(id);
+                  }}
                   title={gameInProgress ? 'Hay una partida en curso: se pedirá confirmación' : undefined}
                   className={cx(
                     'flex min-h-12 cursor-pointer items-center gap-2 border-b-[3px] px-3 py-2 text-sm font-semibold motion-safe:transition-colors sm:px-2 lg:px-3',
@@ -123,5 +149,52 @@ export function HeaderHud({ profile, pendingMistakes, activeTab, gameInProgress,
         </ul>
       </nav>
     </header>
+  );
+}
+
+/** Controles compactos de sonido y, si el navegador lo ofrece, "Instalar app". */
+function HudAudioControls() {
+  const { prefs, toggleSfx, toggleMusic, playClick } = useAudio();
+  const { canInstall, promptInstall } = useInstallPrompt();
+  const SfxIcon = prefs.sfxEnabled ? Volume2 : VolumeX;
+  return (
+    <div role="group" aria-label="Sonido" className="ml-auto flex shrink-0 items-center gap-1.5 pl-2">
+      <button
+        type="button"
+        aria-pressed={prefs.sfxEnabled}
+        aria-label="Efectos de sonido"
+        title={prefs.sfxEnabled ? 'Efectos de sonido: activados' : 'Efectos de sonido: silenciados'}
+        onClick={() => {
+          toggleSfx();
+          // Confirmación audible sólo al activar (el motor ya tiene las preferencias nuevas).
+          playClick();
+        }}
+        className={cx(HUD_ICON_BUTTON, prefs.sfxEnabled ? HUD_ON : HUD_OFF)}
+      >
+        <SfxIcon aria-hidden="true" className="h-5 w-5" />
+        <span className="hidden text-xs font-semibold sm:inline">Efectos</span>
+      </button>
+      <button
+        type="button"
+        aria-pressed={prefs.musicEnabled}
+        aria-label="Música de fondo"
+        title={prefs.musicEnabled ? 'Música de fondo: activada' : 'Música de fondo: silenciada'}
+        onClick={toggleMusic}
+        className={cx(HUD_ICON_BUTTON, prefs.musicEnabled ? HUD_ON : cx(HUD_OFF, 'line-through'))}
+      >
+        <Music aria-hidden="true" className={cx('h-5 w-5', !prefs.musicEnabled && 'opacity-50')} />
+        <span className="hidden text-xs font-semibold sm:inline">Música</span>
+      </button>
+      {canInstall && (
+        <button
+          type="button"
+          onClick={() => void promptInstall()}
+          className={cx(HUD_ICON_BUTTON, 'border-inst bg-inst text-white hover:bg-[#162c49]')}
+        >
+          <Download aria-hidden="true" className="h-5 w-5" />
+          <span className="text-xs font-semibold">Instalar app</span>
+        </button>
+      )}
+    </div>
   );
 }

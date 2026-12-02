@@ -1,10 +1,11 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
-import { AlertTriangle, CheckCircle2, Download, RotateCcw, Upload, UserRound, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Download, Headphones, RotateCcw, Upload, UserRound, XCircle } from 'lucide-react';
 import { MAX_IMPORT_CHARS, calculateAccuracy, createInitialProfile, exportProfileJson, getPlayerRank, importProfileJson } from '../engine';
 import { QUESTIONS_BY_UNIT, UNITS_METADATA } from '../data';
 import type { PlayerProfile } from '../types/game';
 import { cx, formatNumber, formatPercent, stripDecorations } from '../ui/format';
-import { Button, Card, StarRating } from './ui/primitives';
+import { useAudio } from '../hooks/useAudio';
+import { Button, Card, StarRating, Switch } from './ui/primitives';
 
 type Feedback = { readonly kind: 'ok' | 'error'; readonly text: string } | null;
 
@@ -162,6 +163,8 @@ export function ProfileView({ profile, pendingCount, onReplaceProfile }: Profile
         </div>
       </Card>
 
+      <AudioSettingsCard />
+
       <Card aria-labelledby="backup-title" className="space-y-4">
         <h3 id="backup-title" className="text-lg font-bold text-ink">
           Respaldo del progreso
@@ -265,6 +268,84 @@ function Stat({ label, value, testId, wide = false }: { readonly label: string; 
       <dd className="mt-1 font-mono text-lg font-semibold text-ink" data-testid={testId}>
         {value}
       </dd>
+    </div>
+  );
+}
+
+/** Sección "Sonido y ambiente de estudio": switches y volúmenes, aplicados en caliente. */
+function AudioSettingsCard() {
+  const { prefs, toggleSfx, toggleMusic, setSfxVolume, setMusicVolume, playSelect } = useAudio();
+  return (
+    <Card aria-labelledby="audio-title" className="space-y-4">
+      <h3 id="audio-title" className="flex items-center gap-2 text-lg font-bold text-ink">
+        <Headphones aria-hidden="true" className="h-5 w-5 text-inst" />
+        Sonido y ambiente de estudio
+      </h3>
+      <p className="text-sm text-muted">
+        Todo el sonido se sintetiza en el navegador y funciona sin conexión. La música arranca con tu primera interacción y se
+        pausa sola cuando la pestaña queda en segundo plano.
+      </p>
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="space-y-3 rounded-xl bg-surface p-4">
+          <Switch
+            checked={prefs.sfxEnabled}
+            onChange={toggleSfx}
+            label="Efectos de sonido"
+            description="Clics suaves, acierto, error y fanfarria al completar."
+          />
+          <VolumeSlider label="Volumen de efectos" value={prefs.sfxVolume} onChange={setSfxVolume} onCommit={playSelect} />
+        </div>
+        <div className="space-y-3 rounded-xl bg-surface p-4">
+          <Switch
+            checked={prefs.musicEnabled}
+            onChange={toggleMusic}
+            label="Música de fondo"
+            description="Pad cálido tipo lo-fi a 68 BPM, pensado para acompañar la lectura."
+          />
+          <VolumeSlider label="Volumen ambiental" value={prefs.musicVolume} onChange={setMusicVolume} />
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function VolumeSlider({
+  label,
+  value,
+  onChange,
+  onCommit,
+}: {
+  readonly label: string;
+  readonly value: number;
+  readonly onChange: (volume: number) => void;
+  /** Se invoca al soltar el control (vista previa audible). */
+  readonly onCommit?: () => void;
+}) {
+  const id = useId();
+  const percent = Math.round(value * 100);
+  return (
+    <div className="space-y-1">
+      <div className="flex items-center justify-between text-sm">
+        <label htmlFor={id} className="font-semibold text-ink">
+          {label}
+        </label>
+        <span className="font-mono text-muted" aria-hidden="true">
+          {percent}%
+        </span>
+      </div>
+      <input
+        id={id}
+        type="range"
+        min={0}
+        max={100}
+        step={5}
+        value={percent}
+        aria-valuetext={`${percent}%`}
+        onChange={(e) => onChange(Number(e.target.value) / 100)}
+        onPointerUp={onCommit}
+        onKeyUp={onCommit}
+        className="h-11 w-full cursor-pointer accent-[#1E3A5F]"
+      />
     </div>
   );
 }

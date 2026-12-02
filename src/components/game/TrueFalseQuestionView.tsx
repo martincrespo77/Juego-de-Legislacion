@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, CheckCircle2, X } from 'lucide-react';
 import type { JustificationIndex, TrueFalseQuestion } from '../../types/game';
+import { useAudio } from '../../hooks/useAudio';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { cx } from '../../ui/format';
 import { Button } from '../ui/primitives';
@@ -22,6 +23,15 @@ export function TrueFalseQuestionView({ question, displayOrder, record, onSubmit
   const answered = record !== undefined;
   const answer = record?.answer.type === 'true-false' ? record.answer : undefined;
   const ready = truth !== null && justificationPosition !== null;
+  const { playSelect } = useAudio();
+  const chooseTruth = (value: boolean) => {
+    playSelect();
+    setTruth(value);
+  };
+  const chooseJustification = (position: number) => {
+    playSelect();
+    setJustificationPosition(position);
+  };
 
   const confirm = () => {
     if (answered || truth === null || justificationPosition === null) return;
@@ -33,12 +43,12 @@ export function TrueFalseQuestionView({ question, displayOrder, record, onSubmit
   useKeyboardShortcuts((key) => {
     if (answered) return false;
     if (key === 'v' || key === 'f') {
-      setTruth(key === 'v');
+      chooseTruth(key === 'v');
       return true;
     }
     const n = Number(key);
     if (Number.isInteger(n) && n >= 1 && n <= displayOrder.length) {
-      setJustificationPosition(n - 1);
+      chooseJustification(n - 1);
       return true;
     }
     if (key === 'enter' && ready) {
@@ -69,7 +79,7 @@ export function TrueFalseQuestionView({ question, displayOrder, record, onSubmit
                 type="button"
                 aria-pressed={chosen}
                 disabled={answered}
-                onClick={() => setTruth(choice.value)}
+                onClick={() => chooseTruth(choice.value)}
                 className={cx(
                   'flex min-h-14 cursor-pointer flex-col items-center justify-center rounded-xl border-2 px-3 py-3 text-lg font-bold motion-safe:transition-colors',
                   'disabled:cursor-default',
@@ -110,7 +120,7 @@ export function TrueFalseQuestionView({ question, displayOrder, record, onSubmit
                 text={question.justifications[canonical] ?? ''}
                 pressed={isChosen}
                 disabled={answered}
-                onSelect={() => setJustificationPosition(position)}
+                onSelect={() => chooseJustification(position)}
                 state={resolveOptionState({
                   answered,
                   isChosen,

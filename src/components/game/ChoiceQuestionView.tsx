@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import type { CaseStudyQuestion, MultipleChoiceQuestion, OptionIndex } from '../../types/game';
 import type { UserAnswer } from '../../engine';
+import { useAudio } from '../../hooks/useAudio';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { Button } from '../ui/primitives';
 import { OptionButton, PromptText, resolveOptionState, type QuestionViewProps } from './shared';
@@ -29,6 +30,11 @@ export function ChoiceQuestionView({ question, displayOrder, record, onSubmit }:
   const [selectedPosition, setSelectedPosition] = useState<number | null>(null);
   const answered = record !== undefined;
   const chosenCanonical = answeredCanonical(record);
+  const { playSelect } = useAudio();
+  const choose = (position: number) => {
+    playSelect();
+    setSelectedPosition(position);
+  };
 
   const confirm = () => {
     if (answered || selectedPosition === null) return;
@@ -41,7 +47,7 @@ export function ChoiceQuestionView({ question, displayOrder, record, onSubmit }:
     if (answered) return false;
     const n = Number(key);
     if (Number.isInteger(n) && n >= 1 && n <= displayOrder.length) {
-      setSelectedPosition(n - 1);
+      choose(n - 1);
       return true;
     }
     if (key === 'enter' && selectedPosition !== null) {
@@ -64,7 +70,7 @@ export function ChoiceQuestionView({ question, displayOrder, record, onSubmit }:
               text={question.options[canonical] ?? ''}
               pressed={isChosen}
               disabled={answered}
-              onSelect={() => setSelectedPosition(position)}
+              onSelect={() => choose(position)}
               state={resolveOptionState({ answered, isChosen, isCorrectOption: canonical === question.correctIndex })}
             />
           );

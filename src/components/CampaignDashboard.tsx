@@ -12,6 +12,7 @@ import type { PlayerProfile, UnitId, UnitMetadata } from '../types/game';
 import { countPendingByUnit, type PendingMistake } from '../app/deck';
 import { BRANCH_THEME } from '../ui/theme';
 import { cx, formatPercent, stripDecorations } from '../ui/format';
+import { useAudio } from '../hooks/useAudio';
 import { BranchBadge, Button, Card, FirstMidtermBadge, StarRating, Switch } from './ui/primitives';
 
 interface CampaignDashboardProps {
@@ -47,7 +48,16 @@ const SIMULATIONS: readonly QuickAction[] = [
   },
 ];
 
-export function CampaignDashboard({ profile, pending, onToggleFirstMidterm, onStart, onOpenStudy }: CampaignDashboardProps) {
+export function CampaignDashboard({ profile, pending, onToggleFirstMidterm, onStart: startSession, onOpenStudy: openStudy }: CampaignDashboardProps) {
+  const { playClick } = useAudio();
+  const onStart = (options: SessionOptions) => {
+    playClick();
+    startSession(options);
+  };
+  const onOpenStudy = (unitId: UnitId) => {
+    playClick();
+    openStudy(unitId);
+  };
   const filterOn = profile.onlyFirstMidtermFilter;
 
   /** Preguntas aplicables por unidad según el filtro (misma regla que el motor). */
@@ -140,7 +150,10 @@ export function CampaignDashboard({ profile, pending, onToggleFirstMidterm, onSt
                 pendingCount={countPendingByUnit(pending, unit.id)}
                 onStart={onStart}
                 onOpenStudy={onOpenStudy}
-                onDisableFilter={() => onToggleFirstMidterm(false)}
+                onDisableFilter={() => {
+                  playClick();
+                  onToggleFirstMidterm(false);
+                }}
               />
             </li>
           ))}

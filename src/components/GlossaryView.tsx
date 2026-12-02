@@ -5,6 +5,7 @@ import { UNIT_IDS, type UnitId } from '../types/game';
 import { BRANCH_THEME } from '../ui/theme';
 import { cx, normalizeForSearch } from '../ui/format';
 import { Card } from './ui/primitives';
+import { useAudio } from '../hooks/useAudio';
 
 type UnitFilter = 'all' | UnitId;
 
@@ -16,6 +17,7 @@ const SEARCH_INDEX = GLOSSARY_ITEMS.map((item) => ({
 export function GlossaryView() {
   const [query, setQuery] = useState('');
   const [unitFilter, setUnitFilter] = useState<UnitFilter>('all');
+  const { playClick } = useAudio();
   const deferredQuery = useDeferredValue(query);
   const searchId = useId();
   const unitId = useId();
@@ -59,7 +61,10 @@ export function GlossaryView() {
             <select
               id={unitId}
               value={unitFilter}
-              onChange={(e) => setUnitFilter(e.target.value as UnitFilter)}
+              onChange={(e) => {
+                playClick();
+                setUnitFilter(e.target.value as UnitFilter);
+              }}
               className="min-h-11 w-full rounded-lg border border-line bg-card px-3 py-2 text-ink"
             >
               <option value="all">Todas</option>

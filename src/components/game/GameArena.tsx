@@ -15,6 +15,7 @@ import {
 import { UNITS_BY_ID } from '../../data';
 import type { Question } from '../../types/game';
 import { describeSession, sessionUnit, type ActiveSession, type AnswerRecord } from '../../app/session';
+import { useAudio } from '../../hooks/useAudio';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { cx } from '../../ui/format';
 import { BRANCH_THEME } from '../../ui/theme';
@@ -91,6 +92,7 @@ export function GameArena({ session, onAnswer, onComplete, onExit }: GameArenaPr
   const answeredRef = useRef(new Set<number>());
   const completedRef = useRef(false);
   const questionRef = useRef<HTMLElement>(null);
+  const { playClick, playCorrect, playWrong, playFanfare } = useAudio();
 
   // Al avanzar, el foco pasa a la nueva pregunta (el panel anterior desaparece).
   useEffect(() => {
@@ -120,6 +122,10 @@ export function GameArena({ session, onAnswer, onComplete, onExit }: GameArenaPr
         }
       : { base: 0, streak: 0, review: 0, total: 0 };
     const outcome = onAnswer(question, isCorrect);
+    // Graduar una pregunta del Mazo de Errores merece la fanfarria (reemplaza al acorde de acierto).
+    if (outcome.masteredNow) playFanfare();
+    else if (isCorrect) playCorrect();
+    else playWrong();
     const entry = getMistakeEntry(outcome.profile.mistakeDeck, question.id);
     const nextStreak = isCorrect ? streak + 1 : 0;
     setRecords((prev) => [
@@ -141,6 +147,7 @@ export function GameArena({ session, onAnswer, onComplete, onExit }: GameArenaPr
   const next = () => {
     if (!record) return;
     if (!isLast) {
+      playClick();
       setIndex((i) => i + 1);
       return;
     }
