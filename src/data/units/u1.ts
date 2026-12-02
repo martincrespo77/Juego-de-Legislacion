@@ -1,0 +1,436 @@
+import type { Question, UnitMetadata } from '../../types/game';
+import { createUnitQuestionFactory } from '../builders';
+
+export const unitU1: UnitMetadata = {
+  id: 'U1',
+  number: 1,
+  title: 'El Derecho, el Estado y sus fuentes',
+  subtitle: 'Derecho, Estado, fuentes, ramas y orden público ★',
+  branch: 'base',
+  isFirstMidtermUnit: true,
+  summary:
+    'Qué es el Derecho (conducta humana, no sólo la ley), quién lo crea (el Estado, que no es lo mismo que la Nación ni que el gobierno), de dónde nacen las normas (fuentes) y cómo se ordenan (ramas y pirámide normativa). Es el vocabulario base de todo el curso.',
+  keyPoints: [
+    'El Derecho estudia la conducta humana en sociedad y se apoya en tres pilares: realidad, normas y principios.',
+    'Definición por causas: material (conducta humana), formal (justicia), eficiente (ley) y final (bien común).',
+    'Estado = población + territorio + poder + gobierno; la Nación es sociológica y puede no tener Estado (kurdos).',
+    'Orden público (art. 12 CCyCN): normas que las partes no pueden dejar sin efecto por contrato.',
+    'Fuentes: la ley obliga; la costumbre y la jurisprudencia reiterada (fallo «Rivademar») influyen; la doctrina orienta.',
+    'Ramas: público (subordinación) y privado (coordinación); para la cátedra el Derecho laboral es privado con normas de orden público.',
+    'La ley nace por iniciativa, sanción de ambas cámaras, promulgación y publicación en el Boletín Oficial; rige la supremacía del art. 31 CN.',
+  ],
+  chalkboard: [
+    {
+      title: '1. Definición',
+      bullets: [
+        'DERECHO = estudia la conducta humana; no es sólo la ley',
+        'Pilares: realidad · normas · principios',
+        '4 causas: material, formal, eficiente, final',
+        'Ulpiano: honeste vivere · alterum non laedere · suum cuique tribuere',
+      ],
+    },
+    {
+      title: '2. Clasificación',
+      bullets: [
+        'Estado ≠ Nación ≠ gobierno',
+        'Fuentes { ley → obliga · costumbre · jurisprudencia · doctrina → orienta }',
+        'Ramas { Público: Const., Admin., Penal, Procesal, Tributario } { Privado: Civil, Comercial, Laboral, Int. privado }',
+        'Pirámide: CN y tratados DDHH → tratados → leyes → decretos → resoluciones',
+      ],
+    },
+    {
+      title: '3. Ejemplo de ingeniería y relación',
+      bullets: [
+        'Constructora: compra hierro (privado), licita con Vialidad (administrativo), contrata obreros (laboral), paga impuestos (tributario)',
+        'Renuncia a vacaciones por un bono = nula por orden público',
+        '→ U2: las personas actúan dentro de este marco',
+      ],
+    },
+  ],
+  professorQuestions: [
+    {
+      question: '¿Cuáles son los pilares del Derecho?',
+      answer:
+        'Según la clase, tres: realidad, normas y principios. Si piden más, la definición por causas: material (conducta humana), formal (justicia), eficiente (ley) y final (bien común).',
+    },
+    {
+      question: '¿Qué diferencia hay entre Estado y Nación?',
+      answer:
+        'El Estado es una organización jurídico-política (población, territorio, poder y gobierno) y es persona jurídica pública. La Nación es una comunidad sociológica unida por historia, lengua y cultura; puede no tener Estado, como el pueblo kurdo.',
+    },
+    {
+      question: '¿Estado y gobierno son lo mismo?',
+      answer: 'No. El gobierno es uno de los elementos del Estado: los órganos que ejercen el poder. Los gobiernos cambian; el Estado permanece.',
+    },
+    {
+      question: '¿Qué es la ley en sentido amplio y en sentido estricto?',
+      answer: 'En sentido amplio, toda norma jurídica. En sentido estricto, la norma sancionada por el Congreso y promulgada por el Poder Ejecutivo.',
+    },
+    {
+      question: '¿Qué es el orden jurídico? ¿Y el orden público?',
+      answer:
+        'Orden jurídico: el conjunto de normas vigentes en un lugar y tiempo. Orden público: las condiciones fundamentales de la vida social, que no pueden alterarse por la voluntad de las partes ni por una ley extranjera (art. 12 CCyCN).',
+    },
+    {
+      question: '¿Qué diferencia hay entre una ley y una sentencia?',
+      answer: 'La ley es general y obliga a todos. La sentencia resuelve un caso y obliga a las partes de ese juicio; para usarla en otro caso hay que invocarla en una nueva demanda.',
+    },
+  ],
+};
+
+const { mc, tf, cs, os } = createUnitQuestionFactory('U1');
+
+export const questionsU1: readonly Question[] = [
+  mc({
+    id: 'u1-mc-01',
+    topic: 'Concepto de Derecho',
+    difficulty: 1,
+    firstMidterm: true,
+    prompt: 'Según la cátedra, ¿qué estudia el Derecho?',
+    answer: 'La conducta humana en sociedad, que no se reduce a la ley',
+    distractors: [
+      'Exclusivamente el texto de las leyes del Congreso',
+      'Sólo las sentencias de la Corte y sus fundamentos',
+      'Las costumbres sociales que carecen de sanción',
+    ],
+    at: 2,
+    explanation:
+      'Para la cátedra el Derecho estudia la conducta del hombre y no es sólo la ley: considera la realidad, las normas y los principios. Reducirlo a leyes o fallos deja afuera dos de sus pilares.',
+    legalRef: 'Notas de clase U1 — concepto de Derecho',
+  }),
+  mc({
+    id: 'u1-mc-02',
+    topic: 'Pilares del Derecho',
+    difficulty: 1,
+    firstMidterm: true,
+    prompt: '¿Cuáles son los tres pilares del Derecho vistos en clase?',
+    answer: 'Realidad, normas y principios',
+    distractors: ['Población, territorio y poder', 'Ley, costumbre y jurisprudencia', 'Constitución, tratados y decretos'],
+    at: 0,
+    explanation:
+      'La realidad (una norma debe poder cumplirse), las normas (con sanción) y los principios (lo justo: no se legaliza algo sólo porque pasa). Población y territorio son elementos del Estado; ley y costumbre, fuentes.',
+    legalRef: 'Guía de pizarrón U1 — pilares del Derecho',
+  }),
+  mc({
+    id: 'u1-mc-03',
+    topic: 'Las cuatro causas',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'En la definición del Derecho por sus causas, ¿qué corresponde a la causa final?',
+    answer: 'El bien común',
+    distractors: ['La justicia', 'La ley en sentido amplio', 'La conducta humana'],
+    at: 3,
+    explanation:
+      'Causa material: la conducta humana en interferencia intersubjetiva; formal: la justicia; eficiente: la ley; final: el bien común (el bien ha de hacerse y el mal evitarse).',
+    legalRef: 'Notas de clase U1 — definición por causas',
+  }),
+  mc({
+    id: 'u1-mc-04',
+    topic: 'Preceptos de Ulpiano',
+    difficulty: 1,
+    firstMidterm: true,
+    prompt: '¿Cuál de los preceptos de Ulpiano es la base de la responsabilidad civil?',
+    answer: 'Alterum non laedere: no dañar a otro',
+    distractors: [
+      'Honeste vivere: vivir honestamente',
+      'Suum cuique tribuere: dar a cada uno lo suyo',
+      'Pacta sunt servanda: lo pactado obliga',
+    ],
+    at: 1,
+    explanation:
+      'Los tres preceptos de Ulpiano son honeste vivere, alterum non laedere y suum cuique tribuere. El deber de no dañar a otro fundamenta la responsabilidad civil (U3). Pacta sunt servanda no es de Ulpiano: es el principio contractual de U4.',
+    legalRef: 'Cuadro sinóptico U1 — Preceptos de Ulpiano',
+  }),
+  mc({
+    id: 'u1-mc-05',
+    topic: 'Elementos del Estado',
+    difficulty: 1,
+    firstMidterm: true,
+    prompt: '¿Cuáles son los elementos del Estado según la cátedra?',
+    answer: 'Población, territorio, poder y gobierno',
+    distractors: [
+      'Historia, lengua, cultura y destino común',
+      'Constitución, leyes, decretos y resoluciones',
+      'Nación, partidos políticos, sindicatos y Iglesia',
+    ],
+    at: 2,
+    explanation:
+      'El Estado es un grupo de individuos establecidos en un territorio y sujetos a un mismo gobierno: población, territorio, poder y gobierno. Historia, lengua y cultura caracterizan a la Nación, no al Estado.',
+    legalRef: 'Cuadro sinóptico U1 — El Estado',
+  }),
+  mc({
+    id: 'u1-mc-06',
+    topic: 'Estado y Nación',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: '¿Qué ejemplo usa la cátedra para mostrar una Nación sin Estado?',
+    answer: 'El pueblo kurdo',
+    distractors: ['El Estado Plurinacional de Bolivia', 'La República Argentina', 'España con sus autonomías'],
+    at: 0,
+    explanation:
+      'La Nación es un concepto sociológico que no necesita territorio propio: el pueblo kurdo es Nación sin Estado. Bolivia y España son el ejemplo inverso: un Estado con varias naciones.',
+    legalRef: 'Comparación U1 — Estado, Nación y gobierno',
+  }),
+  mc({
+    id: 'u1-mc-07',
+    topic: 'Orden público',
+    difficulty: 1,
+    firstMidterm: true,
+    prompt: '¿Qué caracteriza a las normas de orden público?',
+    answer: 'Las partes no pueden dejarlas sin efecto por convenio',
+    distractors: [
+      'Sólo rigen para los organismos de la Administración',
+      'Pueden renunciarse si ambas partes están de acuerdo',
+      'Únicamente se aplican si no hay un contrato escrito',
+    ],
+    at: 3,
+    explanation:
+      'El art. 12 CCyCN dispone que las convenciones particulares no pueden dejar sin efecto las leyes en cuya observancia está interesado el orden público. La cláusula que lo intente es nula.',
+    legalRef: 'Art. 12 CCyCN',
+  }),
+  mc({
+    id: 'u1-mc-08',
+    topic: 'Fuentes del Derecho',
+    difficulty: 1,
+    firstMidterm: true,
+    prompt: '¿Cuál de estas fuentes orienta la interpretación pero no obliga al juez?',
+    answer: 'La doctrina de los juristas',
+    distractors: ['La ley en sentido estricto', 'La Constitución Nacional', 'Un tratado de jerarquía constitucional'],
+    at: 1,
+    explanation:
+      'La doctrina son los estudios y opiniones de juristas: no obliga, pero ayuda a interpretar. La ley es la fuente principal y obligatoria, y la Constitución y los tratados con jerarquía constitucional están en la cima de la pirámide.',
+    legalRef: 'Cuadro sinóptico U1 — Fuentes del Derecho',
+  }),
+  mc({
+    id: 'u1-mc-09',
+    topic: 'Jurisprudencia',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'El fallo «Rivademar» (CSJN, 1989) se estudia como ejemplo de...',
+    answer: 'Jurisprudencia que después recogió la Constitución',
+    distractors: [
+      'Doctrina que obliga a los jueces del país entero',
+      'Costumbre comercial reconocida por la ley',
+      'Ley en sentido estricto dictada por el Congreso',
+    ],
+    at: 2,
+    explanation:
+      'En «Rivademar» la Corte reconoció que los municipios no son simples entes autárquicos; ese criterio pasó a la Constitución de 1994 (art. 123 CN, autonomía municipal). Muestra cómo la jurisprudencia reiterada influye en la ley.',
+    legalRef: 'CSJN «Rivademar» (1989); art. 123 CN',
+  }),
+  mc({
+    id: 'u1-mc-10',
+    topic: 'Ramas del Derecho',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'Para la cátedra, ¿dónde se ubica el Derecho del Trabajo?',
+    answer: 'En el Derecho privado, con muchas normas de orden público',
+    distractors: [
+      'En el Derecho público, porque interviene el Estado',
+      'En el Derecho penal, por las sanciones al empleador',
+      'Fuera de toda rama, como un derecho internacional',
+    ],
+    at: 0,
+    explanation:
+      'La cátedra ubica al Derecho laboral en el Derecho privado: regula relaciones entre particulares, aunque con muchas normas de orden público que protegen al trabajador (por eso algunos autores lo llaman derecho social).',
+    legalRef: 'Cuadro sinóptico U1 — Ramas del Derecho (según la cátedra)',
+  }),
+  mc({
+    id: 'u1-mc-11',
+    topic: 'Ley en sentido amplio y estricto',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: '¿Qué es la ley en sentido estricto?',
+    answer: 'La norma que sanciona el Congreso y promulga el Ejecutivo',
+    distractors: [
+      'Toda norma jurídica, cualquiera sea la autoridad que la dicte',
+      'Cualquier sentencia firme dictada por la Corte Suprema',
+      'El decreto reglamentario que dicta el Poder Ejecutivo',
+    ],
+    at: 3,
+    explanation:
+      'En sentido amplio, ley es toda norma jurídica. En sentido estricto, la sancionada por el Poder Legislativo y promulgada por el Ejecutivo. El decreto lo dicta el Ejecutivo y tiene menor jerarquía que la ley.',
+    legalRef: 'Notas de clase U1 — ley en sentido amplio y estricto',
+  }),
+  tf({
+    id: 'u1-tf-01',
+    topic: 'Fuentes del Derecho',
+    difficulty: 1,
+    firstMidterm: true,
+    statement: 'La doctrina de los juristas es fuente del Derecho, pero no obliga al juez.',
+    isTrue: true,
+    justification: 'Orienta la interpretación; la ley es la fuente obligatoria por excelencia.',
+    wrongJustifications: [
+      'Sólo tiene valor en el derecho anglosajón, donde reemplaza a la ley.',
+      'El CCyCN la derogó como fuente y hoy sólo tiene valor histórico.',
+    ],
+    at: 0,
+    explanation:
+      'La doctrina es fuente indirecta: estudia y opina, ayuda a interpretar, pero no obliga. En el derecho anglosajón lo que vale como ley son los usos y costumbres no escritos, no la doctrina.',
+    legalRef: 'Cuadro sinóptico U1 — Fuentes',
+  }),
+  tf({
+    id: 'u1-tf-02',
+    topic: 'Estado y gobierno',
+    difficulty: 1,
+    firstMidterm: true,
+    statement: 'Estado y gobierno son sinónimos: cuando cambia el gobierno nace un Estado nuevo.',
+    isTrue: false,
+    justification: 'El gobierno es sólo un elemento del Estado; los gobiernos cambian y el Estado permanece.',
+    wrongJustifications: [
+      'Ambos se definen exclusivamente por la población y el territorio.',
+      'El gobierno es la Nación organizada y por eso equivale al Estado.',
+    ],
+    at: 1,
+    explanation:
+      'El gobierno son los órganos que ejercen el poder del Estado. Es uno de sus cuatro elementos (población, territorio, poder y gobierno). Por eso un cambio de gobierno no crea un Estado nuevo.',
+    legalRef: 'Comparación U1 — Estado, Nación y gobierno',
+  }),
+  tf({
+    id: 'u1-tf-03',
+    topic: 'Orden público',
+    difficulty: 2,
+    firstMidterm: true,
+    statement: 'Un contrato puede dejar sin efecto una norma de orden público si ambas partes lo firman libremente.',
+    isTrue: false,
+    justification: 'El art. 12 CCyCN impide que las convenciones particulares dejen sin efecto esas normas.',
+    wrongJustifications: [
+      'La autonomía de la voluntad prevalece mientras no haya terceros perjudicados.',
+      'Basta con que la firma de ambas partes esté certificada por un escribano.',
+    ],
+    at: 2,
+    explanation:
+      'El orden público reúne las condiciones fundamentales de la vida social; no se altera por voluntad de las partes ni por normas extranjeras. Ni el acuerdo libre ni la certificación de firmas salvan la cláusula.',
+    legalRef: 'Art. 12 CCyCN',
+  }),
+  tf({
+    id: 'u1-tf-04',
+    topic: 'Estado y Nación',
+    difficulty: 2,
+    firstMidterm: true,
+    statement: 'Puede existir una Nación sin Estado.',
+    isTrue: true,
+    justification: 'La Nación es sociológica y no necesita territorio ni orden jurídico propios, como los kurdos.',
+    wrongJustifications: [
+      'Toda Nación pierde su Estado cada vez que cambia de gobierno.',
+      'La Nación es persona jurídica pública aunque carezca de población.',
+    ],
+    at: 0,
+    explanation:
+      'El Estado necesita territorio y orden jurídico; la Nación no: es una comunidad unida por historia, lengua y cultura. Por eso el pueblo kurdo es Nación sin Estado, y Bolivia es un Estado con varias naciones.',
+    legalRef: 'Comparación U1 — Estado y Nación',
+  }),
+  tf({
+    id: 'u1-tf-05',
+    topic: 'Jerarquía normativa',
+    difficulty: 2,
+    firstMidterm: false,
+    statement: 'Un decreto reglamentario puede contradecir una ley del Congreso si es posterior a ella.',
+    isTrue: false,
+    justification: 'Rige la supremacía del art. 31 CN: la norma inferior nunca contradice a la superior.',
+    wrongJustifications: [
+      'Siempre prevalece la norma posterior, aunque tenga menor jerarquía.',
+      'El decreto reglamentario tiene la misma jerarquía que la Constitución.',
+    ],
+    at: 1,
+    explanation:
+      'La pirámide normativa ubica a las leyes por encima de los decretos del Ejecutivo. El criterio cronológico (ley posterior) sólo opera entre normas de igual jerarquía; nunca permite que un decreto contradiga una ley.',
+    legalRef: 'Arts. 31, 75 inc. 22 y 99 inc. 2 CN',
+  }),
+  cs({
+    id: 'u1-cs-01',
+    topic: 'Orden público',
+    difficulty: 2,
+    firstMidterm: true,
+    role: 'Asesor legal de la constructora',
+    scenario:
+      'Un contratista acuerda por escrito con sus obreros que renuncian a las vacaciones pagas a cambio de un bono de fin de obra. Todos firmaron sin presiones.',
+    prompt: '¿Es válida la cláusula de renuncia a las vacaciones?',
+    answer: 'No: los mínimos laborales son de orden público e irrenunciables',
+    distractors: [
+      'Sí: hubo acuerdo libre y una contraprestación económica',
+      'Sí, siempre que el bono supere el valor de las vacaciones',
+      'Sólo es válida si la homologa el escribano de la empresa',
+    ],
+    at: 1,
+    explanation:
+      'Los derechos laborales mínimos son de orden público: las partes no pueden dejarlos sin efecto (art. 12 CCyCN y art. 12 LCT). Es el ejemplo de clase para explicar qué es el orden público.',
+    legalRef: 'Art. 12 CCyCN; art. 12 LCT',
+  }),
+  cs({
+    id: 'u1-cs-02',
+    topic: 'Ramas del Derecho',
+    difficulty: 1,
+    firstMidterm: true,
+    role: 'Ingeniero gerente de una constructora',
+    scenario:
+      'Tu empresa compra hierro a un proveedor, se presenta a la licitación de una ruta convocada por Vialidad Nacional, contrata obreros y paga impuestos.',
+    prompt: '¿Qué rama del Derecho rige la licitación con Vialidad?',
+    answer: 'El Derecho administrativo, que es Derecho público',
+    distractors: [
+      'El Derecho comercial, porque la constructora es empresa',
+      'El Derecho del trabajo, porque intervienen los obreros',
+      'El Derecho civil, porque es un contrato entre partes',
+    ],
+    at: 3,
+    explanation:
+      'En la licitación el Estado actúa con poder (subordinación): es Derecho administrativo, rama del público. La compra de hierro es privado (civil y comercial), los obreros son Derecho del trabajo y los impuestos, Derecho tributario.',
+    legalRef: 'Ejemplos U1 — Ramas en una empresa de ingeniería',
+  }),
+  cs({
+    id: 'u1-cs-03',
+    topic: 'Jerarquía normativa',
+    difficulty: 3,
+    firstMidterm: false,
+    role: 'Integrante de la comisión evaluadora',
+    scenario:
+      'El Pliego de Bases y Condiciones Particulares de una licitación agrega una causal de desestimación no subsanable que el reglamento no prevé.',
+    prompt: '¿Qué ocurre con esa causal agregada por el pliego?',
+    answer: 'Es inválida: el pliego no puede contradecir el art. 66 Dto. 1030/16',
+    distractors: [
+      'Es válida, porque el pliego particular es ley para los oferentes',
+      'Es válida si se publicó dos días en el Boletín Oficial',
+      'Prevalece sobre el reglamento por ser la norma más específica',
+    ],
+    at: 0,
+    explanation:
+      'Una norma inferior nunca puede contradecir a una superior (art. 31 CN). El pliego está debajo del Dto. 1030/16, cuyo art. 66 fija una lista cerrada de causales no subsanables que los pliegos no pueden ampliar.',
+    legalRef: 'Art. 31 CN; art. 66 Dto. 1030/16',
+  }),
+  os({
+    id: 'u1-os-01',
+    topic: 'Formación y sanción de la ley',
+    difficulty: 1,
+    firstMidterm: false,
+    prompt: 'Ordená las etapas por las que pasa un proyecto hasta convertirse en ley vigente.',
+    sequenceLabel: 'Primera etapa → última etapa',
+    items: [
+      'Iniciativa: presentación del proyecto',
+      'Aprobación de la Cámara de origen',
+      'Aprobación de la Cámara revisora (sanción)',
+      'Promulgación por el Poder Ejecutivo',
+      'Publicación en el Boletín Oficial',
+    ],
+    explanation:
+      'Presentan el proyecto legisladores, el Ejecutivo o los ciudadanos; lo aprueba la cámara de origen y luego la revisora (sanción); el Ejecutivo la promulga expresa o tácitamente, y se publica en el Boletín Oficial (rige a los 8 días si no dice otra cosa).',
+    legalRef: 'Arts. 39, 77–84 CN; art. 5 CCyCN',
+  }),
+  os({
+    id: 'u1-os-02',
+    topic: 'Pirámide normativa',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: 'Ordená estas normas de mayor a menor jerarquía.',
+    sequenceLabel: 'Mayor jerarquía → menor jerarquía',
+    items: [
+      'Constitución Nacional',
+      'Ley 24.156 de Administración Financiera',
+      'Decreto Delegado 1023/01',
+      'Decreto reglamentario 1030/16',
+      'Disposición ONC 62/2024',
+    ],
+    explanation:
+      'Es la pirámide que recorre la U5: Constitución → Ley 24.156 → Dto. 1023/01 (delegado, con rango de ley) → Dto. 1030/16 (reglamentario) → Disposición ONC 62/2024. Una norma de abajo nunca puede contradecir a una de arriba (art. 31 CN).',
+    legalRef: 'Arts. 31 y 75 inc. 22 CN',
+  }),
+];
