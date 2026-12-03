@@ -21,6 +21,7 @@ import { cx } from '../../ui/format';
 import { BRANCH_THEME } from '../../ui/theme';
 import { BranchBadge, Button, Card, FirstMidtermBadge } from '../ui/primitives';
 import { ChoiceQuestionView } from './ChoiceQuestionView';
+import { DiagramQuestionView } from './DiagramQuestionView';
 import { FeedbackPanel } from './FeedbackPanel';
 import { OrderSequenceQuestionView } from './OrderSequenceQuestionView';
 import { TrueFalseQuestionView } from './TrueFalseQuestionView';
@@ -30,6 +31,7 @@ const TYPE_LABELS: Readonly<Record<Question['type'], string>> = {
   'true-false': 'Verdadero / Falso Justificado',
   'case-study': 'Caso de Ingeniería',
   'order-sequence': 'Ordenar secuencia',
+  'diagram-complete': 'Esquema conceptual',
 };
 
 const DIFFICULTY_LABELS = { 1: 'Básica', 2: 'Intermedia', 3: 'Avanzada' } as const;
@@ -66,6 +68,8 @@ function QuestionBody({ prepared, record, onSubmit }: QuestionBodyProps) {
       return <TrueFalseQuestionView question={question} displayOrder={displayOrder} record={record} onSubmit={onSubmit} />;
     case 'order-sequence':
       return <OrderSequenceQuestionView question={question} displayOrder={displayOrder} record={record} onSubmit={onSubmit} />;
+    case 'diagram-complete':
+      return <DiagramQuestionView question={question} displayOrder={displayOrder} record={record} onSubmit={onSubmit} />;
     default: {
       const unreachable: never = question;
       return unreachable;

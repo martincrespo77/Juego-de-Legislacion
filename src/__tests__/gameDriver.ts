@@ -59,7 +59,8 @@ export async function answerCurrent(user: UserEvent, plan: AnswerPlan): Promise<
   const question = currentQuestion();
   switch (question.type) {
     case 'multiple-choice':
-    case 'case-study': {
+    case 'case-study':
+    case 'diagram-complete': {
       const index = plan === 'correct' ? question.correctIndex : (question.correctIndex + 1) % 4;
       await user.click(optionInGroup('Opciones de respuesta', question.options[index] as string));
       await user.click(screen.getByRole('button', { name: /Confirmar respuesta/ }));

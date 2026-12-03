@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
-import { AlertCircle, ClipboardCheck, GraduationCap, Layers, Play, Presentation, Rocket, Target } from 'lucide-react';
+import { AlertCircle, ClipboardCheck, GraduationCap, Layers, Network, Play, Presentation, Rocket, Target } from 'lucide-react';
 import {
+  CONCEPTUAL_ORAL_SIZE,
   FINAL_SIM_SIZE,
   FIRST_MIDTERM_SIM_SIZE,
   UNIT_CAMPAIGN_SIZE,
@@ -45,6 +46,13 @@ const SIMULATIONS: readonly QuickAction[] = [
     icon: GraduationCap,
     options: { mode: 'final-sim' },
     accent: 'border-publico text-publico bg-publico-soft',
+  },
+  {
+    title: 'Práctica Conceptual y Esquemas (Oral)',
+    description: `Definiciones, elementos y esquemas gráficos para el examen oral (${CONCEPTUAL_ORAL_SIZE} preguntas).`,
+    icon: Network,
+    options: { mode: 'conceptual-oral' },
+    accent: 'border-inst text-inst bg-inst-soft',
   },
 ];
 
@@ -92,7 +100,7 @@ export function CampaignDashboard({ profile, pending, onToggleFirstMidterm, onSt
           />
         </div>
 
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {SIMULATIONS.map(({ title, description, icon: Icon, options, accent }) => (
             <button
               key={title}
@@ -285,6 +293,17 @@ function UnitCard({ unit, profile, filterOn, applicableCount, pendingCount, onSt
             icon={<Presentation aria-hidden="true" className="h-4 w-4" />}
           >
             Pizarrón
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="col-span-2"
+            onClick={() => onStart({ mode: 'conceptual-oral', unitId: unit.id })}
+            disabled={applicableCount === 0}
+            aria-label={`Conceptos y esquemas — ${unit.id}`}
+            icon={<Network aria-hidden="true" className="h-4 w-4" />}
+          >
+            Conceptos y esquemas (oral)
           </Button>
         </div>
       </div>

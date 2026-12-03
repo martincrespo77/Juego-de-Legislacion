@@ -45,6 +45,7 @@ const MODE_TITLES: Readonly<Record<GameMode, string>> = {
   'first-midterm-sim': 'Simulacro Primer Parcial',
   'final-sim': 'Simulacro Final Integrador',
   'mistake-review': 'Repaso del Mazo de Errores',
+  'conceptual-oral': 'Práctica Conceptual y Esquemas (Oral)',
 };
 
 function unitLabel(unitId: UnitId): string {
@@ -60,6 +61,8 @@ export function describeSession(options: SessionOptions): { readonly title: stri
       return { title, subtitle: unitLabel(options.unitId) };
     case 'mistake-review':
       return { title, subtitle: options.unitId ? unitLabel(options.unitId) : 'Todas las unidades' };
+    case 'conceptual-oral':
+      return { title, subtitle: options.unitId ? unitLabel(options.unitId) : 'Definiciones, elementos y esquemas de todas las unidades' };
     case 'first-midterm-sim':
       return { title, subtitle: 'Unidades U1 a U5' };
     case 'final-sim':

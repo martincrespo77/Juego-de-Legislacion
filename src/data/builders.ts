@@ -1,5 +1,7 @@
 import type {
   CaseStudyQuestion,
+  DiagramCompleteQuestion,
+  DiagramNode,
   Difficulty,
   JustificationIndex,
   MultipleChoiceQuestion,
@@ -56,6 +58,15 @@ export interface SequenceSpec extends CommonSpec {
   readonly items: readonly string[];
 }
 
+export interface DiagramSpec extends ChoiceSpec {
+  readonly diagramTitle: string;
+  readonly rootLabel: string;
+  readonly rootSubtitle?: string;
+  readonly relationLabel?: string;
+  /** Exactamente uno con `isMissing: true` (lo controla el validador). */
+  readonly nodes: readonly DiagramNode[];
+}
+
 export const DEFAULT_TRUE_FALSE_PROMPT = 'Indicá si la afirmación es verdadera o falsa y elegí el fundamento correcto.';
 
 function placeOption(
@@ -95,6 +106,7 @@ export interface UnitQuestionFactory {
   cs(spec: CaseSpec): CaseStudyQuestion;
   tf(spec: TrueFalseSpec): TrueFalseQuestion;
   os(spec: SequenceSpec): OrderSequenceQuestion;
+  dc(spec: DiagramSpec): DiagramCompleteQuestion;
 }
 
 export function createUnitQuestionFactory(unitId: UnitId): UnitQuestionFactory {
@@ -140,6 +152,18 @@ export function createUnitQuestionFactory(unitId: UnitId): UnitQuestionFactory {
       prompt: spec.prompt,
       sequenceLabel: spec.sequenceLabel,
       items: [...spec.items],
+    }),
+    dc: (spec) => ({
+      ...base(spec),
+      type: 'diagram-complete',
+      prompt: spec.prompt,
+      diagramTitle: spec.diagramTitle,
+      rootLabel: spec.rootLabel,
+      ...(spec.rootSubtitle !== undefined ? { rootSubtitle: spec.rootSubtitle } : {}),
+      ...(spec.relationLabel !== undefined ? { relationLabel: spec.relationLabel } : {}),
+      nodes: spec.nodes.map((node) => ({ ...node })),
+      options: placeOption(spec.answer, spec.distractors, spec.at),
+      correctIndex: spec.at,
     }),
   };
 }

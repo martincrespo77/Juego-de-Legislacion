@@ -2,17 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { UNIT_IDS, type PlayerProfile, type Question, type UnitId } from '../../types/game';
 import { recordQuestionOutcome } from '../mistakeDeck';
 import {
+  CONCEPTUAL_ORAL_SIZE,
   FINAL_SIM_SIZE,
   FIRST_MIDTERM_SIM_SIZE,
   MISTAKE_REVIEW_SIZE,
   UNIT_CAMPAIGN_SIZE,
   buildSessionQuestions,
+  conceptualTier,
   prepareQuestion,
   selectSessionQuestions,
   toCanonicalIndex,
 } from '../sessionBuilder';
 import { createInitialProfile } from '../storage';
-import { buildBank, mcQuestion, osQuestion, seededRng, tfQuestion } from './fixtures';
+import { buildBank, csQuestion, dcQuestion, mcQuestion, osQuestion, seededRng, tfQuestion } from './fixtures';
 
 function countByUnit(questions: readonly Question[]): Partial<Record<UnitId, number>> {
   const counts: Partial<Record<UnitId, number>> = {};
@@ -202,6 +204,94 @@ describe('mistake-review', () => {
   });
 });
 
+describe('conceptual-oral', () => {
+  /** Por unidad: 2 esquemas, 6 MC conceptuales, 4 MC no conceptuales, 2 secuencias y 4 casos (★ en las 10 primeras). */
+  function conceptualBank(units: readonly UnitId[]): Question[] {
+    const result: Question[] = [];
+    for (const unitId of units) {
+      const mk = (i: number) => ({ id: `${unitId}-c${i}`, unitId, isFirstMidterm: i < 10 });
+      let i = 0;
+      for (let k = 0; k < 2; k++) result.push(dcQuestion(mk(i++)));
+      for (let k = 0; k < 6; k++) result.push({ ...mcQuestion(mk(i++)), topic: 'Elementos del acto jurídico' });
+      for (let k = 0; k < 4; k++) result.push({ ...mcQuestion(mk(i++)), topic: 'Plazos de la obra', prompt: '¿Cuántos días?' });
+      for (let k = 0; k < 2; k++) result.push(osQuestion(mk(i++)));
+      for (let k = 0; k < 4; k++) result.push(csQuestion(mk(i++)));
+    }
+    return result;
+  }
+  const cBank = conceptualBank(UNIT_IDS);
+
+  it('conceptualTier: esquema < MC/VF conceptual < MC/VF común < secuencia < caso', () => {
+    expect(conceptualTier(dcQuestion())).toBe(0);
+    expect(conceptualTier({ ...mcQuestion(), topic: 'Clasificación de las cosas' })).toBe(1);
+    expect(conceptualTier({ ...tfQuestion(), topic: 'Plazos', statement: 'La definición de dolo exige intención.' })).toBe(1);
+    expect(conceptualTier({ ...mcQuestion(), topic: 'Plazos de la obra', prompt: '¿Cuántos días?' })).toBe(2);
+    expect(conceptualTier(osQuestion())).toBe(3);
+    expect(conceptualTier(csQuestion())).toBe(4);
+  });
+
+  it('por unidad: 14 preguntas de la unidad, todos los esquemas y conceptuales antes que casos', () => {
+    const result = selectSessionQuestions(cBank, createInitialProfile(), { mode: 'conceptual-oral', unitId: 'U4', onlyFirstMidterm: false }, seededRng(3));
+    expect(result).toHaveLength(CONCEPTUAL_ORAL_SIZE);
+    expect(result.every((q) => q.unitId === 'U4')).toBe(true);
+    expect(new Set(ids(result)).size).toBe(result.length);
+    expect(result.filter((q) => q.type === 'diagram-complete')).toHaveLength(2);
+    // 2 esquemas + 10 MC + 2 secuencias = 14: los casos prácticos quedan afuera.
+    expect(result.some((q) => q.type === 'case-study')).toBe(false);
+  });
+
+  it('por unidad con filtro ★: sólo preguntas marcadas', () => {
+    const result = selectSessionQuestions(cBank, createInitialProfile(), { mode: 'conceptual-oral', unitId: 'U2', onlyFirstMidterm: true }, seededRng(4));
+    expect(result).toHaveLength(10);
+    expect(result.every((q) => q.isFirstMidterm && q.unitId === 'U2')).toBe(true);
+  });
+
+  it('si la unidad no alcanza con conceptuales, completa con casos prácticos al final de la prioridad', () => {
+    const small = cBank.filter((q) => q.unitId === 'U1' && q.type !== 'multiple-choice');
+    const result = selectSessionQuestions(small, createInitialProfile(), { mode: 'conceptual-oral', unitId: 'U1', onlyFirstMidterm: false }, seededRng(1));
+    expect(result).toHaveLength(small.length);
+  });
+
+  it('global: reparte en forma equilibrada entre U1..U8 y prioriza esquemas', () => {
+    for (const seed of [1, 2, 3, 4]) {
+      const result = selectSessionQuestions(cBank, createInitialProfile(), { mode: 'conceptual-oral', onlyFirstMidterm: false }, seededRng(seed));
+      expect(result).toHaveLength(CONCEPTUAL_ORAL_SIZE);
+      const counts = Object.values(countByUnit(result));
+      expect(counts).toHaveLength(8);
+      expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
+      expect(result.every((q) => q.type === 'diagram-complete')).toBe(true);
+    }
+  });
+
+  it('global con filtro ★: sólo U1..U5 y preguntas marcadas', () => {
+    const result = selectSessionQuestions(cBank, createInitialProfile(), { mode: 'conceptual-oral', onlyFirstMidterm: true }, seededRng(8));
+    expect(result).toHaveLength(CONCEPTUAL_ORAL_SIZE);
+    expect(Object.keys(countByUnit(result)).sort()).toEqual(['U1', 'U2', 'U3', 'U4', 'U5']);
+    expect(result.every((q) => q.isFirstMidterm)).toBe(true);
+  });
+
+  it('sin onlyFirstMidterm explícito usa el filtro del perfil', () => {
+    const profile = { ...createInitialProfile(), onlyFirstMidtermFilter: true };
+    const result = selectSessionQuestions(cBank, profile, { mode: 'conceptual-oral' }, seededRng(2));
+    expect(result.every((q) => ['U1', 'U2', 'U3', 'U4', 'U5'].includes(q.unitId))).toBe(true);
+  });
+});
+
+describe('prepareQuestion — diagram-complete', () => {
+  it('baraja las 4 opciones sin mutar la pregunta y la correcta no queda siempre en el mismo lugar', () => {
+    const q = dcQuestion();
+    const positions = new Set<number>();
+    for (let seed = 1; seed <= 30; seed++) {
+      const prepared = prepareQuestion(q, seededRng(seed));
+      expect([...prepared.displayOrder].sort()).toEqual([0, 1, 2, 3]);
+      expect(prepared.question).toBe(q);
+      positions.add(prepared.displayOrder.indexOf(q.correctIndex));
+    }
+    expect(positions.size).toBeGreaterThan(1);
+    expect(q.options).toEqual(['Nación', 'Orden público', 'Gobierno', 'Doctrina']);
+  });
+});
+
 describe('banco con ids duplicados', () => {
   it('no repite preguntas', () => {
     const dup = [...bank.filter((q) => q.unitId === 'U1'), ...bank.filter((q) => q.unitId === 'U1')];
@@ -215,6 +305,7 @@ describe('prepareQuestion / buildSessionQuestions', () => {
     const rng = seededRng(4);
     expect([...prepareQuestion(mcQuestion(), rng).displayOrder].sort()).toEqual([0, 1, 2, 3]);
     expect([...prepareQuestion(tfQuestion(), rng).displayOrder].sort()).toEqual([0, 1, 2]);
+    expect([...prepareQuestion(dcQuestion(), rng).displayOrder].sort()).toEqual([0, 1, 2, 3]);
   });
 
   it('order-sequence nunca se presenta resuelto', () => {

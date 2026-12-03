@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
-import { UNITS_BY_ID } from '../data';
+import { QUESTIONS_BY_ID, UNITS_BY_ID } from '../data';
 import { STORAGE_KEY, createInitialProfile, saveProfile } from '../engine';
 import { UNIT_IDS, type Difficulty, type Question } from '../types/game';
 import { AUDIO_STORAGE_KEY, DEFAULT_AUDIO_PREFERENCES } from '../audio/preferences';
@@ -349,5 +349,153 @@ describe('Sonido y ambiente de estudio', () => {
     await user.click(install);
     expect(prompt).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(screen.queryByRole('button', { name: /Instalar app/ })).not.toBeInTheDocument());
+  });
+});
+
+describe('Esquemas conceptuales y práctica oral (Etapa 5A)', () => {
+  const diagramQuestion = () => {
+    const q = QUESTIONS_BY_ID.get('u1-dc-01');
+    if (q?.type !== 'diagram-complete') throw new Error('falta el esquema u1-dc-01');
+    return q;
+  };
+
+  /** Avanza la partida respondiendo bien con el driver hasta que aparece el esquema de U1. */
+  async function playUntilDiagram(user: UserEvent): Promise<void> {
+    for (let i = 0; i < sessionTotal(); i++) {
+      if (currentQuestion().id === 'u1-dc-01') return;
+      await answerCurrent(user, 'correct');
+      await goNext(user);
+    }
+    throw new Error('El esquema u1-dc-01 no apareció en la partida');
+  }
+
+  const optionButton = (text: string): HTMLElement => {
+    const button = within(screen.getByRole('group', { name: 'Opciones de respuesta' })).getByText(text, { exact: true }).closest('button');
+    if (!button) throw new Error(`No se encontró la opción "${text}"`);
+    return button;
+  };
+
+  it(
+    'desde el Pizarrón de U1: muestra el esquema, previsualiza la opción elegida y, si falla, completa el nodo con la correcta',
+    async () => {
+      const { user } = renderApp();
+      await goToTab(user, /Pizarrón y Guía Oral/);
+      await user.click(screen.getByRole('button', { name: 'Practicar esquemas y conceptos' }));
+      expect(screen.getByRole('heading', { name: 'Práctica Conceptual y Esquemas (Oral)' })).toBeInTheDocument();
+      expect(sessionTotal()).toBe(14);
+      await playUntilDiagram(user);
+
+      const q = diagramQuestion();
+      const article = screen.getByRole('article', { name: /^Pregunta \d+ de 14$/ });
+      expect(article).toHaveAttribute('data-question-type', 'diagram-complete');
+      expect(within(article).getByText('Esquema conceptual')).toBeInTheDocument();
+
+      const diagram = screen.getByRole('figure', { name: q.diagramTitle });
+      expect(within(diagram).getByText(q.rootLabel)).toBeInTheDocument();
+      expect(within(diagram).getByText('se compone de')).toBeInTheDocument();
+      for (const label of ['Población', 'Territorio', 'Poder']) expect(within(diagram).getByText(label)).toBeInTheDocument();
+      // El nodo faltante no delata la respuesta antes de contestar.
+      expect(within(diagram).queryByText('Gobierno')).not.toBeInTheDocument();
+      const missing = screen.getByTestId('diagram-missing-node');
+      expect(missing).toHaveAttribute('data-state', 'pending');
+      expect(within(missing).getByTestId('diagram-missing-slot')).toHaveTextContent('Elemento faltante (?)');
+
+      // Vista previa en vivo de la opción elegida.
+      await user.click(optionButton('Nación'));
+      expect(missing).toHaveAttribute('data-state', 'preview');
+      expect(within(missing).getByTestId('diagram-missing-slot')).toHaveTextContent('Nación');
+
+      await user.click(screen.getByRole('button', { name: /Confirmar respuesta/ }));
+      expect(within(screen.getByTestId('feedback-panel')).getByRole('heading', { name: 'Respuesta incorrecta' })).toBeInTheDocument();
+      const revealed = screen.getByTestId('diagram-missing-node');
+      expect(revealed).toHaveAttribute('data-state', 'revealed');
+      expect(within(revealed).getByTestId('diagram-missing-slot')).toHaveTextContent('Gobierno');
+      expect(revealed).toHaveTextContent('Tu respuesta: Nación');
+      expect(storedProfile().mistakeDeck['u1-dc-01']).toMatchObject({ failCount: 1 });
+    },
+    SLOW,
+  );
+
+  it(
+    'responde el esquema con el teclado (1–4 + Enter) y el nodo se completa en verde',
+    async () => {
+      const { user } = renderApp();
+      await user.click(screen.getByRole('button', { name: 'Conceptos y esquemas — U1' }));
+      await playUntilDiagram(user);
+
+      const position = Number(optionButton('Gobierno').getAttribute('data-option-position'));
+      await user.keyboard(String(position + 1));
+      expect(screen.getByTestId('diagram-missing-node')).toHaveAttribute('data-state', 'preview');
+      await user.keyboard('{Enter}');
+
+      expect(within(screen.getByTestId('feedback-panel')).getByRole('heading', { name: 'Respuesta correcta' })).toBeInTheDocument();
+      const node = screen.getByTestId('diagram-missing-node');
+      expect(node).toHaveAttribute('data-state', 'correct');
+      expect(within(node).getByTestId('diagram-missing-slot')).toHaveTextContent('Gobierno');
+      expect(optionButton('Gobierno')).toHaveTextContent('Respuesta correcta');
+    },
+    SLOW,
+  );
+
+  it(
+    'la práctica conceptual global del panel recorre 14 preguntas de todas las unidades sin imputar estrellas',
+    async () => {
+      const { user } = renderApp();
+      await user.click(screen.getByRole('button', { name: /Práctica Conceptual y Esquemas \(Oral\)/ }));
+      expect(sessionTotal()).toBe(14);
+      const units = new Set<string>();
+      for (let i = 0; i < 14; i++) {
+        const { question } = await answerCurrent(user, 'correct');
+        expect(question.type).not.toBe('case-study');
+        units.add(question.unitId);
+        await goNext(user);
+      }
+      expect(units.size).toBe(UNIT_IDS.length);
+      expect(screen.getByTestId('summary-correct')).toHaveTextContent('14/14');
+      const profile = storedProfile();
+      expect(profile.totalCorrect).toBe(14);
+      for (const id of UNIT_IDS) expect(profile.units[id].attempts).toBe(0);
+    },
+    SLOW,
+  );
+
+  it('el Resumen de Cátedra de U1 muestra guión oral, palabras que suman, cuadros con llaves, tablas y notas', async () => {
+    const { user } = renderApp();
+    await goToTab(user, /Pizarrón y Guía Oral/);
+    expect(screen.getByRole('heading', { name: 'Resumen de Cátedra y Pizarrón Oral' })).toBeInTheDocument();
+
+    const nav = screen.getByRole('navigation', { name: 'Secciones del resumen' });
+    for (const name of ['Pizarrón', 'Guión oral', 'Cuadros sinópticos', 'Tablas comparativas', 'Notas de clase', 'Preguntas de examen oral']) {
+      expect(within(nav).getByRole('button', { name })).toBeInTheDocument();
+    }
+    await user.click(within(nav).getByRole('button', { name: 'Cuadros sinópticos' }));
+
+    const u1 = UNITS_BY_ID.U1;
+    expect(screen.getByRole('heading', { name: 'Qué decir, columna por columna' })).toBeInTheDocument();
+    expect(screen.getByText(u1.oralScript?.[0]?.column ?? '')).toBeInTheDocument();
+    const phrases = screen.getByRole('list', { name: 'Palabras que suman' });
+    expect(within(phrases).getAllByRole('listitem')).toHaveLength(u1.keyPhrases?.length ?? 0);
+
+    const stateChart = screen.getByRole('figure', { name: 'Cuadro sinóptico: El Estado' });
+    expect(within(stateChart).getByText('Elementos')).toBeInTheDocument();
+    expect(within(stateChart).getByText('Gobierno')).toBeInTheDocument();
+    expect(within(screen.getByRole('figure', { name: 'Cuadro sinóptico: Fuentes del Derecho' })).getByText(/Rivademar/)).toBeInTheDocument();
+
+    const table = screen.getByRole('table', { name: 'Estado, Nación y gobierno' });
+    expect(within(table).getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Aspecto', 'Estado', 'Nación']);
+    expect(within(table).getByRole('rowheader', { name: 'Territorio' })).toBeInTheDocument();
+
+    expect(screen.getByRole('heading', { name: 'Notas de clase del profesor' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Preguntas de Examen Oral del Profesor' })).toBeInTheDocument();
+  });
+
+  it('una unidad sin bloques ricos cargados sigue mostrando pizarrón y preguntas sin secciones vacías', async () => {
+    const { user } = renderApp();
+    await goToTab(user, /Pizarrón y Guía Oral/);
+    await user.click(within(screen.getByRole('group', { name: 'Elegir unidad' })).getByRole('button', { name: 'U8' }));
+    const nav = screen.getByRole('navigation', { name: 'Secciones del resumen' });
+    expect(within(nav).getAllByRole('button').map((b) => b.textContent)).toEqual(['Pizarrón', 'Preguntas de examen oral']);
+    expect(screen.queryByRole('heading', { name: 'Cuadros sinópticos' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Pizarrón de examen oral · U8' })).toBeInTheDocument();
   });
 });

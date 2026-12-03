@@ -3,6 +3,7 @@ import { seededRng } from '../../engine/__tests__/fixtures';
 import { evaluateAnswer, type UserAnswer } from '../../engine/evaluator';
 import { recordQuestionOutcome } from '../../engine/mistakeDeck';
 import {
+  CONCEPTUAL_ORAL_SIZE,
   FINAL_SIM_PER_UNIT,
   FINAL_SIM_SIZE,
   FIRST_MIDTERM_PER_UNIT,
@@ -16,6 +17,7 @@ import { createInitialProfile, isSafeId } from '../../engine/storage';
 import {
   FIRST_MIDTERM_UNIT_IDS,
   UNIT_IDS,
+  type DiagramCompleteQuestion,
   type MultipleChoiceQuestion,
   type Question,
   type TrueFalseQuestion,
@@ -56,6 +58,8 @@ function correctAnswerFor(q: Question): UserAnswer {
       return { type: 'multiple-choice', selectedIndex: q.correctIndex };
     case 'case-study':
       return { type: 'case-study', selectedIndex: q.correctIndex };
+    case 'diagram-complete':
+      return { type: 'diagram-complete', selectedIndex: q.correctIndex };
     case 'true-false':
       return { type: 'true-false', answeredTrue: q.isTrue, justificationIndex: q.correctJustificationIndex };
     case 'order-sequence':
@@ -200,7 +204,11 @@ describe('4. Marcas ★ Primer Parcial', () => {
 });
 
 describe('5. Control anti-sesgo', () => {
-  const choice = [...ofType(ALL_QUESTIONS, 'multiple-choice'), ...ofType(ALL_QUESTIONS, 'case-study')];
+  const choice = [
+    ...ofType(ALL_QUESTIONS, 'multiple-choice'),
+    ...ofType(ALL_QUESTIONS, 'case-study'),
+    ...ofType(ALL_QUESTIONS, 'diagram-complete'),
+  ];
   const trueFalse = ofType(ALL_QUESTIONS, 'true-false');
 
   it.each([0, 1, 2, 3])('correctIndex %i está entre 15% y 40% del banco', (position) => {
@@ -223,7 +231,7 @@ describe('5. Control anti-sesgo', () => {
     expect(s).toBeLessThanOrEqual(0.45);
   });
 
-  it.each(['multiple-choice', 'case-study'] as const)('en %s la correcta no es delatoramente más larga (≤ 1,25×)', (type) => {
+  it.each(['multiple-choice', 'case-study', 'diagram-complete'] as const)('en %s la correcta no es delatoramente más larga (≤ 1,25×)', (type) => {
     const correct: number[] = [];
     const distractors: number[] = [];
     for (const q of ofType(ALL_QUESTIONS, type)) {
@@ -247,7 +255,7 @@ describe('5. Control anti-sesgo', () => {
 
   it('el validador detecta un banco con todas las correctas en la misma posición', () => {
     const allAtZero = ALL_QUESTIONS.map((q): Question => {
-      if (q.type !== 'multiple-choice' && q.type !== 'case-study') return q;
+      if (q.type !== 'multiple-choice' && q.type !== 'case-study' && q.type !== 'diagram-complete') return q;
       const correct = q.options[q.correctIndex];
       const rest = q.options.filter((_, i) => i !== q.correctIndex);
       return { ...q, options: [correct, rest[0]!, rest[1]!, rest[2]!] as const, correctIndex: 0 } as Question;
@@ -286,6 +294,106 @@ describe('5. Control anti-sesgo', () => {
     const [j0, j1] = firstTf.justifications;
     const dupJ = { ...firstTf, justifications: [j0, j1, j0] as const };
     expect(errorsOf(replaceQuestion(firstTf, dupJ))).toContain(`Pregunta ${firstTf.id}: hay justificaciones duplicadas`);
+  });
+});
+
+describe('5 bis. Esquemas conceptuales (diagram-complete)', () => {
+  const diagrams = ofType(ALL_QUESTIONS, 'diagram-complete');
+  const elementsOfState = QUESTIONS_BY_ID.get('u1-dc-01') as DiagramCompleteQuestion | undefined;
+
+  it('U1 trae el esquema «Elementos del Estado» con Gobierno como nodo faltante', () => {
+    expect(elementsOfState?.type).toBe('diagram-complete');
+    if (!elementsOfState) return;
+    expect(elementsOfState.nodes.map((n) => n.label)).toEqual(['Población', 'Territorio', 'Poder', 'Gobierno']);
+    expect(elementsOfState.nodes.filter((n) => n.isMissing)).toHaveLength(1);
+    expect(elementsOfState.options[elementsOfState.correctIndex]).toBe('Gobierno');
+  });
+
+  it('todos los esquemas del banco tienen 3–8 nodos y exactamente 1 faltante', () => {
+    expect(diagrams.length).toBeGreaterThan(0);
+    for (const q of diagrams) {
+      expect(q.nodes.length, q.id).toBeGreaterThanOrEqual(3);
+      expect(q.nodes.length, q.id).toBeLessThanOrEqual(8);
+      expect(q.nodes.filter((n) => n.isMissing === true), q.id).toHaveLength(1);
+    }
+  });
+
+  function withDiagram(patch: Partial<DiagramCompleteQuestion>): readonly string[] {
+    if (!elementsOfState) throw new Error('falta u1-dc-01');
+    return errorsOf(replaceQuestion(elementsOfState, { ...elementsOfState, ...patch }));
+  }
+
+  it('el validador detecta título o raíz vacíos', () => {
+    expect(withDiagram({ diagramTitle: '  ' })).toContain('Pregunta u1-dc-01: diagramTitle vacío');
+    expect(withDiagram({ rootLabel: '' })).toContain('Pregunta u1-dc-01: rootLabel vacío');
+  });
+
+  it('el validador exige entre 3 y 8 nodos', () => {
+    const nodes = elementsOfState?.nodes ?? [];
+    expect(withDiagram({ nodes: nodes.slice(2) })).toContain('Pregunta u1-dc-01: el esquema debe tener entre 3 y 8 nodos');
+    const many = [...nodes, ...nodes.slice(0, 3), { label: 'Extra 1' }, { label: 'Extra 2' }].map((n, i) => ({ ...n, isMissing: i === 3 }));
+    expect(many.length).toBe(9);
+    expect(withDiagram({ nodes: many })).toContain('Pregunta u1-dc-01: el esquema debe tener entre 3 y 8 nodos');
+  });
+
+  it('el validador exige exactamente un nodo faltante', () => {
+    const nodes = elementsOfState?.nodes ?? [];
+    expect(withDiagram({ nodes: nodes.map((n) => ({ ...n, isMissing: false })) })).toContain(
+      'Pregunta u1-dc-01: el esquema debe tener exactamente 1 nodo faltante (tiene 0)',
+    );
+    expect(withDiagram({ nodes: nodes.map((n) => ({ ...n, isMissing: true })) })).toContain(
+      'Pregunta u1-dc-01: el esquema debe tener exactamente 1 nodo faltante (tiene 4)',
+    );
+  });
+
+  it('si falta la definición, el nodo faltante debe mostrar su label', () => {
+    const nodes = (elementsOfState?.nodes ?? []).map((n) => (n.isMissing ? { ...n, label: ' ', missingTarget: 'detail' as const } : n));
+    expect(withDiagram({ nodes })).toContain('Pregunta u1-dc-01: el nodo faltante (definición) necesita label');
+  });
+
+  it('el validador detecta opciones vacías o duplicadas en esquemas', () => {
+    if (!elementsOfState) return;
+    const [a, b, c] = elementsOfState.options;
+    expect(withDiagram({ options: [a, b, c, ` ${a.toUpperCase()}`] })).toContain('Pregunta u1-dc-01: hay opciones duplicadas');
+    expect(withDiagram({ options: [a, b, c, ''] })).toContain('Pregunta u1-dc-01: hay opciones vacías');
+  });
+
+  it('el validador incluye los esquemas en el control de longitud de la correcta', () => {
+    if (!elementsOfState) return;
+    const options = elementsOfState.options.map((o, i) => (i === elementsOfState.correctIndex ? `${o} ${'(definición ampliada) '.repeat(5)}` : o));
+    const padded = { options: [options[0]!, options[1]!, options[2]!, options[3]!] as const };
+    expect(withDiagram(padded).some((e) => e.startsWith('Sesgo de longitud en diagram-complete'))).toBe(true);
+  });
+});
+
+describe('5 ter. Resumen de cátedra (bloques ricos opcionales)', () => {
+  const u1 = UNITS_METADATA[0]!;
+  const withU1 = (patch: Partial<typeof u1>) => errorsOf({ ...REAL_BANK, units: [{ ...u1, ...patch }, ...UNITS_METADATA.slice(1)] });
+
+  it('U1 trae guión oral, palabras que suman, cuadros, tablas y notas de clase', () => {
+    expect(u1.oralScript?.length).toBeGreaterThanOrEqual(3);
+    expect(u1.keyPhrases?.length).toBeGreaterThan(0);
+    expect(u1.synopticCharts?.some((c) => c.branches.some((b) => (b.children ?? []).length > 0))).toBe(true);
+    expect(u1.comparisonTables?.every((t) => t.rows.every((r) => r.length === t.headers.length))).toBe(true);
+    expect(u1.classNotes?.length).toBeGreaterThan(0);
+  });
+
+  it('las unidades sin bloques ricos siguen siendo válidas', () => {
+    const { oralScript: _o, keyPhrases: _k, synopticCharts: _s, comparisonTables: _c, classNotes: _n, ...bare } = u1;
+    expect(errorsOf({ ...REAL_BANK, units: [bare, ...UNITS_METADATA.slice(1)] })).toEqual([]);
+  });
+
+  it('el validador detecta tablas desparejas, cuadros vacíos y textos vacíos', () => {
+    expect(withU1({ comparisonTables: [{ title: 'T', headers: ['A', 'B'], rows: [['solo una']] }] })).toContain(
+      'Unidad U1: la tabla «T» tiene filas con distinta cantidad de celdas que encabezados',
+    );
+    expect(withU1({ synopticCharts: [{ title: 'C', rootLabel: 'R', branches: [] }] })).toContain('Unidad U1: el cuadro «C» no tiene ramas');
+    expect(withU1({ synopticCharts: [{ title: 'C', rootLabel: 'R', branches: [{ label: 'X', children: [{ label: ' ' }] }] }] })).toContain(
+      'Unidad U1: el cuadro «C» tiene ramas sin label',
+    );
+    expect(withU1({ keyPhrases: ['ok', ''] })).toContain('Unidad U1: hay palabras que suman vacías');
+    expect(withU1({ oralScript: [{ column: 'Columna 1', speech: ' ' }] })).toContain('Unidad U1: guión oral con columna o texto vacío');
+    expect(withU1({ classNotes: ['Nota con TODO pendiente'] })).toContain('Unidad U1: contiene texto prohibido (\\bTODO\\b)');
   });
 });
 
@@ -413,6 +521,22 @@ describe('7. Integración del banco real con sessionBuilder', () => {
 
     const onlyStar = selectSessionQuestions(ALL_QUESTIONS, p, { mode: 'mistake-review', onlyFirstMidterm: true }, seededRng(1));
     expect(onlyStar.map((q) => q.id).sort()).toEqual(failedU3.filter((q) => q.isFirstMidterm).map((q) => q.id).sort());
+  });
+
+  it.each([1, 2, 3])('conceptual-oral global (semilla %i): 14 preguntas únicas, todas las unidades y sin casos prácticos', (seed) => {
+    const session = selectSessionQuestions(ALL_QUESTIONS, profile, { mode: 'conceptual-oral', onlyFirstMidterm: false }, seededRng(seed));
+    expect(session).toHaveLength(CONCEPTUAL_ORAL_SIZE);
+    expect(new Set(session.map((q) => q.id)).size).toBe(session.length);
+    for (const unitId of UNIT_IDS) expect(session.filter((q) => q.unitId === unitId).length).toBeGreaterThanOrEqual(1);
+    expect(session.some((q) => q.type === 'case-study')).toBe(false);
+    expect(session.some((q) => q.id === 'u1-dc-01')).toBe(true);
+  });
+
+  it('conceptual-oral de U1 con filtro ★: incluye el esquema y sólo preguntas ★', () => {
+    const session = selectSessionQuestions(ALL_QUESTIONS, profile, { mode: 'conceptual-oral', unitId: 'U1', onlyFirstMidterm: true }, seededRng(5));
+    expect(session).toHaveLength(CONCEPTUAL_ORAL_SIZE);
+    expect(session.every((q) => q.unitId === 'U1' && q.isFirstMidterm)).toBe(true);
+    expect(session.some((q) => q.type === 'diagram-complete')).toBe(true);
   });
 
   it('buildSessionQuestions prepara presentaciones válidas para todo el banco', () => {

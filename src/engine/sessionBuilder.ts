@@ -15,6 +15,7 @@ export const FIRST_MIDTERM_PER_UNIT = 3;
 export const FINAL_SIM_SIZE = 16;
 export const FINAL_SIM_PER_UNIT = 2;
 export const MISTAKE_REVIEW_SIZE = 12;
+export const CONCEPTUAL_ORAL_SIZE = 14;
 
 export type SessionOptions =
   | {
@@ -30,12 +31,20 @@ export type SessionOptions =
       readonly unitId?: UnitId;
       /** Si se omite, se usa `profile.onlyFirstMidtermFilter`. */
       readonly onlyFirstMidterm?: boolean;
+    }
+  | {
+      /** Entrenamiento para el oral: definiciones, elementos, clasificaciones y esquemas. */
+      readonly mode: 'conceptual-oral';
+      /** Si se omite, reparte entre todas las unidades aplicables. */
+      readonly unitId?: UnitId;
+      /** Si se omite, se usa `profile.onlyFirstMidtermFilter`. */
+      readonly onlyFirstMidterm?: boolean;
     };
 
 /**
  * Pregunta lista para presentar. El banco nunca se muta: la presentación se
  * describe con `displayOrder`, una permutación de índices canónicos.
- * - multiple-choice / case-study: permutación de 0..3 sobre `options`.
+ * - multiple-choice / case-study / diagram-complete: permutación de 0..3 sobre `options`.
  * - true-false: permutación de 0..2 sobre `justifications`.
  * - order-sequence: permutación de los índices de `items` que nunca coincide con
  *   el orden resuelto (si hay al menos 2 ítems distintos).
@@ -54,6 +63,7 @@ export function prepareQuestion(question: Question, rng: Rng = Math.random): Pre
   switch (question.type) {
     case 'multiple-choice':
     case 'case-study':
+    case 'diagram-complete':
       return { question, displayOrder: shuffle(range(question.options.length), rng) };
     case 'true-false':
       return { question, displayOrder: shuffle(range(question.justifications.length), rng) };
@@ -171,6 +181,73 @@ function buildMistakeReview(
   return candidates.slice(0, MISTAKE_REVIEW_SIZE).map((c) => c.question);
 }
 
+/** Indicios de una consigna conceptual (definición, elementos, clasificación, distinción). */
+const CONCEPTUAL_PATTERN =
+  /concepto|defini|element|clasifica|caracter|diferencia|distin|qué es|pilares|causas|tipos|clases|requisitos|naturaleza|principio|fuentes|esquema/i;
+
+/**
+ * Prioridad conceptual de una pregunta para el examen oral (menor = más prioritaria):
+ * 0 esquemas · 1 MC/VF conceptuales · 2 otras MC/VF · 3 secuencias · 4 casos prácticos.
+ */
+export function conceptualTier(question: Question): 0 | 1 | 2 | 3 | 4 {
+  switch (question.type) {
+    case 'diagram-complete':
+      return 0;
+    case 'multiple-choice':
+    case 'true-false': {
+      const text = `${question.topic} ${question.prompt} ${question.type === 'true-false' ? question.statement : ''}`;
+      return CONCEPTUAL_PATTERN.test(text) ? 1 : 2;
+    }
+    case 'order-sequence':
+      return 3;
+    case 'case-study':
+      return 4;
+    default: {
+      const unreachable: never = question;
+      return unreachable;
+    }
+  }
+}
+
+/** Ordena por prioridad conceptual, barajando dentro de cada nivel. */
+function rankConceptual(pool: readonly Question[], rng: Rng): Question[] {
+  return shuffle(pool, rng)
+    .map((question, order) => ({ question, order, tier: conceptualTier(question) }))
+    .sort((a, b) => a.tier - b.tier || a.order - b.order)
+    .map((entry) => entry.question);
+}
+
+function buildConceptualOral(
+  bank: readonly Question[],
+  unitId: UnitId | undefined,
+  onlyFirstMidterm: boolean,
+  rng: Rng,
+): Question[] {
+  if (unitId !== undefined) {
+    const pool = applyFirstMidtermFilter(bank.filter((q) => q.unitId === unitId), onlyFirstMidterm);
+    return shuffle(rankConceptual(pool, rng).slice(0, CONCEPTUAL_ORAL_SIZE), rng);
+  }
+  // Global: reparto en ronda entre unidades (orden de unidades al azar para no favorecer siempre a U1).
+  const units: readonly UnitId[] = onlyFirstMidterm ? FIRST_MIDTERM_UNIT_IDS : UNIT_IDS;
+  const buckets = shuffle(units, rng).map((id) =>
+    rankConceptual(applyFirstMidtermFilter(bank.filter((q) => q.unitId === id), onlyFirstMidterm), rng),
+  );
+  const selected: Question[] = [];
+  let progressed = true;
+  while (selected.length < CONCEPTUAL_ORAL_SIZE && progressed) {
+    progressed = false;
+    for (const bucket of buckets) {
+      if (selected.length >= CONCEPTUAL_ORAL_SIZE) break;
+      const next = bucket.shift();
+      if (next) {
+        selected.push(next);
+        progressed = true;
+      }
+    }
+  }
+  return shuffle(selected, rng);
+}
+
 export function selectSessionQuestions(
   allQuestions: readonly Question[],
   profile: PlayerProfile,
@@ -204,6 +281,13 @@ export function selectSessionQuestions(
         profile,
         options.unitId,
         options.onlyFirstMidterm ?? profile.onlyFirstMidtermFilter,
+      );
+    case 'conceptual-oral':
+      return buildConceptualOral(
+        bank,
+        options.unitId,
+        options.onlyFirstMidterm ?? profile.onlyFirstMidtermFilter,
+        rng,
       );
     default: {
       const unreachable: never = options;

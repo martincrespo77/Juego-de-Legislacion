@@ -219,6 +219,7 @@ function AppShell() {
             unitId={studyUnit}
             onSelectUnit={setStudyUnit}
             onPractice={(unitId) => startSession({ mode: 'unit-campaign', unitId })}
+            onPracticeConcepts={(unitId) => startSession({ mode: 'conceptual-oral', unitId })}
           />
         )}
         {activeTab === 'glossary' && <GlossaryView />}

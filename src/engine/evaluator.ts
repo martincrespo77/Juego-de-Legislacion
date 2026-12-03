@@ -1,5 +1,6 @@
 import type {
   CaseStudyQuestion,
+  DiagramCompleteQuestion,
   JustificationIndex,
   MultipleChoiceQuestion,
   OptionIndex,
@@ -31,11 +32,17 @@ export interface OrderSequenceAnswer {
   readonly orderedItems: readonly string[];
 }
 
+export interface DiagramCompleteAnswer {
+  readonly type: 'diagram-complete';
+  readonly selectedIndex: OptionIndex;
+}
+
 export type UserAnswer =
   | MultipleChoiceAnswer
   | TrueFalseAnswer
   | CaseStudyAnswer
-  | OrderSequenceAnswer;
+  | OrderSequenceAnswer
+  | DiagramCompleteAnswer;
 
 /** Respuesta correspondiente a cada variante de pregunta. */
 export type AnswerFor<Q extends Question> = Extract<UserAnswer, { type: Q['type'] }>;
@@ -53,7 +60,7 @@ export interface EvaluationResult {
 }
 
 function evaluateChoice(
-  question: MultipleChoiceQuestion | CaseStudyQuestion,
+  question: MultipleChoiceQuestion | CaseStudyQuestion | DiagramCompleteQuestion,
   selectedIndex: OptionIndex,
 ): EvaluationResult {
   return { isCorrect: selectedIndex === question.correctIndex };
@@ -85,6 +92,7 @@ export function evaluateAnswer(question: Question, answer: UserAnswer): Evaluati
   switch (question.type) {
     case 'multiple-choice':
     case 'case-study':
+    case 'diagram-complete':
       return answer.type === question.type
         ? evaluateChoice(question, answer.selectedIndex)
         : { isCorrect: false };

@@ -76,9 +76,137 @@ export const unitU1: UnitMetadata = {
       answer: 'La ley es general y obliga a todos. La sentencia resuelve un caso y obliga a las partes de ese juicio; para usarla en otro caso hay que invocarla en una nueva demanda.',
     },
   ],
+  oralScript: [
+    {
+      column: 'Columna 1 · Qué es el Derecho',
+      speech:
+        'El Derecho estudia la conducta humana en sociedad, pero no se reduce a la ley. Se apoya en tres pilares: la realidad, porque una norma que no se puede cumplir no sirve; las normas, que dicta el legislador; y los principios, que dicen qué es justo. Por sus causas: la materia es la conducta humana, la forma es la justicia, lo produce la ley y su fin es el bien común.',
+    },
+    {
+      column: 'Columna 2 · Estado y Nación',
+      speech:
+        'El Derecho lo crea y lo aplica el Estado: la organización jurídica y política de una población en un territorio, con poder y un gobierno. No es lo mismo que la Nación, que es una comunidad sociológica unida por historia, lengua y cultura: puede haber Nación sin Estado (el pueblo kurdo). Cuando el Estado se somete a normas justas y sanciona a quien las viola, hay Estado de Derecho; y las normas de orden público nadie puede dejarlas sin efecto (art. 12 CCyCN).',
+    },
+    {
+      column: 'Columna 3 · Fuentes y ramas',
+      speech:
+        'Las normas nacen de las fuentes: la ley, que es la principal y obliga; la costumbre; la jurisprudencia, que son fallos reiterados; y la doctrina, que orienta pero no obliga. El Derecho se divide en público, donde el Estado actúa con poder, y privado, entre particulares en igualdad. Una ley nace por iniciativa, sanción de las dos cámaras, promulgación del Ejecutivo y publicación en el Boletín Oficial.',
+    },
+    {
+      column: 'Cierre',
+      speech: 'Este es el marco de todo el curso: dentro de él actúan las personas, que son el tema de la Unidad 2.',
+    },
+  ],
+  keyPhrases: [
+    'realidad, normas y principios',
+    'bien común',
+    'Estado de Derecho',
+    'orden público (art. 12 CCyCN)',
+    'jerarquía normativa (art. 31 CN)',
+    'sentido amplio / estricto',
+  ],
+  synopticCharts: [
+    {
+      title: 'El Estado',
+      rootLabel: 'Estado',
+      rootDetail: 'Grupo de individuos establecidos en un territorio y sujetos a un mismo gobierno',
+      branches: [
+        {
+          label: 'Elementos',
+          children: [
+            { label: 'Población', detail: 'los habitantes' },
+            { label: 'Territorio', detail: 'donde vive la población y se ejerce la soberanía' },
+            { label: 'Poder', detail: 'capacidad del Estado para lograr sus fines' },
+            { label: 'Gobierno', detail: 'los órganos que ejercen ese poder' },
+          ],
+        },
+        { label: 'Estado de Derecho', detail: 'hay un orden jurídico justo y sus transgresiones se sancionan' },
+        { label: 'Orden jurídico', detail: 'normas vigentes en un lugar y tiempo (derecho positivo)' },
+        {
+          label: 'Orden público',
+          detail: 'condiciones fundamentales de la vida social; no se alteran por voluntad de las partes ni por normas extranjeras',
+          example: 'renunciar a las vacaciones a cambio de un bono es nulo',
+        },
+      ],
+    },
+    {
+      title: 'Fuentes del Derecho',
+      rootLabel: 'Fuentes',
+      branches: [
+        {
+          label: 'Ley',
+          detail: 'norma general y obligatoria dictada por autoridad competente; es la fuente principal',
+          example: 'el Código Civil y Comercial (Ley 26.994)',
+        },
+        {
+          label: 'Costumbre',
+          detail: 'conducta repetida que la comunidad considera obligatoria',
+          example: 'usos del comercio en una plaza determinada',
+        },
+        {
+          label: 'Jurisprudencia',
+          detail: 'criterio que surge de fallos reiterados, sobre todo de la Corte Suprema',
+          example: 'fallo «Rivademar» (CSJN, 1989) sobre autonomía municipal',
+        },
+        {
+          label: 'Doctrina',
+          detail: 'estudios y opiniones de juristas; no obliga, pero ayuda a interpretar',
+          example: 'un tratado de Derecho Civil citado en una sentencia',
+        },
+      ],
+    },
+    {
+      title: 'Ramas del Derecho (según la cátedra)',
+      rootLabel: 'Derecho',
+      branches: [
+        {
+          label: 'Público',
+          detail: 'el Estado interviene con poder (subordinación)',
+          children: [
+            { label: 'Constitucional', detail: 'organización del Estado y derechos fundamentales' },
+            { label: 'Administrativo', detail: 'actividad de la Administración', example: 'contratos administrativos y licitaciones (U5)' },
+            { label: 'Penal', detail: 'delitos y penas', example: 'lesiones culposas en un accidente de obra (U3)' },
+            { label: 'Procesal', detail: 'reglas del juicio' },
+            { label: 'Financiero y tributario', detail: 'presupuesto, recursos e impuestos' },
+          ],
+        },
+        {
+          label: 'Privado',
+          detail: 'relaciones entre particulares en igualdad (coordinación)',
+          children: [
+            { label: 'Civil', detail: 'personas, actos, obligaciones, contratos y derechos reales', example: 'U2, U3, U4 y U6' },
+            { label: 'Comercial', detail: 'actividad empresaria y sociedades', example: 'U7' },
+            { label: 'Laboral', detail: 'contrato de trabajo; muchas normas de orden público', example: 'U8' },
+            { label: 'Internacional privado', detail: 'relaciones entre particulares con elementos de distintos países' },
+          ],
+        },
+      ],
+    },
+  ],
+  comparisonTables: [
+    {
+      title: 'Estado, Nación y gobierno',
+      headers: ['Aspecto', 'Estado', 'Nación'],
+      rows: [
+        ['Qué es', 'Organización jurídica y política', 'Comunidad sociológica y cultural'],
+        ['Se compone de', 'Población, territorio, poder y gobierno', 'Personas unidas por historia, lengua, cultura y un destino común'],
+        ['Territorio', 'Indispensable', 'No es necesario'],
+        ['Orden jurídico', 'Lo crea y lo aplica; es persona jurídica pública', 'No tiene uno propio'],
+        ['Pueden no coincidir', 'Estado con varias naciones: Bolivia, España', 'Nación sin Estado: el pueblo kurdo'],
+        ['¿Y el gobierno?', 'Es un elemento del Estado: los gobiernos cambian, el Estado permanece', '—'],
+      ],
+    },
+  ],
+  classNotes: [
+    'El Derecho estudia la conducta del hombre y no es sólo la ley: no se puede ignorar la realidad (si una ley es cumplible), pero tampoco legalizar todo lo que pasa; hay que respetar los principios.',
+    'Definición por causas: fenómeno complejo con causa material en la conducta humana en interferencia intersubjetiva, formal en la justicia, eficiente en la ley y final en el bien común.',
+    'Ley en sentido amplio: toda norma jurídica. En sentido estricto: la sancionada por el Legislativo y promulgada por el Ejecutivo.',
+    'Derecho anglosajón: los usos y costumbres no escritos tienen valor de ley.',
+    'Ley y decreto: la ley la dicta el Congreso y el decreto el Ejecutivo; la ley tiene más jerarquía.',
+  ],
 };
 
-const { mc, tf, cs, os } = createUnitQuestionFactory('U1');
+const { mc, tf, cs, os, dc } = createUnitQuestionFactory('U1');
 
 export const questionsU1: readonly Question[] = [
   mc({
@@ -432,5 +560,28 @@ export const questionsU1: readonly Question[] = [
     explanation:
       'Es la pirámide que recorre la U5: Constitución → Ley 24.156 → Dto. 1023/01 (delegado, con rango de ley) → Dto. 1030/16 (reglamentario) → Disposición ONC 62/2024. Una norma de abajo nunca puede contradecir a una de arriba (art. 31 CN).',
     legalRef: 'Arts. 31 y 75 inc. 22 CN',
+  }),
+  dc({
+    id: 'u1-dc-01',
+    topic: 'Elementos del Estado',
+    difficulty: 1,
+    firstMidterm: true,
+    prompt: 'Completá el esquema conceptual: ¿qué elemento del Estado falta?',
+    diagramTitle: 'Elementos del Estado',
+    rootLabel: 'Estado',
+    rootSubtitle: 'Organización jurídico-política; persona jurídica pública',
+    relationLabel: 'se compone de',
+    nodes: [
+      { label: 'Población', detail: 'Los habitantes' },
+      { label: 'Territorio', detail: 'Donde vive la población y se ejerce la soberanía' },
+      { label: 'Poder', detail: 'Capacidad del Estado para lograr sus fines' },
+      { label: 'Gobierno', detail: 'Los órganos que ejercen el poder: cambian, el Estado permanece', isMissing: true },
+    ],
+    answer: 'Gobierno',
+    distractors: ['Nación', 'Orden público', 'Jurisprudencia'],
+    at: 2,
+    explanation:
+      'El Estado es el grupo de individuos establecidos en un territorio y sujetos a un mismo gobierno: población, territorio, poder y gobierno. La Nación es una comunidad sociológica que puede no tener Estado; el orden público limita la autonomía de la voluntad y la jurisprudencia es una fuente del Derecho.',
+    legalRef: 'Notas de clase U1 — elementos del Estado',
   }),
 ];

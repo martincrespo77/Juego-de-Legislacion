@@ -12,7 +12,7 @@ export const FIRST_MIDTERM_UNIT_IDS = ['U1', 'U2', 'U3', 'U4', 'U5'] as const sa
 
 export type LawBranch = 'base' | 'privado' | 'publico' | 'laboral';
 
-export type QuestionType = 'multiple-choice' | 'true-false' | 'case-study' | 'order-sequence';
+export type QuestionType = 'multiple-choice' | 'true-false' | 'case-study' | 'order-sequence' | 'diagram-complete';
 
 export type Difficulty = 1 | 2 | 3;
 
@@ -62,11 +62,33 @@ export interface OrderSequenceQuestion extends QuestionBase {
   readonly items: readonly string[];
 }
 
+export interface DiagramNode {
+  readonly label: string;
+  readonly detail?: string;
+  /** Exactamente un nodo del esquema tiene `isMissing: true`. */
+  readonly isMissing?: boolean;
+  /** Qué parte falta completar en ese nodo: el nombre del elemento ('label') o su definición ('detail'). Por defecto 'label'. */
+  readonly missingTarget?: 'label' | 'detail';
+}
+
+/** Esquema gráfico conceptual (mapa/cuadro sinóptico) con un elemento o definición faltante. */
+export interface DiagramCompleteQuestion extends QuestionBase {
+  readonly type: 'diagram-complete';
+  readonly diagramTitle: string;
+  readonly rootLabel: string;
+  readonly rootSubtitle?: string;
+  readonly relationLabel?: string;
+  readonly nodes: readonly DiagramNode[];
+  readonly options: readonly [string, string, string, string];
+  readonly correctIndex: OptionIndex;
+}
+
 export type Question =
   | MultipleChoiceQuestion
   | TrueFalseQuestion
   | CaseStudyQuestion
-  | OrderSequenceQuestion;
+  | OrderSequenceQuestion
+  | DiagramCompleteQuestion;
 
 export interface ChalkboardColumn {
   readonly title: string;
@@ -76,6 +98,34 @@ export interface ChalkboardColumn {
 export interface ProfessorQuestion {
   readonly question: string;
   readonly answer: string;
+}
+
+/** Guión del examen oral: qué decir en cada columna del pizarrón. */
+export interface OralColumnScript {
+  readonly column: string;
+  readonly speech: string;
+}
+
+/** Rama de un cuadro sinóptico (llave `{`); admite ramas anidadas. */
+export interface SynopticBranch {
+  readonly label: string;
+  readonly detail?: string;
+  readonly example?: string;
+  readonly children?: readonly SynopticBranch[];
+}
+
+export interface SynopticChart {
+  readonly title: string;
+  readonly rootLabel: string;
+  readonly rootDetail?: string;
+  readonly branches: readonly SynopticBranch[];
+}
+
+/** Tabla comparativa: cada fila tiene tantas celdas como encabezados. */
+export interface ComparisonTable {
+  readonly title: string;
+  readonly headers: readonly string[];
+  readonly rows: readonly (readonly string[])[];
 }
 
 export interface UnitMetadata {
@@ -91,6 +141,12 @@ export interface UnitMetadata {
   /** Pizarrón del examen oral: Definición, Clasificación, Ejemplo y Relación. */
   readonly chalkboard: readonly [ChalkboardColumn, ChalkboardColumn, ChalkboardColumn];
   readonly professorQuestions: readonly ProfessorQuestion[];
+  /** Resumen de cátedra (opcional hasta completar las 8 unidades). */
+  readonly oralScript?: readonly OralColumnScript[];
+  readonly keyPhrases?: readonly string[];
+  readonly synopticCharts?: readonly SynopticChart[];
+  readonly comparisonTables?: readonly ComparisonTable[];
+  readonly classNotes?: readonly string[];
 }
 
 export interface GlossaryItem {
@@ -106,7 +162,8 @@ export type GameMode =
   | 'unit-full'
   | 'first-midterm-sim'
   | 'final-sim'
-  | 'mistake-review';
+  | 'mistake-review'
+  | 'conceptual-oral';
 
 export interface MistakeEntry {
   readonly questionId: string;

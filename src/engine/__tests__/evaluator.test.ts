@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateAnswer, shuffleOrderItems } from '../evaluator';
-import { csQuestion, mcQuestion, osQuestion, seededRng, tfQuestion } from './fixtures';
+import { csQuestion, dcQuestion, mcQuestion, osQuestion, seededRng, tfQuestion } from './fixtures';
 
 describe('evaluateAnswer — multiple-choice', () => {
   const q = mcQuestion();
@@ -19,6 +19,20 @@ describe('evaluateAnswer — case-study', () => {
   it('acierta con el índice correcto y falla con otro', () => {
     expect(evaluateAnswer(q, { type: 'case-study', selectedIndex: 1 }).isCorrect).toBe(true);
     expect(evaluateAnswer(q, { type: 'case-study', selectedIndex: 0 }).isCorrect).toBe(false);
+  });
+});
+
+describe('evaluateAnswer — diagram-complete', () => {
+  const q = dcQuestion();
+  it('acierta sólo con el índice canónico correcto', () => {
+    expect(evaluateAnswer(q, { type: 'diagram-complete', selectedIndex: 2 })).toEqual({ isCorrect: true });
+    for (const i of [0, 1, 3] as const) {
+      expect(evaluateAnswer(q, { type: 'diagram-complete', selectedIndex: i }).isCorrect).toBe(false);
+    }
+  });
+  it('una respuesta de opción múltiple con el mismo índice no vale para un esquema', () => {
+    expect(evaluateAnswer(q, { type: 'multiple-choice', selectedIndex: 2 }).isCorrect).toBe(false);
+    expect(evaluateAnswer(mcQuestion(), { type: 'diagram-complete', selectedIndex: 2 }).isCorrect).toBe(false);
   });
 });
 

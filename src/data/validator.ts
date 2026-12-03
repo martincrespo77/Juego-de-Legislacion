@@ -6,6 +6,7 @@ import {
   type LawBranch,
   type Question,
   type QuestionType,
+  type SynopticBranch,
   type UnitId,
   type UnitMetadata,
 } from '../types/game';
@@ -27,6 +28,8 @@ export const BANK_RULES = {
     'true-false': 4,
     'case-study': 3,
     'order-sequence': 2,
+    // Etapa 5A: los esquemas se incorporan gradualmente; el piso por unidad se fija al poblarlos.
+    'diagram-complete': 0,
   } as Readonly<Record<QuestionType, number>>,
   minFirstMidtermPerUnit: 12,
   correctIndexShare: { min: 0.15, max: 0.4 },
@@ -37,6 +40,7 @@ export const BANK_RULES = {
   minExplanationLength: 60,
   minLegalRefLength: 5,
   minSequenceItems: 4,
+  diagramNodes: { min: 3, max: 8 },
   keyPoints: { min: 5, max: 7 },
   minProfessorQuestions: 5,
   minGlossaryItems: 22,
@@ -102,7 +106,16 @@ export interface ValidationReport {
   readonly errors: readonly string[];
 }
 
-const QUESTION_TYPES: readonly QuestionType[] = ['multiple-choice', 'true-false', 'case-study', 'order-sequence'];
+const QUESTION_TYPES: readonly QuestionType[] = ['multiple-choice', 'true-false', 'case-study', 'order-sequence', 'diagram-complete'];
+
+/** Variantes de 4 opciones con `correctIndex`: comparten el control anti-sesgo. */
+const CHOICE_TYPES = ['multiple-choice', 'case-study', 'diagram-complete'] as const;
+type ChoiceType = (typeof CHOICE_TYPES)[number];
+type ChoiceQuestion = Extract<Question, { type: ChoiceType }>;
+
+function isChoiceQuestion(q: Question): q is ChoiceQuestion {
+  return (CHOICE_TYPES as readonly string[]).includes(q.type);
+}
 
 function isBlank(value: string): boolean {
   return value.trim().length === 0;
@@ -136,6 +149,16 @@ function questionTexts(q: Question): string[] {
       return [...common, q.statement, ...q.justifications];
     case 'order-sequence':
       return [...common, q.sequenceLabel, ...q.items];
+    case 'diagram-complete':
+      return [
+        ...common,
+        q.diagramTitle,
+        q.rootLabel,
+        q.rootSubtitle ?? '',
+        q.relationLabel ?? '',
+        ...q.nodes.flatMap((n) => [n.label, n.detail ?? '']),
+        ...q.options,
+      ];
   }
 }
 
@@ -144,6 +167,7 @@ function distinctGroup(q: Question): { label: string; values: readonly string[] 
   switch (q.type) {
     case 'multiple-choice':
     case 'case-study':
+    case 'diagram-complete':
       return { label: 'opciones', values: q.options };
     case 'true-false':
       return { label: 'justificaciones', values: q.justifications };
@@ -196,11 +220,36 @@ function validateQuestionShape(q: Question, errors: string[]): void {
         errors.push(`${where}: la secuencia necesita al menos ${BANK_RULES.minSequenceItems} ítems`);
       }
       break;
+    case 'diagram-complete':
+      validateDiagramShape(q, where, errors);
+      break;
   }
 
   for (const text of questionTexts(q)) {
     const hit = FORBIDDEN_PATTERNS.find((pattern) => pattern.test(text));
     if (hit) errors.push(`${where}: contiene texto prohibido (${hit.source})`);
+  }
+}
+
+function validateDiagramShape(q: Extract<Question, { type: 'diagram-complete' }>, where: string, errors: string[]): void {
+  if (q.options.length !== 4) errors.push(`${where}: debe tener 4 opciones`);
+  if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3) {
+    errors.push(`${where}: correctIndex fuera de rango`);
+  }
+  if (isBlank(q.diagramTitle)) errors.push(`${where}: diagramTitle vacío`);
+  if (isBlank(q.rootLabel)) errors.push(`${where}: rootLabel vacío`);
+  const { min, max } = BANK_RULES.diagramNodes;
+  if (q.nodes.length < min || q.nodes.length > max) errors.push(`${where}: el esquema debe tener entre ${min} y ${max} nodos`);
+  const missing = q.nodes.filter((n) => n.isMissing === true);
+  if (missing.length !== 1) errors.push(`${where}: el esquema debe tener exactamente 1 nodo faltante (tiene ${missing.length})`);
+  for (const node of q.nodes) {
+    const target = node.missingTarget ?? 'label';
+    // Si falta la definición, el nombre del elemento es la consigna visible: no puede estar vacío.
+    if (node.isMissing === true && target === 'detail') {
+      if (isBlank(node.label)) errors.push(`${where}: el nodo faltante (definición) necesita label`);
+    } else if (node.isMissing !== true && isBlank(node.label)) {
+      errors.push(`${where}: hay nodos sin label`);
+    }
   }
 }
 
@@ -211,6 +260,43 @@ function validateIds(bank: ContentBank, errors: string[]): void {
     if (seen.has(id)) errors.push(`Id duplicado: ${id}`);
     seen.add(id);
   }
+}
+
+/** Bloques ricos del resumen de cátedra: opcionales, pero si están cargados no pueden tener huecos. */
+function validateStudyBlocks(unit: UnitMetadata, where: string, errors: string[]): string[] {
+  const texts: string[] = [];
+  for (const script of unit.oralScript ?? []) {
+    if (isBlank(script.column) || isBlank(script.speech)) errors.push(`${where}: guión oral con columna o texto vacío`);
+    texts.push(script.column, script.speech);
+  }
+  if ((unit.keyPhrases ?? []).some(isBlank)) errors.push(`${where}: hay palabras que suman vacías`);
+  texts.push(...(unit.keyPhrases ?? []));
+  const walk = (branches: readonly SynopticBranch[], chart: string): void => {
+    for (const branch of branches) {
+      if (isBlank(branch.label)) errors.push(`${where}: el cuadro «${chart}» tiene ramas sin label`);
+      texts.push(branch.label, branch.detail ?? '', branch.example ?? '');
+      walk(branch.children ?? [], chart);
+    }
+  };
+  for (const chart of unit.synopticCharts ?? []) {
+    if (isBlank(chart.title) || isBlank(chart.rootLabel)) errors.push(`${where}: cuadro sinóptico sin título o raíz`);
+    if (chart.branches.length === 0) errors.push(`${where}: el cuadro «${chart.title}» no tiene ramas`);
+    texts.push(chart.title, chart.rootLabel, chart.rootDetail ?? '');
+    walk(chart.branches, chart.title);
+  }
+  for (const table of unit.comparisonTables ?? []) {
+    if (isBlank(table.title) || table.headers.length < 2 || table.headers.some(isBlank)) {
+      errors.push(`${where}: tabla «${table.title}» sin título o con encabezados inválidos`);
+    }
+    if (table.rows.length === 0) errors.push(`${where}: la tabla «${table.title}» no tiene filas`);
+    if (table.rows.some((row) => row.length !== table.headers.length)) {
+      errors.push(`${where}: la tabla «${table.title}» tiene filas con distinta cantidad de celdas que encabezados`);
+    }
+    texts.push(table.title, ...table.headers, ...table.rows.flat());
+  }
+  if ((unit.classNotes ?? []).some(isBlank)) errors.push(`${where}: hay notas de clase vacías`);
+  texts.push(...(unit.classNotes ?? []));
+  return texts;
 }
 
 function validateUnits(units: readonly UnitMetadata[], errors: string[]): void {
@@ -245,6 +331,7 @@ function validateUnits(units: readonly UnitMetadata[], errors: string[]): void {
 
     const texts = [unit.title, unit.subtitle, unit.summary, ...unit.keyPoints, ...unit.chalkboard.flatMap((c) => [c.title, ...c.bullets])];
     texts.push(...unit.professorQuestions.flatMap((pq) => [pq.question, pq.answer]));
+    texts.push(...validateStudyBlocks(unit, where, errors));
     for (const text of texts) {
       const hit = FORBIDDEN_PATTERNS.find((pattern) => pattern.test(text));
       if (hit) errors.push(`${where}: contiene texto prohibido (${hit.source})`);
@@ -278,7 +365,7 @@ function validateVolume(questions: readonly Question[], errors: string[]): void 
 }
 
 function validateAntiBias(questions: readonly Question[], errors: string[]): void {
-  const choice = questions.filter((q) => q.type === 'multiple-choice' || q.type === 'case-study');
+  const choice = questions.filter(isChoiceQuestion);
   const { min: cMin, max: cMax } = BANK_RULES.correctIndexShare;
   for (const position of [0, 1, 2, 3]) {
     const s = share(choice.filter((q) => q.correctIndex === position).length, choice.length);
@@ -298,7 +385,7 @@ function validateAntiBias(questions: readonly Question[], errors: string[]): voi
     if (s < jMin || s > jMax) errors.push(`Sesgo: correctJustificationIndex ${position} representa ${percent(s)} (rango ${percent(jMin)}–${percent(jMax)})`);
   }
 
-  for (const type of ['multiple-choice', 'case-study'] as const) {
+  for (const type of CHOICE_TYPES) {
     const ofType = choice.filter((q) => q.type === type);
     const correctLengths: number[] = [];
     const distractorLengths: number[] = [];

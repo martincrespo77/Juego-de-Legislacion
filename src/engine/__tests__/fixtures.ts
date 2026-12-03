@@ -1,5 +1,6 @@
 import type {
   CaseStudyQuestion,
+  DiagramCompleteQuestion,
   Difficulty,
   MultipleChoiceQuestion,
   OrderSequenceQuestion,
@@ -73,6 +74,20 @@ export function osQuestion(o: BaseOverrides = {}, items?: readonly string[]): Or
     type: 'order-sequence',
     sequenceLabel: 'De mayor a menor jerarquía normativa',
     items: items ?? ['Constitución Nacional', 'Tratados internacionales', 'Leyes nacionales', 'Decretos'],
+  };
+}
+
+export function dcQuestion(o: BaseOverrides = {}): DiagramCompleteQuestion {
+  return {
+    ...base(o),
+    topic: 'Elementos del Estado',
+    type: 'diagram-complete',
+    diagramTitle: 'Elementos del Estado',
+    rootLabel: 'Estado',
+    relationLabel: 'se compone de',
+    nodes: [{ label: 'Población' }, { label: 'Territorio' }, { label: 'Poder' }, { label: 'Gobierno', isMissing: true }],
+    options: ['Nación', 'Orden público', 'Gobierno', 'Doctrina'],
+    correctIndex: 2,
   };
 }
 
