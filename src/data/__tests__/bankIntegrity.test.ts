@@ -11,6 +11,7 @@ import {
   MISTAKE_REVIEW_SIZE,
   UNIT_CAMPAIGN_SIZE,
   buildSessionQuestions,
+  conceptualTier,
   selectSessionQuestions,
 } from '../../engine/sessionBuilder';
 import { createInitialProfile, isSafeId } from '../../engine/storage';
@@ -601,10 +602,33 @@ describe('7. Integración del banco real con sessionBuilder', () => {
     expect(new Set(session.map((q) => q.id)).size).toBe(session.length);
     for (const unitId of UNIT_IDS) expect(session.filter((q) => q.unitId === unitId).length).toBeGreaterThanOrEqual(1);
     expect(session.some((q) => q.type === 'case-study')).toBe(false);
-    // Con ≥ 4 esquemas por unidad, la ronda global prioriza un esquema gráfico de cada unidad.
+    // La primera vuelta de la ronda global toma un esquema gráfico de cada unidad.
     for (const unitId of UNIT_IDS) {
       expect(session.some((q) => q.unitId === unitId && q.type === 'diagram-complete'), unitId).toBe(true);
     }
+  });
+
+  it.each([false, true])('conceptual-oral global (filtro ★: %s): mezcla esquemas y MC/VF conceptuales, sin casos', (onlyFirstMidterm) => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const session = selectSessionQuestions(ALL_QUESTIONS, { ...profile, onlyFirstMidtermFilter: onlyFirstMidterm }, { mode: 'conceptual-oral' }, seededRng(seed));
+      expect(session).toHaveLength(CONCEPTUAL_ORAL_SIZE);
+      const diagrams = session.filter((q) => q.type === 'diagram-complete');
+      const spoken = session.filter((q) => q.type === 'multiple-choice' || q.type === 'true-false');
+      expect(diagrams.length).toBeGreaterThanOrEqual(5);
+      expect(spoken.length).toBeGreaterThanOrEqual(5);
+      expect(spoken.every((q) => conceptualTier(q) === 1)).toBe(true);
+      expect(session.some((q) => q.type === 'case-study')).toBe(false);
+    }
+  });
+
+  it.each(UNIT_IDS)('conceptual-oral %s: entran todos sus esquemas y el resto son MC/VF, las conceptuales primero', (unitId) => {
+    const total = ofType(QUESTIONS_BY_UNIT[unitId], 'diagram-complete').length;
+    const conceptual = QUESTIONS_BY_UNIT[unitId].filter((q) => conceptualTier(q) === 1).length;
+    const session = selectSessionQuestions(ALL_QUESTIONS, profile, { mode: 'conceptual-oral', unitId, onlyFirstMidterm: false }, seededRng(9));
+    expect(session).toHaveLength(CONCEPTUAL_ORAL_SIZE);
+    expect(session.filter((q) => q.type === 'diagram-complete')).toHaveLength(total);
+    expect(session.filter((q) => q.type === 'multiple-choice' || q.type === 'true-false')).toHaveLength(CONCEPTUAL_ORAL_SIZE - total);
+    expect(session.filter((q) => conceptualTier(q) === 1)).toHaveLength(Math.min(conceptual, CONCEPTUAL_ORAL_SIZE - total));
   });
 
   it('conceptual-oral de U1 con filtro ★: incluye el esquema y sólo preguntas ★', () => {

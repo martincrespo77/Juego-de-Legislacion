@@ -252,14 +252,43 @@ describe('conceptual-oral', () => {
     expect(result).toHaveLength(small.length);
   });
 
-  it('global: reparte en forma equilibrada entre U1..U8 y prioriza esquemas', () => {
+  it('por unidad con muchos conceptuales: entran todos los esquemas y el resto son MC/VF conceptuales', () => {
+    const rich = [
+      ...Array.from({ length: 5 }, (_, i) => dcQuestion({ id: `d${i}`, unitId: 'U1' })),
+      ...Array.from({ length: 15 }, (_, i) => ({ ...mcQuestion({ id: `m${i}`, unitId: 'U1' }), topic: 'Elementos del acto jurídico' })),
+      ...Array.from({ length: 4 }, (_, i) => csQuestion({ id: `k${i}`, unitId: 'U1' })),
+    ];
+    for (const seed of [1, 2, 3, 4]) {
+      const result = selectSessionQuestions(rich, createInitialProfile(), { mode: 'conceptual-oral', unitId: 'U1', onlyFirstMidterm: false }, seededRng(seed));
+      expect(result).toHaveLength(CONCEPTUAL_ORAL_SIZE);
+      expect(result.filter((q) => q.type === 'diagram-complete')).toHaveLength(5);
+      expect(result.filter((q) => q.type === 'multiple-choice')).toHaveLength(9);
+    }
+  });
+
+  it('global con ≥ 4 esquemas por unidad: mezcla esquemas y MC/VF conceptuales, sin casos', () => {
+    const rich = UNIT_IDS.flatMap((unitId) => [
+      ...Array.from({ length: 4 }, (_, i) => dcQuestion({ id: `${unitId}-d${i}`, unitId })),
+      { ...mcQuestion({ id: `${unitId}-m`, unitId }), topic: 'Clasificación de las cosas' },
+      { ...tfQuestion({ id: `${unitId}-t`, unitId }), topic: 'Concepto de dolo' },
+      csQuestion({ id: `${unitId}-k`, unitId }),
+    ]);
+    const result = selectSessionQuestions(rich, createInitialProfile(), { mode: 'conceptual-oral' }, seededRng(6));
+    expect(result).toHaveLength(CONCEPTUAL_ORAL_SIZE);
+    expect(result.filter((q) => q.type === 'diagram-complete')).toHaveLength(8);
+    expect(result.filter((q) => q.type === 'multiple-choice' || q.type === 'true-false')).toHaveLength(6);
+  });
+
+  it('global: reparte en forma equilibrada entre U1..U8 y alterna esquemas con conceptuales', () => {
     for (const seed of [1, 2, 3, 4]) {
       const result = selectSessionQuestions(cBank, createInitialProfile(), { mode: 'conceptual-oral', onlyFirstMidterm: false }, seededRng(seed));
       expect(result).toHaveLength(CONCEPTUAL_ORAL_SIZE);
       const counts = Object.values(countByUnit(result));
       expect(counts).toHaveLength(8);
       expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
-      expect(result.every((q) => q.type === 'diagram-complete')).toBe(true);
+      // 1.ª ronda: un esquema por unidad (8); 2.ª ronda: conceptuales (6).
+      expect(result.filter((q) => q.type === 'diagram-complete')).toHaveLength(8);
+      expect(result.filter((q) => conceptualTier(q) === 1)).toHaveLength(6);
     }
   });
 

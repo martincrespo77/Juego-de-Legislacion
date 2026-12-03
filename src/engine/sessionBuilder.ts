@@ -186,8 +186,9 @@ const CONCEPTUAL_PATTERN =
   /concepto|defini|element|clasifica|caracter|diferencia|distin|qué es|pilares|causas|tipos|clases|requisitos|naturaleza|principio|fuentes|esquema/i;
 
 /**
- * Prioridad conceptual de una pregunta para el examen oral (menor = más prioritaria):
+ * Nivel conceptual de una pregunta para el examen oral:
  * 0 esquemas · 1 MC/VF conceptuales · 2 otras MC/VF · 3 secuencias · 4 casos prácticos.
+ * Los niveles 0 y 1 comparten la máxima prioridad (se alternan); del 2 en adelante son respaldo.
  */
 export function conceptualTier(question: Question): 0 | 1 | 2 | 3 | 4 {
   switch (question.type) {
@@ -209,12 +210,22 @@ export function conceptualTier(question: Question): 0 | 1 | 2 | 3 | 4 {
   }
 }
 
-/** Ordena por prioridad conceptual, barajando dentro de cada nivel. */
+/** Alterna un elemento de cada lista (empezando por la primera); el sobrante de la más larga va al final. */
+function interleave<T>(first: readonly T[], second: readonly T[]): T[] {
+  const length = Math.max(first.length, second.length);
+  return range(length).flatMap((i) => [...first.slice(i, i + 1), ...second.slice(i, i + 1)]);
+}
+
+/**
+ * Ordena para el oral, barajando dentro de cada nivel: esquemas y MC/VF
+ * conceptuales alternados (niveles 0 y 1), y después los niveles 2, 3 y 4 como
+ * respaldo. Sin la alternancia, un banco con muchos esquemas dejaría sin lugar a
+ * las preguntas conceptuales en la ronda global.
+ */
 function rankConceptual(pool: readonly Question[], rng: Rng): Question[] {
-  return shuffle(pool, rng)
-    .map((question, order) => ({ question, order, tier: conceptualTier(question) }))
-    .sort((a, b) => a.tier - b.tier || a.order - b.order)
-    .map((entry) => entry.question);
+  const shuffled = shuffle(pool, rng);
+  const ofTier = (tier: ReturnType<typeof conceptualTier>) => shuffled.filter((q) => conceptualTier(q) === tier);
+  return [...interleave(ofTier(0), ofTier(1)), ...ofTier(2), ...ofTier(3), ...ofTier(4)];
 }
 
 function buildConceptualOral(
