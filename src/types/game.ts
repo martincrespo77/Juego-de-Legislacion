@@ -141,12 +141,12 @@ export interface UnitMetadata {
   /** Pizarrón del examen oral: Definición, Clasificación, Ejemplo y Relación. */
   readonly chalkboard: readonly [ChalkboardColumn, ChalkboardColumn, ChalkboardColumn];
   readonly professorQuestions: readonly ProfessorQuestion[];
-  /** Resumen de cátedra (opcional hasta completar las 8 unidades). */
-  readonly oralScript?: readonly OralColumnScript[];
-  readonly keyPhrases?: readonly string[];
-  readonly synopticCharts?: readonly SynopticChart[];
-  readonly comparisonTables?: readonly ComparisonTable[];
-  readonly classNotes?: readonly string[];
+  /** Resumen de cátedra: obligatorio y no vacío en las 8 unidades (lo exige el validador). */
+  readonly oralScript: readonly OralColumnScript[];
+  readonly keyPhrases: readonly string[];
+  readonly synopticCharts: readonly SynopticChart[];
+  readonly comparisonTables: readonly ComparisonTable[];
+  readonly classNotes: readonly string[];
 }
 
 export interface GlossaryItem {

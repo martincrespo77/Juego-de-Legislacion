@@ -68,9 +68,139 @@ export const unitU8: UnitMetadata = {
       answer: 'Los trabajos peligrosos o insalubres, las horas extra y el trabajo nocturno.',
     },
   ],
+  oralScript: [
+    {
+      column: 'Columna 1 · Concepto (art. 21 LCT)',
+      speech:
+        'Hay contrato de trabajo cuando una persona humana presta servicios a otra, bajo su dependencia, a cambio de una remuneración. La dependencia es lo que lo distingue de una locación de servicios. No importa cómo lo llamen las partes: si hay dependencia real, es contrato de trabajo, y la sola prestación de servicios hace presumir que existe.',
+    },
+    {
+      column: 'Columna 2 · Capacidad',
+      speech:
+        'La capacidad plena es a los 18 años. Entre 16 y 18 se puede trabajar con autorización, y entre 14 y 16 sólo en la empresa familiar, hasta 3 horas por día. A los adolescentes se les prohíbe el trabajo insalubre, las horas extra y el nocturno.',
+    },
+    {
+      column: 'Columna 3 · Modalidades',
+      speech:
+        'La regla es el contrato por tiempo indeterminado, con período de prueba. Las excepciones son plazo fijo, que es escrito y dura hasta 5 años; temporada; eventual; de equipo; tiempo parcial y aprendizaje. La pasantía y la beca no son contratos de trabajo.',
+    },
+    {
+      column: 'Cierre',
+      speech: 'Como el trabajador es la parte débil, estas normas son de orden público: no se pueden pactar en su contra. Así vuelvo a la Unidad 1.',
+    },
+  ],
+  keyPhrases: ['relación de dependencia', 'primacía de la realidad', 'orden público laboral', 'Ley 20.744', 'período de prueba'],
+  synopticCharts: [
+    {
+      title: 'Contrato de trabajo: componentes y características',
+      rootLabel: 'Contrato de trabajo',
+      rootDetail: 'Ley 20.744 (LCT)',
+      branches: [
+        {
+          label: 'Componentes',
+          children: [
+            { label: 'Sujetos', detail: 'trabajador (persona humana) y empleador (persona humana, conjunto de personas o persona jurídica)' },
+            { label: 'Objeto', detail: 'trabajo o tarea lícita: no prohibida ni contraria a la moral' },
+            { label: 'Causa', detail: 'remuneración' },
+            { label: 'Relación de trabajo', detail: 'la prestación efectiva bajo dependencia (art. 22)' },
+          ],
+        },
+        {
+          label: 'Características',
+          children: [
+            { label: 'Consensual', detail: 'acuerdo de voluntades' },
+            { label: 'Personal', detail: 'el trabajador no puede hacerse reemplazar' },
+            { label: 'Forma y nombre irrelevantes', detail: 'importa lo que realmente pasa' },
+            { label: 'Plazo', detail: 'cierto o incierto' },
+            { label: 'Extranjeros', detail: 'según la Ley de Migraciones 25.871' },
+            { label: 'Prueba y presunción', detail: 'prestar servicios hace presumir el contrato (art. 23)' },
+            { label: 'Forma', detail: 'libre, escrita o verbal, salvo que una ley o convenio colectivo exija otra' },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Capacidad de las partes: trabajador y empleador',
+      rootLabel: 'Capacidad',
+      branches: [
+        {
+          label: 'Trabajador',
+          children: [
+            { label: 'Plena', detail: 'mayores de 18; menores emancipados por matrimonio; extranjeros mayores de 18 con permiso' },
+            {
+              label: 'Limitada',
+              detail:
+                '16 a 18 años si viven en forma independiente o con autorización (Ley 26.390); 14 a 16 en la empresa familiar: hasta 3 h diarias y 15 h semanales',
+            },
+            { label: 'Prohibido al adolescente', detail: 'trabajos peligrosos o insalubres, horas extra, trabajo nocturno' },
+            {
+              label: 'Permitido al adolescente',
+              detail: 'afiliarse a un sindicato (delegado a los 18, órganos directivos a los 21); estar en juicio laboral',
+            },
+          ],
+        },
+        {
+          label: 'Empleador',
+          children: [
+            { label: 'Plena', detail: 'mayores de 18; emancipados' },
+            { label: 'Sin capacidad', detail: 'menores no emancipados, interdictos, declarados incapaces en juicio' },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Contratos no laborales y contenido mínimo',
+      rootLabel: 'Otros puntos',
+      branches: [
+        {
+          label: 'No laborales',
+          children: [
+            { label: 'Pasantías', detail: 'contrato educativo entre institución y empresa para la práctica de alumnos; sin indemnización' },
+            { label: 'Becas', detail: 'capacitación e inserción laboral' },
+          ],
+        },
+        {
+          label: 'Contenido mínimo',
+          detail:
+            'lugar y fecha; partes; categoría del puesto; lugar y tiempo de trabajo (jornada, horario, turnos, nocturnidad); duración y período de prueba; retribución; vacaciones; preaviso; convenio colectivo; firmas',
+        },
+      ],
+    },
+  ],
+  comparisonTables: [
+    {
+      title: 'Modalidades del contrato de trabajo',
+      headers: ['Modalidad', 'Rasgos', 'Ejemplo'],
+      rows: [
+        [
+          'Tiempo indeterminado',
+          'Regla general: dura hasta que el trabajador se jubile. Empieza con un período de prueba de 3 meses según la cursada; la Ley 27.742 (2024) lo extendió a 6 meses (confirmarlo con la cátedra).',
+          'Ingeniero de planta',
+        ],
+        [
+          'Plazo fijo',
+          'Escrito, con causa y plazo (máximo 5 años). Preaviso de 1 a 2 meses antes del vencimiento; si falta, pasa a tiempo indeterminado (salvo contratos de menos de 1 mes).',
+          'Proyecto de 2 años',
+        ],
+        ['Temporada', 'Indeterminado de prestación discontinua: en el receso se suspenden derechos y obligaciones.', 'Planta de empaque de fruta en cosecha'],
+        ['Eventual', 'Por escrito; termina con la obra o servicio extraordinario. Sin plazo previsible.', 'Reemplazo de un trabajador con licencia'],
+        ['De equipo', 'Se contrata con un coordinador que representa al grupo; cada integrante está en relación de dependencia.', 'Cuadrilla de montaje'],
+        ['Tiempo parcial', 'Menos de 2/3 de la jornada habitual.', 'Jornada de 48 h → hasta 32 h'],
+        ['Aprendizaje', 'Por escrito, con un joven sin empleo; de 3 meses a 1 año; al vencer no hay indemnización.', 'Aprendiz de tornería'],
+      ],
+    },
+  ],
+  classNotes: [
+    'Ubicación: la cátedra pone al Derecho laboral en el Derecho privado, con muchas normas de orden público que protegen al trabajador (por eso algunos autores lo llaman derecho social).',
+    'Primacía de la realidad: no importa el nombre que le pongan las partes sino la dependencia real; un «monotributista» con horario fijo y órdenes es trabajador dependiente.',
+    'Presunción del art. 23 LCT: el hecho de prestar servicios hace presumir la existencia de un contrato de trabajo.',
+    'Límites del ius variandi (art. 66 LCT): el empleador puede cambiar formas y modalidades sólo si es razonable, no altera modalidades esenciales y no causa perjuicio material ni moral al trabajador.',
+    'Pasantía vs relación laboral: la pasantía es un contrato educativo entre la institución y la empresa, no genera indemnización; si encubre una relación de dependencia, es contrato de trabajo.',
+    'Plazo fijo sin preaviso: se convierte en contrato por tiempo indeterminado.',
+  ],
 };
 
-const { mc, tf, cs, os } = createUnitQuestionFactory('U8');
+const { mc, tf, cs, os, dc } = createUnitQuestionFactory('U8');
 
 export const questionsU8: readonly Question[] = [
   mc({
@@ -467,5 +597,170 @@ export const questionsU8: readonly Question[] = [
     explanation:
       'El contrato por tiempo indeterminado es la regla: se celebra con forma libre, empieza con un período de prueba y se consolida. Si el empleador despide sin causa, debe preavisar (o pagar la indemnización sustitutiva) y abonar la indemnización del art. 245.',
     legalRef: 'Arts. 48, 90, 92 bis, 231 y 245 LCT',
+  }),
+  dc({
+    id: 'u8-dc-01',
+    topic: 'Componentes del contrato de trabajo',
+    difficulty: 1,
+    firstMidterm: false,
+    prompt: 'Completá el esquema: ¿qué componente del contrato de trabajo falta?',
+    diagramTitle: 'Componentes del contrato de trabajo (art. 21 LCT)',
+    rootLabel: 'Contrato de trabajo',
+    rootSubtitle: 'Ley 20.744',
+    relationLabel: 'se compone de',
+    nodes: [
+      { label: 'Trabajador', detail: 'Siempre persona humana' },
+      { label: 'Empleador', detail: 'Persona humana o jurídica' },
+      { label: 'Objeto', detail: 'Tarea lícita' },
+      { label: 'Causa', detail: 'La remuneración', isMissing: true },
+      { label: 'Relación de dependencia', detail: 'Lo distingue de la locación de servicios' },
+    ],
+    answer: 'Causa',
+    distractors: ['Forma escrita', 'Plazo cierto', 'Afectio societatis'],
+    at: 1,
+    explanation:
+      'Componentes: sujetos (trabajador persona humana y empleador humano o jurídico), objeto (tarea lícita), causa (la remuneración) y la relación de dependencia. La forma es libre y el plazo puede ser cierto o incierto; la affectio societatis es propia de la sociedad (U7).',
+    legalRef: 'Arts. 21, 22 y 26 LCT',
+  }),
+  dc({
+    id: 'u8-dc-02',
+    topic: 'Dependencia',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: 'Completá la definición conceptual de la subordinación señalada.',
+    diagramTitle: 'Triple subordinación de la dependencia',
+    rootLabel: 'Relación de dependencia',
+    rootSubtitle: 'Distingue al contrato de trabajo',
+    relationLabel: 'implica',
+    nodes: [
+      {
+        label: 'Subordinación jurídica',
+        detail: 'El empleador dirige y organiza; el trabajador acata órdenes',
+        isMissing: true,
+        missingTarget: 'detail',
+      },
+      { label: 'Subordinación económica', detail: 'Trabaja por cuenta ajena a cambio del salario' },
+      { label: 'Subordinación técnica', detail: 'Sigue los métodos y criterios técnicos de la empresa' },
+    ],
+    answer: 'El empleador dirige y organiza; el trabajador acata órdenes',
+    distractors: [
+      'Trabaja por cuenta ajena a cambio del salario',
+      'Sigue los métodos técnicos que fija la empresa',
+      'Elige libremente horario, lugar y modo de trabajo',
+    ],
+    at: 0,
+    explanation:
+      'La dependencia tiene tres caras: jurídica (facultades de dirección y organización del empleador; el trabajador cumple órdenes y horario), económica (trabaja por cuenta ajena, por un salario) y técnica (se somete a los métodos de la empresa). Elegir libremente cómo trabajar es propio del trabajador autónomo.',
+    legalRef: 'Arts. 21, 64 y 65 LCT',
+  }),
+  dc({
+    id: 'u8-dc-03',
+    topic: 'Capacidad laboral por edad',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: 'Completá el esquema de capacidad laboral: ¿qué tramo falta?',
+    diagramTitle: 'Capacidad laboral por edades',
+    rootLabel: 'Capacidad del trabajador',
+    rootSubtitle: 'LCT y Ley 26.390',
+    relationLabel: 'según la edad',
+    nodes: [
+      { label: 'Plena desde 18 años', detail: 'También emancipados por matrimonio' },
+      { label: 'Limitada 16–18', detail: 'Con autorización o si vive en forma independiente' },
+      { label: 'Empresa familiar 14–16', detail: 'Máx. 3 h por día y 15 h por semana', isMissing: true },
+      { label: 'Prohibido al adolescente', detail: 'Insalubre, horas extra y nocturno' },
+    ],
+    answer: 'Empresa familiar 14–16',
+    distractors: ['Pasantía desde 12 años', 'Aprendizaje 10–14', 'Plena desde 16 años'],
+    at: 3,
+    explanation:
+      'Capacidad plena a los 18; limitada entre 16 y 18 (con autorización o viviendo en forma independiente); entre 14 y 16 sólo en la empresa familiar, hasta 3 h diarias y 15 semanales. A los adolescentes se les prohíbe el trabajo peligroso o insalubre, las horas extra y el nocturno.',
+    legalRef: 'Ley 26.390; arts. 32 y 189 bis LCT',
+  }),
+  dc({
+    id: 'u8-dc-04',
+    topic: 'Modalidades y contratos no laborales',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: 'Completá el esquema: ¿qué corresponde al nodo faltante?',
+    diagramTitle: 'Modalidades laborales vs. contratos no laborales',
+    rootLabel: 'Prestación de servicios',
+    rootSubtitle: 'Regla y excepciones de la LCT',
+    relationLabel: 'puede ser',
+    nodes: [
+      { label: 'Tiempo indeterminado', detail: 'La regla, con período de prueba' },
+      { label: 'Plazo fijo', detail: 'Escrito, con causa; máx. 5 años' },
+      { label: 'Otras modalidades', detail: 'Temporada, eventual, equipo, tiempo parcial, aprendizaje' },
+      { label: 'No laborales', detail: 'Pasantías y becas: sin indemnización', isMissing: true },
+    ],
+    answer: 'No laborales',
+    distractors: ['De dependencia', 'De empleo público', 'A prueba'],
+    at: 2,
+    explanation:
+      'La LCT fija la regla (tiempo indeterminado) y las modalidades de excepción: plazo fijo, temporada, eventual, equipo, tiempo parcial y aprendizaje. Pasantías y becas no son contratos de trabajo: la pasantía es un contrato educativo y no genera indemnización.',
+    legalRef: 'Arts. 90–102 LCT; Ley 26.427 de pasantías',
+  }),
+  mc({
+    id: 'u8-mc-15',
+    topic: 'Contenido mínimo del contrato',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: '¿Cuál de estos datos integra el contenido mínimo de un contrato de trabajo?',
+    answer: 'La categoría del puesto y la jornada',
+    distractors: ['El capital social y las cuotas', 'La garantía de mantenimiento', 'El número de matrícula del escribano'],
+    at: 0,
+    explanation:
+      'Contenido mínimo: lugar y fecha, partes, categoría del puesto, lugar y tiempo de trabajo (jornada, horario, turnos, nocturnidad), duración y período de prueba, retribución, vacaciones, preaviso, convenio colectivo y firmas.',
+    legalRef: 'Cuadro sinóptico U8 — Contenido mínimo',
+  }),
+  tf({
+    id: 'u8-tf-06',
+    topic: 'Aprendizaje y pasantía',
+    difficulty: 2,
+    firstMidterm: false,
+    statement: 'El contrato de aprendizaje es laboral, mientras que la pasantía es un contrato educativo.',
+    isTrue: true,
+    justification: 'El aprendizaje es escrito, con un joven sin empleo, de 3 meses a 1 año; la pasantía no es laboral.',
+    wrongJustifications: [
+      'Ambos son contratos educativos que nunca generan relación laboral.',
+      'La pasantía es laboral y el aprendizaje es una beca de capacitación.',
+    ],
+    at: 1,
+    explanation:
+      'El aprendizaje es una modalidad del contrato de trabajo: por escrito, con un joven sin empleo, de 3 meses a 1 año y sin indemnización al vencer. La pasantía es un convenio educativo entre institución y empresa para la práctica de alumnos: no es contrato de trabajo.',
+    legalRef: 'Art. 1 Ley 25.013; Ley 26.427',
+  }),
+  mc({
+    id: 'u8-mc-16',
+    topic: 'Contrato de equipo',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: 'Una empresa contrata una cuadrilla de montaje a través de su coordinador. ¿Qué situación tienen los integrantes?',
+    answer: 'Cada uno está en relación de dependencia con el empleador',
+    distractors: [
+      'Sólo el coordinador es trabajador dependiente',
+      'Ninguno es dependiente: es una locación de obra',
+      'Forman una sociedad de hecho con el empleador',
+    ],
+    at: 2,
+    explanation:
+      'En el contrato de equipo el empleador contrata con un coordinador que representa al grupo, pero cada integrante está en relación de dependencia. No es una locación de obra ni una sociedad.',
+    legalRef: 'Art. 47 LCT; tabla U8 — Modalidades',
+  }),
+  tf({
+    id: 'u8-tf-07',
+    topic: 'Capacidad sindical del adolescente',
+    difficulty: 3,
+    firstMidterm: false,
+    statement: 'Un trabajador de 17 años puede afiliarse a un sindicato, pero recién a los 18 puede ser delegado.',
+    isTrue: true,
+    justification: 'Puede afiliarse; delegado desde los 18 y órganos directivos desde los 21.',
+    wrongJustifications: [
+      'No puede afiliarse hasta los 21 años, cuando adquiere capacidad sindical.',
+      'Puede integrar órganos directivos desde los 16 con autorización paterna.',
+    ],
+    at: 2,
+    explanation:
+      'Al adolescente le está permitido afiliarse a un sindicato y estar en juicio laboral. Para ser delegado necesita 18 años y para integrar órganos directivos, 21.',
+    legalRef: 'Ley 23.551; cuadro sinóptico U8 — Capacidad',
   }),
 ];

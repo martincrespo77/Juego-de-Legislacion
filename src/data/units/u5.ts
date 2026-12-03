@@ -77,9 +77,330 @@ export const unitU5: UnitMetadata = {
       answer: 'La penalidad la aplica el organismo dentro del contrato y es patrimonial. La sanción la aplica la ONC e impide contratar con el Estado mientras dure.',
     },
   ],
+  oralScript: [
+    {
+      column: 'Columna 1 · El contrato administrativo',
+      speech:
+        'El contrato administrativo es el que celebra el Estado con un particular para un fin público. Como está en juego el interés de todos y se usan fondos públicos, la Administración tiene cláusulas exorbitantes: puede modificar el contrato hasta un 20%, controlarlo y rescindirlo por interés público. Se rige por la Ley 24.156, el Decreto 1023/01 y su reglamento, el 1030/16. La Oficina Nacional de Contrataciones dicta las normas y cada unidad operativa contrata. Todo se apoya en principios: concurrencia, para que se presenten muchos oferentes; transparencia; igualdad de trato; publicidad y eficiencia.',
+    },
+    {
+      column: 'Columna 2 · Cómo se elige al contratista',
+      speech:
+        'La regla es la licitación pública; la privada y la contratación directa son excepciones. En la directa, la compulsa abreviada invita a varios y la adjudicación simple va con uno solo, por ejemplo por exclusividad. El procedimiento sigue un orden: solicitud, reserva del crédito, pliego, dictamen jurídico, autorización, publicación en el Boletín Oficial, ofertas con garantía del 5%, apertura, evaluación, dictamen de evaluación, otro dictamen jurídico, adjudicación y orden de compra. Con la notificación de la orden de compra se perfecciona el contrato.',
+    },
+    {
+      column: 'Columna 3 · Ejecución y control',
+      speech:
+        'El proveedor integra la garantía de cumplimiento del 10%, entrega, la comisión de recepción da conformidad y se paga a 30 días. Si hay caso fortuito o fuerza mayor no hay multa; si cambia el equilibrio del contrato, se puede renegociar. Si incumple, el organismo aplica penalidades, como la multa por mora, y la ONC puede sancionarlo con apercibimiento, suspensión o inhabilitación.',
+    },
+    {
+      column: 'Cierre',
+      speech: 'Es un contrato de la Unidad 4 con un régimen especial, porque una parte es el Estado.',
+    },
+  ],
+  keyPhrases: [
+    'interés público',
+    'cláusulas exorbitantes',
+    'ius variandi',
+    'concurrencia y transparencia',
+    'dictamen jurídico previo',
+    'orden de compra perfecciona el contrato',
+  ],
+  synopticCharts: [
+    {
+      title: 'Contrato administrativo: caracteres, cláusulas exorbitantes y elementos',
+      rootLabel: 'Contrato administrativo',
+      rootDetail:
+        'acto bilateral entre un particular y un órgano estatal, con desigualdad de partes y régimen exorbitante para proteger el interés público',
+      branches: [
+        {
+          label: 'Caracteres esenciales',
+          children: [
+            { label: 'Sujeto estatal', detail: 'una parte es persona jurídica pública' },
+            { label: 'Fin público', detail: 'su objeto satisface un interés general' },
+            { label: 'Cláusulas exorbitantes', detail: 'prerrogativas que serían ilícitas entre particulares' },
+            { label: 'Otros caracteres', detail: 'formalismo (forma escrita y procedimiento legal); efectos individuales y oponibles a terceros' },
+          ],
+        },
+        {
+          label: 'Cláusulas exorbitantes',
+          detail: 'límite: la Constitución y la razonabilidad (art. 12 Dto. 1023/01)',
+          children: [
+            { label: 'Ius variandi', detail: 'modificar unilateralmente el contrato con fundamento', example: 'aumentar hasta un 20% lo contratado' },
+            { label: 'Control, dirección y sanción', detail: 'la Administración inspecciona y aplica penalidades' },
+            { label: 'Rescisión unilateral', detail: 'por razones de interés público' },
+            { label: 'Desigualdad jurídica', detail: 'prima el interés público sobre el privado; no hay libertad contractual plena' },
+          ],
+        },
+        {
+          label: 'Elementos',
+          children: [
+            { label: 'Sujetos', detail: 'Administración (o privado con función delegada) y contratista' },
+            { label: 'Consentimiento y competencia', detail: 'voluntades válidas; aptitud legal para obligarse' },
+            {
+              label: 'Objeto',
+              detail: 'dar, hacer o no hacer: cierto, lícito, posible y de interés público',
+              example: 'obra pública, servicio público',
+            },
+            { label: 'Causa', detail: 'satisfacer un fin público' },
+            { label: 'Forma', detail: 'expresa y escrita; garantiza al particular' },
+          ],
+        },
+        {
+          label: 'Extinción',
+          children: [
+            { label: 'Normal', detail: 'cumplimiento del objeto o vencimiento del plazo' },
+            { label: 'Anormal', detail: 'rescisión bilateral o unilateral, fuerza mayor, otras' },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Sistema de contrataciones',
+      rootLabel: 'Sistema',
+      rootDetail: 'centralización normativa, descentralización operativa (art. 23 Dto. 1023/01)',
+      branches: [
+        {
+          label: 'Órgano rector',
+          detail: 'Oficina Nacional de Contrataciones (ONC): políticas, normas, pliego único, sistema de información, sanciones',
+        },
+        { label: 'Unidades operativas (UOC)', detail: 'gestionan las contrataciones en cada organismo; elaboran el Plan Anual de Contrataciones' },
+        { label: 'Unidad requirente', detail: 'pide el bien o servicio y fija especificaciones' },
+        { label: 'Comisión evaluadora', detail: '3 titulares + 3 suplentes; emite el dictamen de evaluación' },
+        { label: 'Comisión de recepción', detail: '3 + 3, ajenos al procedimiento; da la conformidad de lo recibido' },
+        { label: 'Herramientas', detail: 'COMPR.AR (trámite electrónico) y SIPRO (registro de proveedores)' },
+      ],
+    },
+    {
+      title: 'Ámbito y contratos (arts. 4 y 5 Dto. 1023/01)',
+      rootLabel: 'Régimen del Dto. 1023/01',
+      rootDetail: 'objeto: obtener obras, bienes y servicios con la mejor tecnología, a tiempo y al menor costo (art. 1)',
+      branches: [
+        {
+          label: 'Comprendidos (art. 4)',
+          children: [
+            {
+              label: 'Inc. a',
+              detail: 'compraventa, suministros, servicios, locaciones, consultoría, leasing, permutas, concesiones de uso de bienes del Estado',
+            },
+            { label: 'Inc. b', detail: 'obras públicas, concesiones de obra y de servicios públicos, licencias (fuera del reglamento 1030/16)' },
+          ],
+        },
+        {
+          label: 'Excluidos (art. 5)',
+          detail:
+            'empleo público, caja chica, contratos con Estados extranjeros u organismos multilaterales de crédito, operaciones de crédito público, defensa del país ante tribunales del exterior',
+        },
+      ],
+    },
+    {
+      title: 'Procedimientos de selección',
+      rootLabel: 'Selección del contratista',
+      rootDetail: 'arts. 24–25 Dto. 1023/01',
+      branches: [
+        {
+          label: 'Licitación pública',
+          detail: 'convocatoria abierta a cualquier interesado; criterio económico; es la regla general',
+          example: 'compra de 40 notebooks para una escuela',
+        },
+        {
+          label: 'Concurso público',
+          detail: 'igual, pero el criterio es técnico, científico o artístico',
+          example: 'proyecto de ingeniería de un puente',
+        },
+        { label: 'Licitación o concurso privado', detail: 'invitación a proveedores inscriptos; montos menores' },
+        { label: 'Subasta pública', detail: 'para comprar o vender bienes al mejor postor' },
+        {
+          label: 'Contratación directa',
+          detail: 'sólo en los casos que fija la ley',
+          children: [
+            {
+              label: 'Compulsa abreviada',
+              detail: 'hay más de un posible proveedor: se invita a varios',
+              example: 'por monto, urgencia o licitación anterior desierta o fracasada',
+            },
+            {
+              label: 'Adjudicación simple',
+              detail: 'sólo puede contratarse con uno determinado',
+              example: 'exclusividad o patente, especialidad técnica o artística, otro organismo del Estado o una universidad nacional',
+            },
+          ],
+        },
+        {
+          label: 'Quién aprueba',
+          detail: 'la autoridad competente sube con el monto (en módulos); por ejemplo, en el Ministerio de Defensa: director, subsecretario, secretario, ministro',
+        },
+      ],
+    },
+    {
+      title: 'Oferentes y ofertas',
+      rootLabel: 'Oferta',
+      branches: [
+        { label: 'Habilitados (art. 27)', detail: 'capacidad para obligarse, no estar en el art. 28 y estar inscripto en SIPRO al evaluar' },
+        {
+          label: 'No habilitados (art. 28)',
+          detail:
+            'sancionados con suspensión o inhabilitación; funcionarios públicos y sus empresas; condenados por delito doloso (por el doble de la condena); procesados por delitos contra la propiedad, la Administración o la fe pública; deudores tributarios o previsionales; empleadores en el REPSAL',
+        },
+        {
+          label: 'Presentación',
+          detail: 'sólo por COMPR.AR, confirmada por el administrador legitimado antes de la apertura; papel o correo electrónico no valen',
+        },
+        {
+          label: 'Requisitos',
+          detail:
+            'idioma nacional; sin condicionamientos; garantía de mantenimiento; muestras si las pide el pliego; declaraciones juradas de intereses, de habilidad y elegibilidad, y de emplear al menos un 4% de personas con discapacidad',
+        },
+        { label: 'Moneda', detail: 'en principio nacional; si es extranjera se compara al tipo vendedor del BNA del día de apertura' },
+        { label: 'Efecto de ofertar', detail: 'acepta todas las reglas del procedimiento; no puede alegar fallas de COMPR.AR' },
+        {
+          label: 'Mantenimiento',
+          detail:
+            '60 días corridos desde la apertura, renovables automáticamente (tope 6 meses); para no renovar, avisar 10 días antes; retirarla fuera de término: pierde la garantía',
+        },
+      ],
+    },
+    {
+      title: 'Desestimación subsanable y no subsanable + inelegibilidad',
+      rootLabel: 'Desestimación',
+      branches: [
+        {
+          label: 'No subsanable (art. 66 Dto. 1030/16)',
+          detail: 'lista cerrada; el pliego no puede agregar otras',
+          children: [
+            { label: 'Información', detail: 'documentación falsa o adulterada' },
+            { label: 'Oferente', detail: 'no habilitado (art. 28) o inelegible (art. 68)' },
+            { label: 'Contenido', detail: 'condicionamientos; cláusulas contrarias a las normas; errores u omisiones esenciales' },
+            { label: 'Precio', detail: 'vil o no serio; tachaduras o enmiendas sin salvar en partes esenciales' },
+            { label: 'Garantía y muestras', detail: 'falta la garantía de mantenimiento; muestras fuera de plazo' },
+            { label: 'Corrupción', detail: 'conductas del art. 10 Dto. 1023/01' },
+          ],
+        },
+        {
+          label: 'Subsanable',
+          detail: 'errores formales que no alteran la oferta',
+          children: [
+            { label: 'Qué se subsana', detail: 'datos históricos que constan en bases públicas, o cuestiones que no afectan la igualdad' },
+            { label: 'Cómo', detail: 'la comisión intima a corregir en al menos 3 días' },
+            { label: 'Límite', detail: 'no sirve para cambiar o mejorar la oferta' },
+            { label: 'Por qué', detail: 'concurrencia: tener la mayor cantidad posible de ofertas válidas' },
+          ],
+        },
+        {
+          label: 'Inelegibilidad (art. 68)',
+          detail:
+            'continuadora de una empresa inhabilitada; ofertas concertadas (cónyuges, parientes); simulación de competencia; sanción por dumping o competencia desleal en los 3 años previos; incumplimientos anteriores; soborno transnacional',
+        },
+      ],
+    },
+    {
+      title: 'Circunstancias accidentales durante la ejecución',
+      rootLabel: 'Durante la ejecución',
+      branches: [
+        { label: 'Extensión del plazo', detail: 'por causas justificadas, pedida antes del vencimiento; corresponde multa' },
+        { label: 'Caso fortuito o fuerza mayor', detail: 'sin penalidades; documentado, aceptado y comunicado dentro de 10 días' },
+        {
+          label: 'Revocación o modificación',
+          detail: 'por oportunidad, mérito o conveniencia: sólo se indemniza el daño emergente, no el lucro cesante',
+        },
+        { label: 'Rescisión de común acuerdo', detail: 'cambió el interés público y el proveedor no quiere seguir; sin indemnización' },
+        {
+          label: 'Rescisión por culpa del proveedor',
+          detail: 'desiste, no entrega tras la intimación o no integra la garantía; se adjudica al siguiente en el orden de mérito',
+        },
+        {
+          label: 'Opciones de la Administración',
+          detail:
+            'aumentar o disminuir hasta un 20% unilateralmente y hasta un 35% con conformidad, a los mismos precios unitarios; prorrogar una vez por un plazo igual o menor (plurianuales, hasta 1 año)',
+        },
+        { label: 'Cesión o subcontratación', detail: 'prohibida sin autorización fundada' },
+        {
+          label: 'Renegociación',
+          detail: 'en suministros o servicios de cumplimiento sucesivo, cuando hechos externos y sobrevinientes rompen el equilibrio del contrato',
+        },
+      ],
+    },
+  ],
+  comparisonTables: [
+    {
+      title: 'Garantías',
+      headers: ['Garantía', 'Monto', 'Cuándo'],
+      rows: [
+        ['De mantenimiento de oferta', '5%', 'Con la oferta'],
+        ['De cumplimiento del contrato', '10%', 'Dentro de los 5 días de notificada la orden de compra'],
+        ['Contragarantía', 'Lo que se reciba como adelanto', 'Al recibir el adelanto'],
+        ['De impugnación del dictamen de evaluación', '3%', 'Al impugnar'],
+        ['De impugnación de la preselección', 'Lo que fije el pliego', 'Al impugnar'],
+        ['Excepciones', 'Montos hasta 1.300 M, publicaciones periódicas, avisos, obra intelectual personal, oferentes estatales…', '—'],
+      ],
+    },
+    {
+      title: 'Penalidades y sanciones',
+      headers: ['Aspecto', 'Penalidades', 'Sanciones'],
+      rows: [
+        ['Quién las aplica', 'El organismo contratante, dentro del contrato', 'La ONC (órgano rector)'],
+        [
+          'Cuáles',
+          'Pérdida de la garantía de mantenimiento o de cumplimiento; multa por mora (0,05% por día hábil); multa por ceder sin autorización; rescisión por culpa',
+          'Apercibimiento, suspensión, inhabilitación',
+        ],
+        [
+          'Efecto',
+          'Patrimonial: se descuentan de facturas, se depositan en 10 días o se ejecuta la garantía',
+          'No puede recibir nuevas adjudicaciones mientras dure la sanción',
+        ],
+        ['Prescripción', '2 años', '2 años desde que el acto queda firme'],
+        ['Además', 'Resarcimiento integral de los daños', '—'],
+      ],
+    },
+    {
+      title: 'Números para memorizar: plazos, porcentajes y montos de U5',
+      headers: ['Concepto', 'Valor'],
+      rows: [
+        ['Publicación de la convocatoria en el Boletín Oficial', '2 días'],
+        ['Antelación mínima a la apertura', '20 días corridos en papel · 7 días corridos en formato digital'],
+        ['Licitaciones internacionales', '40 días corridos de antelación'],
+        ['Invitaciones a proveedores del rubro', 'Al menos 5 (COMPR.AR las envía automáticamente)'],
+        ['Cómputo de plazos', 'Días hábiles administrativos, salvo que digan «corridos»'],
+        ['Verificación del oferente en SIPRO', '2 días hábiles después de la apertura'],
+        ['Comisión evaluadora', '3 titulares + 3 suplentes · quórum 3 · mayoría absoluta'],
+        ['Dictamen de evaluación', '5 días · no es vinculante'],
+        ['Comunicación del dictamen', '2 días'],
+        ['Impugnación del dictamen', '3 días · garantía del 3%'],
+        ['Plazo mínimo para subsanar', '3 días'],
+        ['Mantenimiento de oferta', '60 días corridos, renovación automática, tope 6 meses · aviso de no renovar: 10 días antes'],
+        ['Mantenimiento tras la adjudicación', '10 días hábiles más'],
+        ['Notificación de la adjudicación', '3 días'],
+        ['Intervención previa de la ONC en la adjudicación', 'Montos de más de 3.000 M'],
+        ['Notificación de la orden de compra', 'Dentro de los 10 días'],
+        ['Firma del contrato', '3 días para suscribirlo'],
+        ['Garantía de cumplimiento', '10% · integrar en 5 días'],
+        ['Conformidad de la recepción', '10 días'],
+        ['Pago', '30 días corridos'],
+        ['Comunicar caso fortuito o fuerza mayor', '10 días desde el hecho'],
+        ['Aumentos o disminuciones', '20% unilateral · hasta 35% con conformidad'],
+        ['Multa por mora', '0,05% de lo entregado fuera de término, por día hábil'],
+        ['Depositar una penalidad sin facturas al cobro', '10 días'],
+        ['Prescripción de penalidades y sanciones', '2 años'],
+        ['Sanción previa que vuelve inelegible', 'Dictada en los 3 años anteriores'],
+        ['Personal con discapacidad (declaración jurada)', 'Al menos el 4%'],
+      ],
+    },
+  ],
+  classNotes: [
+    'Los fondos del Estado se llaman tesoro o erario. El presupuesto prevé gastos para fines determinados: no se puede gastar en cualquier fin. Por eso tiene que haber transparencia.',
+    'Administración centralizada: las decisiones en órganos del Ejecutivo sin personalidad propia (ministerios, Fuerzas Armadas). Descentralizada: entes con personalidad y patrimonio propios (entes autárquicos).',
+    'Entidad autárquica: tiene personalidad jurídica propia, patrimonio y capacidad para administrarse (Vialidad Nacional). El Ejército no lo es: es parte del Estado y no podría ir a juicio por sí solo.',
+    'Principios explicados en clase: razonabilidad, el medio se adecua al fin; eficiencia, la menor cantidad de recursos para el objetivo; concurrencia, no limitar la oferta sin justificar (se puede pedir una marca sólo si está justificado); transparencia, especificaciones publicadas y ofertas consultables en el expediente; publicidad (Boletín Oficial) y difusión (sitio de la ONC); responsabilidad de los funcionarios; igualdad de trato.',
+    'La solicitud la hace una unidad (en el Ejército, por ejemplo, un batallón) a través de COMPR.AR. Las especificaciones deben servir a la misión de la unidad que pide.',
+    'Plazos de la licitación pública: se publica en el Boletín Oficial 2 días y, desde el día hábil siguiente, se cuentan 7 días corridos hasta la apertura. Ojo: los días corridos sí incluyen fines de semana; los hábiles son los que los excluyen.',
+    'La oferta hasta la apertura es del oferente; después de la apertura es del Estado. Retirarla genera responsabilidad precontractual: se cobra la póliza de mantenimiento.',
+    'Los oferentes deben estar inscriptos en SIPRO, para asegurar seriedad y capacidad de cumplir. El contrato queda configurado con la notificación de la orden de compra.',
+    'Caso fortuito: hecho de la naturaleza (una inundación). Fuerza mayor: hecho del hombre o de la autoridad (una huelga, una prohibición de importar). El CCyCN los equipara.',
+  ],
 };
 
-const { mc, tf, cs, os } = createUnitQuestionFactory('U5');
+const { mc, tf, cs, os, dc } = createUnitQuestionFactory('U5');
 
 export const questionsU5: readonly Question[] = [
   mc({
@@ -530,5 +851,184 @@ export const questionsU5: readonly Question[] = [
     explanation:
       'El adjudicatario integra la garantía de cumplimiento (10% en 5 días), entrega, la comisión de recepción da la conformidad (10 días), recién entonces se presenta la factura y se paga a 30 días corridos.',
     legalRef: 'Dto. 1030/16 — garantía, recepción y pago (línea de tiempo U5)',
+  }),
+  dc({
+    id: 'u5-dc-01',
+    topic: 'Caracteres del contrato administrativo',
+    difficulty: 1,
+    firstMidterm: true,
+    prompt: 'Completá el esquema: ¿qué carácter esencial del contrato administrativo falta?',
+    diagramTitle: 'Caracteres esenciales del contrato administrativo',
+    rootLabel: 'Contrato administrativo',
+    rootSubtitle: 'Desigualdad de partes y régimen exorbitante',
+    relationLabel: 'se caracteriza por',
+    nodes: [
+      { label: 'Sujeto estatal', detail: 'Una parte es persona jurídica pública' },
+      { label: 'Fin público', detail: 'Su objeto satisface un interés general' },
+      { label: 'Cláusulas exorbitantes', detail: 'Prerrogativas que serían ilícitas entre particulares', isMissing: true },
+      { label: 'Formalismo escrito', detail: 'Forma escrita y procedimiento legal' },
+    ],
+    answer: 'Cláusulas exorbitantes',
+    distractors: ['Libertad contractual plena', 'Igualdad jurídica de partes', 'Pacto comisorio tácito'],
+    at: 2,
+    explanation:
+      'El contrato administrativo tiene sujeto estatal, fin público, cláusulas exorbitantes (ius variandi, control y sanción, rescisión unilateral) y formalismo. Justamente por eso no hay igualdad jurídica ni libertad contractual plena: prima el interés público.',
+    legalRef: 'Art. 12 Dto. 1023/01; cuadro sinóptico U5 — Contrato administrativo',
+  }),
+  dc({
+    id: 'u5-dc-02',
+    topic: 'Elementos del contrato administrativo',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'Completá el esquema: ¿qué elemento del contrato administrativo falta?',
+    diagramTitle: 'Elementos del contrato administrativo',
+    rootLabel: 'Contrato administrativo',
+    rootSubtitle: 'Contrato de la U4 con el Estado como parte',
+    relationLabel: 'elementos',
+    nodes: [
+      { label: 'Sujetos', detail: 'Administración y contratista' },
+      { label: 'Consentimiento y competencia', detail: 'Voluntades válidas y aptitud legal' },
+      { label: 'Objeto de interés público', detail: 'Cierto, lícito y posible: obra o servicio público' },
+      { label: 'Causa', detail: 'Satisfacer un fin público', isMissing: true },
+      { label: 'Forma escrita', detail: 'Expresa y escrita; garantiza al particular' },
+    ],
+    answer: 'Causa',
+    distractors: ['Precio vil', 'Domicilio', 'Seña'],
+    at: 0,
+    explanation:
+      'Los elementos son sujetos, consentimiento y competencia, objeto de interés público, causa (el fin público) y forma escrita. El precio vil es una causal de desestimación no subsanable, no un elemento.',
+    legalRef: 'Cuadro sinóptico U5 — Contrato administrativo: elementos',
+  }),
+  dc({
+    id: 'u5-dc-03',
+    topic: 'Sistema de contrataciones',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'Completá la definición conceptual del órgano señalado en el sistema de contrataciones.',
+    diagramTitle: 'Organización del sistema de contrataciones (art. 23 Dto. 1023/01)',
+    rootLabel: 'Sistema de contrataciones',
+    rootSubtitle: 'Centralización normativa, descentralización operativa',
+    relationLabel: 'integrado por',
+    nodes: [
+      { label: 'ONC — órgano rector', detail: 'Dicta políticas y normas, pliego único y sanciones', isMissing: true, missingTarget: 'detail' },
+      { label: 'UOC — unidades operativas', detail: 'Gestionan las contrataciones en cada organismo' },
+      { label: 'Comisión evaluadora 3+3', detail: 'Emite el dictamen de evaluación' },
+      { label: 'Comisión de recepción 3+3', detail: 'Da la conformidad de lo recibido' },
+    ],
+    answer: 'Dicta políticas y normas, pliego único y sanciones',
+    distractors: [
+      'Gestiona cada compra dentro de su propio organismo',
+      'Emite el dictamen de evaluación de las ofertas',
+      'Verifica lo recibido y presta la conformidad',
+    ],
+    at: 1,
+    explanation:
+      'Centralización normativa: la ONC, órgano rector, dicta las políticas y normas, el pliego único, administra los sistemas y aplica sanciones. Descentralización operativa: cada UOC gestiona sus contrataciones. Los distractores son las funciones de la UOC y de las dos comisiones.',
+    legalRef: 'Art. 23 Dto. 1023/01',
+  }),
+  dc({
+    id: 'u5-dc-04',
+    topic: 'Procedimientos de selección',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'Completá el esquema: ¿qué procedimiento de selección corresponde al nodo faltante?',
+    diagramTitle: 'Procedimientos de selección del contratista',
+    rootLabel: 'Selección del contratista',
+    rootSubtitle: 'Arts. 24–25 Dto. 1023/01',
+    relationLabel: 'por',
+    nodes: [
+      { label: 'Licitación pública', detail: 'Regla general; criterio económico' },
+      { label: 'Concurso público', detail: 'Criterio técnico, científico o artístico' },
+      { label: 'Licitación privada', detail: 'Invitación a proveedores inscriptos' },
+      { label: 'Subasta pública', detail: 'Comprar o vender bienes al mejor postor' },
+      { label: 'Contratación directa', detail: 'Compulsa abreviada o adjudicación simple', isMissing: true },
+    ],
+    answer: 'Contratación directa',
+    distractors: ['Concesión de uso', 'Orden de compra', 'Preselección'],
+    at: 3,
+    explanation:
+      'Los procedimientos son licitación o concurso público (regla), licitación o concurso privado, subasta pública y contratación directa, que se divide en compulsa abreviada (se invita a varios) y adjudicación simple (sólo uno puede cumplir). La orden de compra perfecciona el contrato; no es un procedimiento.',
+    legalRef: 'Arts. 24–25 Dto. 1023/01',
+  }),
+  mc({
+    id: 'u5-mc-14',
+    topic: 'Centralización normativa',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: '¿Qué significa «centralización normativa y descentralización operativa»?',
+    answer: 'La ONC fija las reglas y cada UOC contrata',
+    distractors: [
+      'Cada organismo dicta sus normas y la ONC compra',
+      'El Congreso aprueba cada contrato del Estado',
+      'Las provincias contratan por la Nación',
+    ],
+    at: 0,
+    explanation:
+      'El art. 23 Dto. 1023/01 organiza el sistema así: un órgano rector (la ONC) que dicta políticas y normas, y unidades operativas en cada organismo que gestionan las contrataciones y arman el Plan Anual.',
+    legalRef: 'Art. 23 Dto. 1023/01',
+  }),
+  tf({
+    id: 'u5-tf-07',
+    topic: 'Administración centralizada y descentralizada',
+    difficulty: 2,
+    firstMidterm: true,
+    statement: 'El Ejército es una entidad autárquica, como Vialidad Nacional.',
+    isTrue: false,
+    justification: 'Es parte de la Administración central sin personalidad propia; en juicio actúa el Estado Nacional.',
+    wrongJustifications: [
+      'Es autárquica porque tiene un presupuesto asignado en la ley anual.',
+      'Toda fuerza armada es autónoma porque dicta sus propias normas.',
+    ],
+    at: 2,
+    explanation:
+      'Centralizada: órganos del Ejecutivo sin personalidad propia (ministerios, Fuerzas Armadas). Descentralizada: entes con personalidad y patrimonio propios, como Vialidad Nacional. Por eso el Ejército no podría ir a juicio por sí solo.',
+    legalRef: 'Notas de clase U5 — Administración centralizada y descentralizada',
+  }),
+  mc({
+    id: 'u5-mc-15',
+    topic: 'Ámbito del Dto. 1023/01',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: '¿Cuál de estos contratos está excluido del régimen por el art. 5 Dto. 1023/01?',
+    answer: 'El empleo público',
+    distractors: ['El leasing de equipos', 'La consultoría', 'La permuta de bienes'],
+    at: 3,
+    explanation:
+      'El art. 4 comprende compraventa, suministros, servicios, locaciones, consultoría, leasing, permutas, concesiones y obra pública. El art. 5 excluye el empleo público, la caja chica, los contratos con Estados extranjeros u organismos multilaterales de crédito y las operaciones de crédito público.',
+    legalRef: 'Arts. 4 y 5 Dto. 1023/01',
+  }),
+  tf({
+    id: 'u5-tf-08',
+    topic: 'Publicidad y difusión',
+    difficulty: 1,
+    firstMidterm: true,
+    statement: 'Publicar el llamado es darlo a conocer en el Boletín Oficial; difundirlo es hacerlo en el sitio de la ONC o COMPR.AR.',
+    isTrue: true,
+    justification: 'Son dos medios distintos: la publicidad oficial y la difusión por internet.',
+    wrongJustifications: [
+      'Son sinónimos: ambos significan invitar a cinco proveedores del rubro.',
+      'La difusión reemplaza a la publicidad desde que existe COMPR.AR.',
+    ],
+    at: 0,
+    explanation:
+      'Pregunta del profesor: publicar es dar a conocer en el Boletín Oficial (2 días); difundir es hacerlo conocer en el sitio de la ONC o COMPR.AR. Ambas sirven a los principios de transparencia y concurrencia.',
+    legalRef: 'Art. 32 Dto. 1023/01; guía de pizarrón U5',
+  }),
+  mc({
+    id: 'u5-mc-16',
+    topic: 'Caso fortuito y fuerza mayor',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'Doctrinariamente, ¿qué distingue al caso fortuito de la fuerza mayor?',
+    answer: 'El fortuito es natural; la fuerza mayor, del hombre o la autoridad',
+    distractors: [
+      'El fortuito libera de multa; la fuerza mayor nunca libera',
+      'La fuerza mayor es previsible; el fortuito, siempre evitable',
+      'El fortuito lo declara la ONC; la fuerza mayor, un juez',
+    ],
+    at: 1,
+    explanation:
+      'Caso fortuito: hecho de la naturaleza (una inundación). Fuerza mayor: hecho del hombre o de la autoridad (una huelga, una prohibición de importar). El CCyCN los equipara: ambos liberan de penalidades si se documentan y comunican en 10 días.',
+    legalRef: 'Art. 1730 CCyCN; guía de pizarrón U5',
   }),
 ];

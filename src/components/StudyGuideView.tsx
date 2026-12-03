@@ -33,13 +33,13 @@ interface SectionLink {
   readonly label: string;
 }
 
-/** Secciones navegables del resumen; las opcionales sólo aparecen si la unidad las tiene cargadas. */
+/** Secciones navegables del resumen; una sección sólo aparece si la unidad tiene contenido para ella. */
 function sectionLinks(unit: UnitMetadata): SectionLink[] {
   const links: SectionLink[] = [{ id: 'study-board', label: 'Pizarrón' }];
-  if ((unit.oralScript?.length ?? 0) > 0 || (unit.keyPhrases?.length ?? 0) > 0) links.push({ id: 'study-oral', label: 'Guión oral' });
-  if ((unit.synopticCharts?.length ?? 0) > 0) links.push({ id: 'study-synoptic', label: 'Cuadros sinópticos' });
-  if ((unit.comparisonTables?.length ?? 0) > 0) links.push({ id: 'study-tables', label: 'Tablas comparativas' });
-  if ((unit.classNotes?.length ?? 0) > 0) links.push({ id: 'study-notes', label: 'Notas de clase' });
+  if (unit.oralScript.length > 0 || unit.keyPhrases.length > 0) links.push({ id: 'study-oral', label: 'Guión oral' });
+  if (unit.synopticCharts.length > 0) links.push({ id: 'study-synoptic', label: 'Cuadros sinópticos' });
+  if (unit.comparisonTables.length > 0) links.push({ id: 'study-tables', label: 'Tablas comparativas' });
+  if (unit.classNotes.length > 0) links.push({ id: 'study-notes', label: 'Notas de clase' });
   links.push({ id: 'study-questions', label: 'Preguntas de examen oral' });
   return links;
 }
@@ -58,11 +58,7 @@ export function StudyGuideView({ unitId, onSelectUnit, onPractice, onPracticeCon
   const unit = UNITS_BY_ID[unitId];
   const theme = BRANCH_THEME[unit.branch];
   const links = sectionLinks(unit);
-  const oralScript = unit.oralScript ?? [];
-  const keyPhrases = unit.keyPhrases ?? [];
-  const charts = unit.synopticCharts ?? [];
-  const tables = unit.comparisonTables ?? [];
-  const notes = unit.classNotes ?? [];
+  const { oralScript, keyPhrases, synopticCharts: charts, comparisonTables: tables, classNotes: notes } = unit;
 
   const jumpTo = (id: string) => {
     playClick();

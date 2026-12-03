@@ -18,18 +18,18 @@ import {
  */
 
 export const BANK_RULES = {
-  minQuestionsPerUnit: 16,
+  minQuestionsPerUnit: 27,
   /** Unidades de mayor peso en el parcial: piso más alto. */
   heavyUnits: ['U2', 'U3', 'U5'] as readonly UnitId[],
-  minQuestionsPerHeavyUnit: 18,
-  minTotalQuestions: 134,
+  minQuestionsPerHeavyUnit: 30,
+  minTotalQuestions: 240,
   minByType: {
     'multiple-choice': 7,
     'true-false': 4,
     'case-study': 3,
     'order-sequence': 2,
-    // Etapa 5A: los esquemas se incorporan gradualmente; el piso por unidad se fija al poblarlos.
-    'diagram-complete': 0,
+    // Etapa 5B: al menos 4 esquemas gráficos conceptuales por unidad.
+    'diagram-complete': 4,
   } as Readonly<Record<QuestionType, number>>,
   minFirstMidtermPerUnit: 12,
   correctIndexShare: { min: 0.15, max: 0.4 },
@@ -262,9 +262,17 @@ function validateIds(bank: ContentBank, errors: string[]): void {
   }
 }
 
-/** Bloques ricos del resumen de cátedra: opcionales, pero si están cargados no pueden tener huecos. */
+/** Bloques del resumen de cátedra que deben estar presentes y no vacíos en cada unidad. */
+const REQUIRED_STUDY_BLOCKS = ['oralScript', 'keyPhrases', 'synopticCharts', 'comparisonTables', 'classNotes'] as const;
+
+/** Resumen de cátedra: obligatorio, no vacío y sin huecos en las 8 unidades. */
 function validateStudyBlocks(unit: UnitMetadata, where: string, errors: string[]): string[] {
   const texts: string[] = [];
+  for (const block of REQUIRED_STUDY_BLOCKS) {
+    // Se tolera `undefined` en runtime (datos externos o parches de tests) para reportarlo en vez de romper.
+    const value: readonly unknown[] | undefined = unit[block];
+    if (!Array.isArray(value) || value.length === 0) errors.push(`${where}: falta el bloque «${block}» del resumen de cátedra o está vacío`);
+  }
   for (const script of unit.oralScript ?? []) {
     if (isBlank(script.column) || isBlank(script.speech)) errors.push(`${where}: guión oral con columna o texto vacío`);
     texts.push(script.column, script.speech);

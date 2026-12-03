@@ -70,9 +70,210 @@ export const unitU4: UnitMetadata = {
       answer: 'La prueba documental se ofrece y se adjunta con la demanda; las demás se ofrecen y después se producen.',
     },
   ],
+  oralScript: [
+    {
+      column: 'Columna 1 · Qué es',
+      speech:
+        'El contrato es un acto jurídico bilateral: dos o más partes consienten crear, modificar o extinguir relaciones patrimoniales. Se apoya en la autonomía de la voluntad —libertad de perfeccionamiento, es decir, decidir si contrato, con quién y cuándo nace el contrato, y libertad de configuración, diseñar su contenido—, en la buena fe y en la fuerza obligatoria: pacta sunt servanda, el contrato es ley para las partes. Por eso el juez no puede modificarlo, salvo que lo autorice la ley o se afecte el orden público.',
+    },
+    {
+      column: 'Columna 2 · Elementos y forma',
+      speech:
+        'Tiene cuatro elementos: consentimiento, que es oferta más aceptación; objeto lícito, posible y determinado; causa lícita; y, en algunos contratos, forma. Comprar un inmueble exige escritura pública; si falta, hay un vicio de forma. Quien afirma un hecho debe probarlo. Y aun antes de firmar hay deberes: quien rompe las tratativas sin motivo responde por responsabilidad precontractual.',
+    },
+    {
+      column: 'Columna 3 · Clasificar y terminar',
+      speech:
+        'Los contratos se clasifican en pares: unilateral o bilateral, oneroso o gratuito, consensual o real. Si la otra parte no cumple tengo dos defensas: suspender mi prestación con la excepción de incumplimiento o resolver el contrato con el pacto comisorio. Termina por cumplimiento, por rescisión, que vale hacia el futuro, por resolución, que es retroactiva, o por nulidad, que viene de un defecto de origen.',
+    },
+    {
+      column: 'Cierre',
+      speech: 'Cuando una de las partes es el Estado, el contrato es administrativo: Unidad 5.',
+    },
+  ],
+  keyPhrases: ['pacta sunt servanda', 'autonomía de la voluntad', 'ex nunc / ex tunc', 'exceptio non adimpleti contractus', 'ad solemnitatem', 'buena fe'],
+  synopticCharts: [
+    {
+      title: 'Principios y límites',
+      rootLabel: 'Contrato',
+      rootDetail: 'acto jurídico bilateral sobre relaciones patrimoniales (art. 957)',
+      branches: [
+        {
+          label: 'Autonomía de la voluntad',
+          children: [
+            { label: 'Libertad de perfeccionamiento', detail: 'decidir si contrato y con quién' },
+            {
+              label: 'Libertad de configuración',
+              detail: 'decidir el contenido, dentro de la ley',
+              example: 'en un contrato por adhesión (internet, telefonía) sólo hay libertad de aceptar o no',
+            },
+          ],
+        },
+        { label: 'Buena fe', detail: 'obliga a celebrar, interpretar y ejecutar lealmente (art. 961)' },
+        { label: 'Fuerza obligatoria', detail: 'todo contrato válido obliga; sólo se modifica por acuerdo o por la ley (art. 959)' },
+        {
+          label: 'Facultad del juez',
+          detail: 'no puede modificar lo convenido (art. 960)',
+          children: [
+            { label: 'Excepción 1', detail: 'cuando la ley lo autoriza y a pedido de parte', example: 'reducir intereses desproporcionados' },
+            {
+              label: 'Excepción 2',
+              detail: 'cuando se afecta el orden público, incluso de oficio',
+              example: 'cláusulas abusivas en contratos de consumo',
+            },
+          ],
+        },
+        { label: 'Invalidez', detail: 'incapacidad, error, fraude, simulación, causa ilícita' },
+      ],
+    },
+    {
+      title: 'Elementos esenciales',
+      rootLabel: 'Elementos',
+      branches: [
+        {
+          label: 'Consentimiento',
+          detail: 'se forma con dos actos unilaterales',
+          children: [
+            {
+              label: 'Oferta',
+              detail: 'dirigida a persona determinada o determinable, con intención de obligarse y las precisiones necesarias (art. 972)',
+            },
+            { label: 'Aceptación', detail: 'conformidad con la oferta, expresa o tácita; perfecciona el contrato' },
+          ],
+        },
+        {
+          label: 'Objeto',
+          detail: 'cosas o servicios lícitos, posibles y determinados o determinables',
+          children: [
+            { label: 'Excluidos', detail: 'cosas imposibles o fuera del comercio; herencia futura' },
+            { label: 'Admitidos con aviso', detail: 'bienes futuros (si llegan a existir), ajenos o litigiosos' },
+            { label: 'Cuerpo humano', detail: 'sin valor comercial; sólo según leyes especiales', example: 'ley de trasplante de órganos' },
+          ],
+        },
+        { label: 'Causa', detail: 'el por qué y para qué se contrata; ilícita = nulidad' },
+        {
+          label: 'Forma',
+          detail: 'medio por el que se exterioriza el consentimiento',
+          children: [
+            {
+              label: 'Formales',
+              children: [
+                { label: 'Ad solemnitatem', detail: 'la forma es requisito de validez', example: 'donación de inmuebles en escritura pública' },
+                { label: 'Ad probationem', detail: 'la forma sirve para probar el contrato' },
+              ],
+            },
+            { label: 'No formales', detail: 'las partes eligen la forma', example: 'comprar una amoladora en una ferretería' },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Prueba de los contratos',
+      rootLabel: 'Prueba',
+      rootDetail: 'demostrar existencia y alcance del contrato',
+      branches: [
+        {
+          label: 'Medios',
+          detail:
+            'instrumento público (escritura), instrumento privado, libros contables, testigos, confesión de parte, informes, reconocimiento judicial',
+        },
+        { label: 'Carga', detail: 'quien afirma un hecho controvertido debe probarlo' },
+        { label: 'Ofrecimiento', detail: 'la documental se ofrece y se adjunta con la demanda; las demás se ofrecen y después se producen' },
+      ],
+    },
+    {
+      title: 'Cláusulas esenciales, naturales y accidentales',
+      rootLabel: 'Cláusulas',
+      rootDetail: 'definen obligaciones, previenen conflictos y dan seguridad jurídica',
+      branches: [
+        { label: 'Esenciales', detail: 'sin ellas el contrato no tiene sentido', example: 'objeto, precio, plazo y forma de pago' },
+        {
+          label: 'Naturales o tácitas',
+          detail: 'se entienden incluidas por ley o costumbre aunque no se escriban',
+          example: 'el pacto comisorio tácito; el salario mínimo en un contrato de trabajo',
+        },
+        {
+          label: 'Accidentales',
+          detail: 'las agregan las partes',
+          children: [
+            { label: 'Penal', detail: 'fija de antemano la indemnización por incumplimiento' },
+            { label: 'Arbitraje', detail: 'los conflictos los resuelve un árbitro, no un juez' },
+            { label: 'Exclusividad', detail: 'una parte no negocia con competidores' },
+            { label: 'Confidencialidad', detail: 'la información no se revela a terceros' },
+            { label: 'Pacto comisorio expreso', detail: 'facultad de resolver, escrita en el contrato (art. 1086)' },
+          ],
+        },
+      ],
+    },
+  ],
+  comparisonTables: [
+    {
+      title: 'Clasificación de los contratos',
+      headers: ['Par', 'Criterio', 'Ejemplo'],
+      rows: [
+        [
+          'Unilateral / bilateral',
+          'Obligaciones para una sola parte o para ambas. El bilateral imperfecto nace unilateral y luego genera obligaciones para la otra parte.',
+          'Donación sin cargo / compraventa, locación, obra. Imperfecto: mandato con gastos a reembolsar.',
+        ],
+        ['Consensual / real', 'Se perfecciona con el consentimiento o con la entrega de la cosa', 'Compraventa / comodato, depósito (según la cursada)'],
+        ['Conmutativo / aleatorio', 'Ventajas conocidas al contratar o dependientes de un hecho incierto', 'Compraventa / juego, apuesta, rifa'],
+        ['Oneroso / gratuito', 'Sacrificio con contraprestación o liberalidad', 'Locación de obra / donación'],
+        ['Formal / no formal', 'La ley exige una forma o no', 'Compraventa de inmuebles / compra en el supermercado'],
+        ['Nominado / innominado', 'Regulado o no por el Código', 'Compraventa / hospedaje, espectáculo público'],
+        ['Ejecución inmediata / diferida', 'Efectos desde la celebración o desde un plazo', 'Compra en el supermercado / locación que empieza en 30 días'],
+      ],
+    },
+    {
+      title: 'Rescisión, resolución y nulidad',
+      headers: ['Aspecto', 'Rescisión', 'Resolución', 'Nulidad'],
+      rows: [
+        [
+          'Causa',
+          'Acuerdo de partes o voluntad unilateral autorizada',
+          'Hecho sobreviniente (incumplimiento, condición)',
+          'Defecto originario en los elementos del acto',
+        ],
+        ['Efectos', 'Ex nunc: hacia el futuro', 'Ex tunc: retroactivos', 'Se declara por sentencia; el acto cae desde el origen'],
+        ['Supone', 'Contrato válido, de tracto sucesivo', 'Contrato válido + acreedor cumplidor', 'Contrato inválido'],
+        [
+          'Ejemplo',
+          'El inquilino deja la oficina a los 8 meses: los alquileres pagados quedan firmes',
+          'El comprador no paga y se resuelve: se restituye lo recibido',
+          'Compraventa firmada por un menor no emancipado',
+        ],
+      ],
+    },
+    {
+      title: 'Pacto comisorio y excepción de incumplimiento',
+      headers: ['Aspecto', 'Pacto comisorio', 'Exceptio non adimpleti contractus'],
+      rows: [
+        ['Qué permite', 'Resolver (terminar) el contrato si la otra parte incumple', 'Suspender mi prestación hasta que la otra cumpla u ofrezca cumplir'],
+        [
+          'Fuente',
+          'Tácito: implícito en contratos con prestaciones recíprocas (arts. 1087–1089). Expreso: cláusula del contrato (art. 1086)',
+          'Art. 1031 CCyCN; se plantea como acción o como excepción',
+        ],
+        [
+          'Requisitos',
+          'Incumplimiento de la otra parte y parte cumplidora',
+          'Prestaciones simultáneas, incumplimiento grave y que quien la opone no esté en falta (Mosset Iturraspe)',
+        ],
+        ['Variante', '—', 'Non rite adimpleti: cumplimiento parcial o defectuoso (art. 1075)'],
+      ],
+    },
+  ],
+  classNotes: [
+    'El contrato siempre es un acto jurídico bilateral: deben participar dos o más partes; si no, no es contrato. Como contrato, puede ser unilateral si obliga a una sola parte (la donación).',
+    'Responsabilidad precontractual: obligación de pagar los daños causados durante las negociaciones previas, cuando una parte las rompe sin una buena razón.',
+    'Sólo se puede exigir que la otra parte cumpla si uno ya cumplió; si no, los dos están en falta. La excepción de incumplimiento no puede usarse en forma abusiva.',
+    'Las pruebas documentales se ofrecen y se adjuntan con la demanda; las demás se ofrecen y luego se producen.',
+    'Resolución: el contrato se disuelve. Nulidad: es como si nunca hubiese existido.',
+    'Un catálogo general sin destinatario no es oferta: es sólo una invitación a ofertar.',
+  ],
 };
 
-const { mc, tf, cs, os } = createUnitQuestionFactory('U4');
+const { mc, tf, cs, os, dc } = createUnitQuestionFactory('U4');
 
 export const questionsU4: readonly Question[] = [
   mc({
@@ -416,5 +617,206 @@ export const questionsU4: readonly Question[] = [
     explanation:
       'El acreedor cumplidor intima a cumplir con un plazo no menor de 15 días; si vence sin cumplimiento, el contrato queda resuelto y se restituyen las prestaciones (efecto retroactivo de la resolución).',
     legalRef: 'Arts. 1079, 1088 y 1089 CCyCN',
+  }),
+  dc({
+    id: 'u4-dc-01',
+    topic: 'Elementos esenciales del contrato',
+    difficulty: 1,
+    firstMidterm: true,
+    prompt: 'Completá el esquema: ¿qué elemento esencial del contrato falta?',
+    diagramTitle: 'Elementos esenciales del contrato',
+    rootLabel: 'Contrato',
+    rootSubtitle: 'Art. 957 CCyCN',
+    relationLabel: 'requiere',
+    nodes: [
+      { label: 'Consentimiento', detail: 'Oferta + aceptación', isMissing: true },
+      { label: 'Objeto', detail: 'Lícito, posible, determinado o determinable' },
+      { label: 'Causa', detail: 'El por qué y para qué; debe ser lícita' },
+      { label: 'Forma', detail: 'Sólo cuando la ley la exige' },
+    ],
+    answer: 'Consentimiento',
+    distractors: ['Precio', 'Garantía', 'Seña'],
+    at: 3,
+    explanation:
+      'Los elementos esenciales son consentimiento (oferta + aceptación), objeto, causa y forma (cuando la ley la exige). El precio es elemento de algunos contratos (compraventa), y la garantía y la seña son cláusulas o refuerzos accidentales.',
+    legalRef: 'Arts. 957, 971, 1003, 1012 y 1015 CCyCN',
+  }),
+  dc({
+    id: 'u4-dc-02',
+    topic: 'Principios contractuales',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'Completá la definición conceptual del principio señalado.',
+    diagramTitle: 'Autonomía de la voluntad y principios del contrato',
+    rootLabel: 'Principios del contrato',
+    rootSubtitle: 'Explican por qué el contrato obliga',
+    relationLabel: 'comprende',
+    nodes: [
+      { label: 'Libertad de perfeccionamiento', detail: 'Decidir si contrato, con quién y cuándo nace' },
+      { label: 'Libertad de configuración', detail: 'Diseñar el contenido, dentro de la ley' },
+      { label: 'Buena fe', detail: 'Celebrar, interpretar y ejecutar lealmente' },
+      {
+        label: 'Fuerza obligatoria — pacta sunt servanda',
+        detail: 'El contrato válido es ley para las partes',
+        isMissing: true,
+        missingTarget: 'detail',
+      },
+    ],
+    answer: 'El contrato válido es ley para las partes',
+    distractors: [
+      'Celebrar, interpretar y ejecutar con lealtad',
+      'El juez puede reescribir lo que estime injusto',
+      'Cada parte puede dejarlo sin efecto cuando quiera',
+    ],
+    at: 1,
+    explanation:
+      'Pacta sunt servanda: todo contrato válido obliga y sólo se modifica por acuerdo o por la ley (art. 959). El juez no puede modificarlo salvo que la ley lo autorice o se afecte el orden público (art. 960). La lealtad es la buena fe.',
+    legalRef: 'Arts. 958–961 CCyCN',
+  }),
+  dc({
+    id: 'u4-dc-03',
+    topic: 'Cláusulas del contrato',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'Completá el esquema: ¿qué clase de cláusula falta?',
+    diagramTitle: 'Cláusulas del contrato',
+    rootLabel: 'Cláusulas',
+    rootSubtitle: 'Definen obligaciones y dan seguridad jurídica',
+    relationLabel: 'pueden ser',
+    nodes: [
+      { label: 'Esenciales', detail: 'Sin ellas el contrato no tiene sentido: objeto, precio, plazo' },
+      { label: 'Naturales o tácitas', detail: 'Incluidas por ley o costumbre aunque no se escriban', isMissing: true },
+      { label: 'Accidentales', detail: 'Las agregan las partes: penal, arbitraje, confidencialidad' },
+    ],
+    answer: 'Naturales o tácitas',
+    distractors: ['Exorbitantes', 'Leoninas', 'Abusivas'],
+    at: 0,
+    explanation:
+      'Las cláusulas se clasifican en esenciales, naturales o tácitas (el pacto comisorio tácito, el salario mínimo en un contrato de trabajo) y accidentales. Las exorbitantes son propias del contrato administrativo (U5); leoninas y abusivas son cláusulas inválidas, no una categoría de la clasificación.',
+    legalRef: 'Cuadro sinóptico U4 — Cláusulas',
+  }),
+  dc({
+    id: 'u4-dc-04',
+    topic: 'Extinción del contrato',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'Completá el esquema: ¿qué vicisitud extintiva corresponde al nodo faltante?',
+    diagramTitle: 'Vicisitudes extintivas e invalidez',
+    rootLabel: 'Extinción del contrato',
+    rootSubtitle: 'Además del cumplimiento, modo normal',
+    relationLabel: 'por',
+    nodes: [
+      { label: 'Rescisión', detail: 'Hacia el futuro (ex nunc)' },
+      { label: 'Resolución', detail: 'Retroactiva (ex tunc) por un hecho posterior', isMissing: true },
+      { label: 'Nulidad', detail: 'Defecto de origen: como si nunca hubiese existido' },
+    ],
+    answer: 'Resolución',
+    distractors: ['Novación', 'Revocación', 'Rescisión'],
+    at: 2,
+    explanation:
+      'Rescisión: termina hacia el futuro (ex nunc). Resolución: el contrato válido se disuelve con efecto retroactivo (ex tunc) por un hecho sobreviniente como el incumplimiento. Nulidad: defecto originario. La novación es un modo de extinción de obligaciones (U3).',
+    legalRef: 'Arts. 1076–1079 CCyCN; tabla U4 — Rescisión, resolución y nulidad',
+  }),
+  mc({
+    id: 'u4-mc-11',
+    topic: 'Bilateral imperfecto',
+    difficulty: 3,
+    firstMidterm: true,
+    prompt: '¿Qué es un contrato bilateral imperfecto?',
+    answer: 'El que nace unilateral y luego obliga también a la otra parte',
+    distractors: [
+      'El que obliga a ambas partes desde que se celebra',
+      'El acto jurídico que sólo requiere una voluntad',
+      'El que se perfecciona con la entrega de la cosa',
+    ],
+    at: 0,
+    explanation:
+      'El bilateral imperfecto nace unilateral y después genera obligaciones para la otra parte: por ejemplo, el mandato cuando el mandante debe reembolsar gastos. El que obliga a ambas desde el inicio es bilateral; el que se perfecciona con la entrega, real.',
+    legalRef: 'Tabla U4 — Clasificación de los contratos',
+  }),
+  mc({
+    id: 'u4-mc-12',
+    topic: 'Consensuales y reales',
+    difficulty: 2,
+    firstMidterm: true,
+    prompt: 'Según la cursada, el comodato y el depósito son contratos...',
+    answer: 'Reales: se perfeccionan con la entrega de la cosa',
+    distractors: [
+      'Consensuales: alcanza con el acuerdo de voluntades',
+      'Aleatorios: dependen de un acontecimiento incierto',
+      'Formales: exigen siempre escritura pública',
+    ],
+    at: 3,
+    explanation:
+      'Consensual es el que se perfecciona con el consentimiento (compraventa); real, el que requiere la entrega de la cosa (comodato, depósito, según la cursada). Aleatorio es el que depende de un hecho incierto (juego, apuesta).',
+    legalRef: 'Tabla U4 — Clasificación de los contratos',
+  }),
+  tf({
+    id: 'u4-tf-06',
+    topic: 'Forma solemne y probatoria',
+    difficulty: 2,
+    firstMidterm: true,
+    statement: 'Si falta la forma ad probationem, el contrato no existe.',
+    isTrue: false,
+    justification: 'Esa forma sólo sirve para probarlo; la que es requisito de validez es la ad solemnitatem.',
+    wrongJustifications: [
+      'Toda forma exigida por la ley es siempre requisito de validez del acto.',
+      'La forma probatoria sólo se aplica a los contratos administrativos.',
+    ],
+    at: 1,
+    explanation:
+      'En la forma solemne (ad solemnitatem) la forma es requisito de validez: la donación de inmuebles sin escritura es nula. En la probatoria (ad probationem) el contrato existe igual y la forma sólo sirve para probarlo.',
+    legalRef: 'Arts. 969 y 1015–1020 CCyCN',
+  }),
+  mc({
+    id: 'u4-mc-13',
+    topic: 'Facultades del juez',
+    difficulty: 3,
+    firstMidterm: true,
+    prompt: 'Según el art. 960 CCyCN, ¿cuándo puede el juez modificar un contrato de oficio?',
+    answer: 'Cuando se afecta, de modo manifiesto, el orden público',
+    distractors: [
+      'Cuando una de las partes lo considera injusto',
+      'Siempre que el contrato sea de ejecución diferida',
+      'Cuando lo piden los acreedores de una de las partes',
+    ],
+    at: 2,
+    explanation:
+      'La regla es que el juez no modifica lo convenido. Excepciones: a pedido de parte cuando la ley lo autoriza (reducir intereses desproporcionados) y de oficio cuando se afecta de modo manifiesto el orden público (cláusulas abusivas de consumo).',
+    legalRef: 'Art. 960 CCyCN',
+  }),
+  tf({
+    id: 'u4-tf-07',
+    topic: 'Ofrecimiento de la prueba',
+    difficulty: 2,
+    firstMidterm: true,
+    statement: 'La prueba documental se ofrece y se adjunta con la demanda.',
+    isTrue: true,
+    justification: 'Los demás medios se ofrecen al demandar y se producen después.',
+    wrongJustifications: [
+      'Se presenta recién al alegar, cuando termina el período de prueba.',
+      'La documental la incorpora el juez de oficio, sin ofrecimiento.',
+    ],
+    at: 2,
+    explanation:
+      'Nota de clase: las pruebas documentales se ofrecen y se adjuntan con la demanda; las demás (testigos, informes, pericias) se ofrecen y luego se producen. Rige además la carga: quien afirma un hecho controvertido debe probarlo.',
+    legalRef: 'Notas de clase U4 — prueba',
+  }),
+  tf({
+    id: 'u4-tf-08',
+    topic: 'Conmutativos y aleatorios',
+    difficulty: 1,
+    firstMidterm: true,
+    statement: 'La compraventa es un contrato conmutativo porque las ventajas se conocen al contratar.',
+    isTrue: true,
+    justification: 'En el conmutativo las ventajas son ciertas; en el aleatorio dependen de un hecho incierto.',
+    wrongJustifications: [
+      'Es conmutativo porque se perfecciona con la entrega de la cosa vendida.',
+      'Es conmutativo porque obliga sólo al vendedor a entregar la cosa.',
+    ],
+    at: 0,
+    explanation:
+      'Conmutativo/aleatorio clasifica según que las ventajas se conozcan al contratar (compraventa) o dependan de un acontecimiento incierto (juego, apuesta, rifa). La entrega de la cosa define al contrato real, y obligar a una sola parte, al unilateral.',
+    legalRef: 'Art. 968 CCyCN; tabla U4 — Clasificación',
   }),
 ];

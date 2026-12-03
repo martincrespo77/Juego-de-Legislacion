@@ -472,9 +472,9 @@ describe('Esquemas conceptuales y práctica oral (Etapa 5A)', () => {
 
     const u1 = UNITS_BY_ID.U1;
     expect(screen.getByRole('heading', { name: 'Qué decir, columna por columna' })).toBeInTheDocument();
-    expect(screen.getByText(u1.oralScript?.[0]?.column ?? '')).toBeInTheDocument();
+    expect(screen.getByText(u1.oralScript[0]?.column ?? '')).toBeInTheDocument();
     const phrases = screen.getByRole('list', { name: 'Palabras que suman' });
-    expect(within(phrases).getAllByRole('listitem')).toHaveLength(u1.keyPhrases?.length ?? 0);
+    expect(within(phrases).getAllByRole('listitem')).toHaveLength(u1.keyPhrases.length);
 
     const stateChart = screen.getByRole('figure', { name: 'Cuadro sinóptico: El Estado' });
     expect(within(stateChart).getByText('Elementos')).toBeInTheDocument();
@@ -489,13 +489,36 @@ describe('Esquemas conceptuales y práctica oral (Etapa 5A)', () => {
     expect(screen.getByRole('heading', { name: 'Preguntas de Examen Oral del Profesor' })).toBeInTheDocument();
   });
 
-  it('una unidad sin bloques ricos cargados sigue mostrando pizarrón y preguntas sin secciones vacías', async () => {
+  it.each(['U2', 'U6'] as const)('el Resumen de Cátedra de %s también muestra todas las secciones, cuadros y tablas', async (unitId) => {
     const { user } = renderApp();
     await goToTab(user, /Pizarrón y Guía Oral/);
-    await user.click(within(screen.getByRole('group', { name: 'Elegir unidad' })).getByRole('button', { name: 'U8' }));
+    await user.click(within(screen.getByRole('group', { name: 'Elegir unidad' })).getByRole('button', { name: unitId }));
     const nav = screen.getByRole('navigation', { name: 'Secciones del resumen' });
-    expect(within(nav).getAllByRole('button').map((b) => b.textContent)).toEqual(['Pizarrón', 'Preguntas de examen oral']);
-    expect(screen.queryByRole('heading', { name: 'Cuadros sinópticos' })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Pizarrón de examen oral · U8' })).toBeInTheDocument();
+    expect(within(nav).getAllByRole('button').map((b) => b.textContent)).toEqual([
+      'Pizarrón',
+      'Guión oral',
+      'Cuadros sinópticos',
+      'Tablas comparativas',
+      'Notas de clase',
+      'Preguntas de examen oral',
+    ]);
+    const unit = UNITS_BY_ID[unitId];
+    for (const chart of unit.synopticCharts) {
+      expect(screen.getByRole('figure', { name: `Cuadro sinóptico: ${chart.title}` })).toBeInTheDocument();
+    }
+    for (const table of unit.comparisonTables) expect(screen.getByRole('table', { name: table.title })).toBeInTheDocument();
+    expect(screen.getByText(unit.oralScript[0]?.column ?? '')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: `Pizarrón de examen oral · ${unitId}` })).toBeInTheDocument();
+
+    if (unitId === 'U2') {
+      const actChart = screen.getByRole('figure', { name: 'Cuadro sinóptico: Acto jurídico: elementos, clasificación y efectos' });
+      for (const element of ['Sujeto', 'Objeto', 'Forma', 'Causa']) expect(within(actChart).getByText(element)).toBeInTheDocument();
+      expect(screen.getByText('ACTO JURÍDICO: sujeto · objeto · forma · causa')).toBeInTheDocument();
+    } else {
+      const realChart = screen.getByRole('figure', { name: /Cuadro sinóptico: Derechos reales: elementos/ });
+      expect(within(realChart).getByText('Sujeto')).toBeInTheDocument();
+      expect(within(realChart).getByText('Objeto')).toBeInTheDocument();
+      expect(screen.getByRole('table', { name: 'Posesión y tenencia' })).toBeInTheDocument();
+    }
   });
 });

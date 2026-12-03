@@ -67,6 +67,24 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // Red de seguridad: el banco de contenido crece por etapas; los chunks actuales quedan muy por debajo.
+    chunkSizeWarningLimit: 700,
+    rolldownOptions: {
+      output: {
+        // Vite 8 / Rolldown: separa dependencias estables y el banco de contenido en chunks dedicados,
+        // para que un cambio en las preguntas no invalide el caché de React ni de los íconos.
+        // El precache de vite-plugin-pwa (globPatterns **/*.js) incluye todos los chunks generados.
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-react', test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 30 },
+            { name: 'vendor-icons', test: /[\\/]node_modules[\\/]lucide-react[\\/]/, priority: 20 },
+            { name: 'content-bank', test: /[\\/]src[\\/]data[\\/]/, priority: 10 },
+          ],
+        },
+      },
+    },
+  },
   preview: {
     // `tailscale serve` reenvía con Host <equipo>.<tailnet>.ts.net; Vite bloquea hosts desconocidos por defecto.
     allowedHosts: ['.ts.net'],

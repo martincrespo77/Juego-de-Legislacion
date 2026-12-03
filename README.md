@@ -7,10 +7,10 @@ Juego de estudio de la materia Legislación (FIE, 5.º año). Corre en el navega
 - **Campaña por unidades:** partida de 10 preguntas o unidad completa, con estrellas, mejor precisión y cobertura.
 - **Simulacros:** Primer Parcial (15 preguntas, U1–U5) y Final Integrador (16 preguntas, U1–U8).
 - **Modo Primer Parcial (U1–U5):** limita las partidas y el repaso a los temas marcados para el parcial.
-- **Cuatro tipos de pregunta:** opción múltiple, verdadero/falso justificado, caso de ingeniería y ordenar secuencia. Cada respuesta muestra explicación y fuente legal.
+- **Cinco tipos de pregunta:** opción múltiple, verdadero/falso justificado, caso de ingeniería, ordenar secuencia y completar esquemas gráficos conceptuales (elemento o definición faltante; al menos 4 por unidad). Cada respuesta muestra explicación y fuente legal. El banco tiene 256 preguntas.
 - **XP, rachas y rangos:** de *Cadete de Ingeniería* a *Perito Ingeniero Consultor*.
 - **Mazo de Errores:** cada fallo entra al mazo y sale tras 2 aciertos consecutivos en sesiones de repaso.
-- **Pizarrón y Guía Oral:** resumen, puntos clave, pizarrón de examen y preguntas del profesor por unidad.
+- **Pizarrón y Guía Oral:** resumen de cátedra completo de U1 a U8: pizarrón, guión oral columna por columna, palabras que suman, cuadros sinópticos, tablas comparativas, notas de clase y preguntas del profesor.
 - **Glosario** técnico y latino con búsqueda y filtro por unidad.
 - **Perfil:** estadísticas, exportar e importar el progreso (`.json`) y reinicio.
 - **Atajos de teclado:** `1`–`4` para elegir, `V` / `F` en verdadero/falso, `Enter` para confirmar y avanzar.

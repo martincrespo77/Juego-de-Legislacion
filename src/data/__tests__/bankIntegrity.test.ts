@@ -161,17 +161,28 @@ describe('2. Metadatos de las 8 unidades', () => {
 
 describe('3. Volumen y variedad por unidad', () => {
   it(`total ≥ ${BANK_RULES.minTotalQuestions} preguntas`, () => {
-    expect(ALL_QUESTIONS.length).toBeGreaterThanOrEqual(134);
+    expect(BANK_RULES.minTotalQuestions).toBe(240);
+    expect(ALL_QUESTIONS.length).toBeGreaterThanOrEqual(245);
   });
 
   it.each(UNIT_IDS)('%s cumple el mínimo de preguntas y de cada variante', (unitId) => {
     const questions = QUESTIONS_BY_UNIT[unitId];
-    const minimum = ['U2', 'U3', 'U5'].includes(unitId) ? 18 : 16;
+    const minimum = ['U2', 'U3', 'U5'].includes(unitId) ? 30 : 27;
     expect(questions.length).toBeGreaterThanOrEqual(minimum);
+    expect(questions.length).toBeGreaterThanOrEqual(28);
     expect(ofType(questions, 'multiple-choice').length).toBeGreaterThanOrEqual(7);
     expect(ofType(questions, 'true-false').length).toBeGreaterThanOrEqual(4);
     expect(ofType(questions, 'case-study').length).toBeGreaterThanOrEqual(3);
     expect(ofType(questions, 'order-sequence').length).toBeGreaterThanOrEqual(2);
+    expect(ofType(questions, 'diagram-complete').length).toBeGreaterThanOrEqual(4);
+  });
+
+  it.each(UNIT_IDS)('%s combina esquemas de elemento faltante y de definición faltante', (unitId) => {
+    const targets = ofType(QUESTIONS_BY_UNIT[unitId], 'diagram-complete').map(
+      (q) => q.nodes.find((n) => n.isMissing === true)?.missingTarget ?? 'label',
+    );
+    expect(targets).toContain('label');
+    expect(targets).toContain('detail');
   });
 
   it('cada unidad mezcla afirmaciones verdaderas y falsas', () => {
@@ -185,6 +196,8 @@ describe('3. Volumen y variedad por unidad', () => {
   it('el validador detecta una unidad sin variantes suficientes', () => {
     const withoutU8Sequences = ALL_QUESTIONS.filter((q) => !(q.unitId === 'U8' && q.type === 'order-sequence'));
     expect(errorsOf({ ...REAL_BANK, questions: withoutU8Sequences })).toContain('Unidad U8: 0 preguntas order-sequence; mínimo 2');
+    const withoutU3Diagrams = ALL_QUESTIONS.filter((q) => !(q.unitId === 'U3' && q.type === 'diagram-complete'));
+    expect(errorsOf({ ...REAL_BANK, questions: withoutU3Diagrams })).toContain('Unidad U3: 0 preguntas diagram-complete; mínimo 4');
   });
 });
 
@@ -309,6 +322,34 @@ describe('5 bis. Esquemas conceptuales (diagram-complete)', () => {
     expect(elementsOfState.options[elementsOfState.correctIndex]).toBe('Gobierno');
   });
 
+  it('U2 trae el esquema «Elementos del acto jurídico» con sujeto, objeto, forma y causa', () => {
+    const q = QUESTIONS_BY_ID.get('u2-dc-01') as DiagramCompleteQuestion | undefined;
+    expect(q?.type).toBe('diagram-complete');
+    if (!q) return;
+    expect(q.diagramTitle).toMatch(/Elementos del acto jurídico/);
+    expect(q.nodes.map((n) => n.label)).toEqual(['Sujeto', 'Objeto', 'Forma', 'Causa']);
+    const missing = q.nodes.find((n) => n.isMissing === true);
+    expect(q.options[q.correctIndex]).toBe(missing?.label);
+  });
+
+  it('U6 trae el esquema «Elementos del derecho real» con el objeto (la cosa) como faltante', () => {
+    const q = QUESTIONS_BY_ID.get('u6-dc-01') as DiagramCompleteQuestion | undefined;
+    expect(q?.type).toBe('diagram-complete');
+    if (!q) return;
+    expect(q.diagramTitle).toMatch(/Elementos del derecho real/);
+    expect(q.nodes.map((n) => n.label)).toContain('Sujeto');
+    expect(q.options[q.correctIndex]).toBe('Objeto: la cosa');
+  });
+
+  it('en los esquemas de definición faltante la opción correcta es exactamente la definición oculta', () => {
+    for (const q of diagrams) {
+      const missing = q.nodes.find((n) => n.isMissing === true);
+      if (!missing) continue;
+      const expected = (missing.missingTarget ?? 'label') === 'detail' ? missing.detail : missing.label;
+      expect(q.options[q.correctIndex], q.id).toBe(expected);
+    }
+  });
+
   it('todos los esquemas del banco tienen 3–8 nodos y exactamente 1 faltante', () => {
     expect(diagrams.length).toBeGreaterThan(0);
     for (const q of diagrams) {
@@ -359,28 +400,59 @@ describe('5 bis. Esquemas conceptuales (diagram-complete)', () => {
   });
 
   it('el validador incluye los esquemas en el control de longitud de la correcta', () => {
-    if (!elementsOfState) return;
-    const options = elementsOfState.options.map((o, i) => (i === elementsOfState.correctIndex ? `${o} ${'(definición ampliada) '.repeat(5)}` : o));
-    const padded = { options: [options[0]!, options[1]!, options[2]!, options[3]!] as const };
-    expect(withDiagram(padded).some((e) => e.startsWith('Sesgo de longitud en diagram-complete'))).toBe(true);
+    const padded = ALL_QUESTIONS.map((q): Question => {
+      if (q.type !== 'diagram-complete') return q;
+      const options = q.options.map((o, i) => (i === q.correctIndex ? `${o} ${'(definición ampliada) '.repeat(5)}` : o));
+      return { ...q, options: [options[0]!, options[1]!, options[2]!, options[3]!] as const } satisfies DiagramCompleteQuestion;
+    });
+    expect(errorsOf({ ...REAL_BANK, questions: padded }).some((e) => e.startsWith('Sesgo de longitud en diagram-complete'))).toBe(true);
   });
 });
 
-describe('5 ter. Resumen de cátedra (bloques ricos opcionales)', () => {
+describe('5 ter. Resumen de cátedra (bloques obligatorios en U1–U8)', () => {
   const u1 = UNITS_METADATA[0]!;
   const withU1 = (patch: Partial<typeof u1>) => errorsOf({ ...REAL_BANK, units: [{ ...u1, ...patch }, ...UNITS_METADATA.slice(1)] });
 
-  it('U1 trae guión oral, palabras que suman, cuadros, tablas y notas de clase', () => {
-    expect(u1.oralScript?.length).toBeGreaterThanOrEqual(3);
-    expect(u1.keyPhrases?.length).toBeGreaterThan(0);
-    expect(u1.synopticCharts?.some((c) => c.branches.some((b) => (b.children ?? []).length > 0))).toBe(true);
-    expect(u1.comparisonTables?.every((t) => t.rows.every((r) => r.length === t.headers.length))).toBe(true);
-    expect(u1.classNotes?.length).toBeGreaterThan(0);
+  /** Cantidad mínima de cuadros sinópticos y tablas que trae el HTML de cátedra en cada unidad. */
+  const EXPECTED_BLOCKS: Readonly<Record<UnitId, { charts: number; tables: number }>> = {
+    U1: { charts: 5, tables: 2 },
+    U2: { charts: 7, tables: 3 },
+    U3: { charts: 8, tables: 5 },
+    U4: { charts: 4, tables: 3 },
+    U5: { charts: 7, tables: 3 },
+    U6: { charts: 4, tables: 2 },
+    U7: { charts: 3, tables: 1 },
+    U8: { charts: 3, tables: 1 },
+  };
+
+  it.each(UNIT_IDS)('%s trae guión oral, palabras que suman, cuadros, tablas y notas de clase', (unitId) => {
+    const unit = UNITS_BY_ID[unitId];
+    expect(unit.oralScript.length).toBeGreaterThanOrEqual(4);
+    expect(unit.oralScript.at(-1)?.column).toBe('Cierre');
+    expect(unit.keyPhrases.length).toBeGreaterThan(0);
+    expect(unit.synopticCharts.length).toBeGreaterThanOrEqual(EXPECTED_BLOCKS[unitId].charts);
+    expect(unit.comparisonTables.length).toBeGreaterThanOrEqual(EXPECTED_BLOCKS[unitId].tables);
+    expect(unit.comparisonTables.every((t) => t.rows.every((r) => r.length === t.headers.length))).toBe(true);
+    expect(unit.classNotes.length).toBeGreaterThan(0);
   });
 
-  it('las unidades sin bloques ricos siguen siendo válidas', () => {
-    const { oralScript: _o, keyPhrases: _k, synopticCharts: _s, comparisonTables: _c, classNotes: _n, ...bare } = u1;
-    expect(errorsOf({ ...REAL_BANK, units: [bare, ...UNITS_METADATA.slice(1)] })).toEqual([]);
+  it('U2 y U6 destacan los elementos del acto jurídico y del derecho real en el pizarrón', () => {
+    expect(UNITS_BY_ID.U2.chalkboard[1].bullets).toContain('ACTO JURÍDICO: sujeto · objeto · forma · causa');
+    expect(UNITS_BY_ID.U6.chalkboard[0].bullets.some((b) => /Sujeto.*Objeto.*1883/.test(b))).toBe(true);
+    expect(UNITS_BY_ID.U6.keyPoints.some((k) => /Sujeto.*Objeto/.test(k))).toBe(true);
+  });
+
+  it('U5 incluye la tabla completa de números para memorizar', () => {
+    const numbers = UNITS_BY_ID.U5.comparisonTables.find((t) => /Números para memorizar/.test(t.title));
+    expect(numbers?.rows.length).toBeGreaterThanOrEqual(25);
+  });
+
+  it('el validador exige los cinco bloques del resumen en cada unidad', () => {
+    expect(withU1({ classNotes: [] })).toContain('Unidad U1: falta el bloque «classNotes» del resumen de cátedra o está vacío');
+    const { synopticCharts: _s, ...withoutCharts } = u1;
+    expect(errorsOf({ ...REAL_BANK, units: [withoutCharts as typeof u1, ...UNITS_METADATA.slice(1)] })).toContain(
+      'Unidad U1: falta el bloque «synopticCharts» del resumen de cátedra o está vacío',
+    );
   });
 
   it('el validador detecta tablas desparejas, cuadros vacíos y textos vacíos', () => {
@@ -529,7 +601,10 @@ describe('7. Integración del banco real con sessionBuilder', () => {
     expect(new Set(session.map((q) => q.id)).size).toBe(session.length);
     for (const unitId of UNIT_IDS) expect(session.filter((q) => q.unitId === unitId).length).toBeGreaterThanOrEqual(1);
     expect(session.some((q) => q.type === 'case-study')).toBe(false);
-    expect(session.some((q) => q.id === 'u1-dc-01')).toBe(true);
+    // Con ≥ 4 esquemas por unidad, la ronda global prioriza un esquema gráfico de cada unidad.
+    for (const unitId of UNIT_IDS) {
+      expect(session.some((q) => q.unitId === unitId && q.type === 'diagram-complete'), unitId).toBe(true);
+    }
   });
 
   it('conceptual-oral de U1 con filtro ★: incluye el esquema y sólo preguntas ★', () => {

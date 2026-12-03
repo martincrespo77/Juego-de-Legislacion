@@ -71,9 +71,130 @@ export const unitU7: UnitMetadata = {
         'Las personas humanas con profesiones liberales y las actividades agropecuarias no organizadas como empresa; además, la jurisdicción local puede eximir por bajo volumen de giro.',
     },
   ],
+  oralScript: [
+    {
+      column: 'Columna 1 · Concepto',
+      speech:
+        'Hay sociedad cuando una o más personas, organizadas según un tipo previsto en la ley, hacen aportes para producir o intercambiar bienes o servicios y comparten beneficios y pérdidas. Desde 2015 puede haber un solo socio, pero sólo como sociedad anónima. La sociedad es una persona jurídica privada, con personalidad distinta de la de sus socios.',
+    },
+    {
+      column: 'Columna 2 · Clases',
+      speech:
+        'Las regulares están inscriptas y adoptan un tipo: colectiva, en comandita, de capital e industria, SRL, SA o en comandita por acciones. Las que no cumplen —atípicas, de hecho o no inscriptas— son las de la Sección IV, y siguen siendo personas jurídicas. En la SRL el capital se divide en cuotas y en la SA en acciones.',
+    },
+    {
+      column: 'Columna 3 · Contabilidad',
+      speech:
+        'El artículo 320 obliga a llevar contabilidad a las personas jurídicas privadas, a entes sin personalidad como las uniones transitorias, a quien tiene una empresa y a martilleros y corredores. Quedan afuera los profesionales liberales y el agro no organizado como empresa, aunque cualquiera puede llevarla voluntariamente.',
+    },
+    {
+      column: 'Cierre',
+      speech: 'Las sociedades contratan, se presentan en licitaciones y emplean: unen las Unidades 4, 5 y 8.',
+    },
+  ],
+  keyPhrases: ['Ley General de Sociedades 19.550', 'tipicidad', 'Sección IV', 'unión transitoria', 'art. 320 CCyCN'],
+  synopticCharts: [
+    {
+      title: 'Sociedades: regulares e informales (Sección IV)',
+      rootLabel: 'Sociedad',
+      rootDetail: 'Ley General de Sociedades 19.550',
+      branches: [
+        {
+          label: 'Regulares',
+          detail: 'inscriptas en el Registro Público y de un tipo legal; llevan contabilidad',
+          children: [
+            { label: 'Colectiva (SC)' },
+            { label: 'En comandita simple (SCS)' },
+            { label: 'De capital e industria (SCI)' },
+            { label: 'De responsabilidad limitada (SRL)', detail: 'capital en cuotas; de 2 a 50 socios' },
+            { label: 'Anónima (SA)', detail: 'incluye la SA unipersonal; no puede constituirla otra unipersonal' },
+            { label: 'En comandita por acciones (SCA)' },
+          ],
+        },
+        {
+          label: 'Informales (Sección IV)',
+          detail: 'igual son personas jurídicas privadas y deben llevar libros',
+          children: [
+            { label: 'Atípicas', detail: 'omiten requisitos o mezclan elementos incompatibles con el tipo' },
+            { label: 'De hecho', example: 'tres socios abren un taller sin inscribir nada' },
+            { label: 'Típicas no inscriptas' },
+            { label: 'Ex sociedades civiles', detail: 'constituidas antes de 2015' },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Obligados y excluidos de llevar contabilidad (art. 320 CCyCN)',
+      rootLabel: 'Art. 320 CCyCN',
+      branches: [
+        {
+          label: 'Obligados',
+          children: [
+            { label: 'Personas jurídicas privadas', detail: 'todas, incluidas las sociedades informales' },
+            {
+              label: 'Entes contables sin personalidad',
+              detail: 'contratos asociativos: agrupaciones de colaboración, uniones transitorias, consorcios de cooperación',
+            },
+            {
+              label: 'Personas humanas',
+              detail: 'con actividad económica organizada, empresa o establecimiento comercial, industrial o de servicios',
+            },
+            { label: 'Agentes auxiliares del comercio', detail: 'martilleros y corredores, por normas especiales' },
+          ],
+        },
+        { label: 'Excluidos', detail: 'profesionales liberales y actividades agropecuarias no organizadas como empresa' },
+        { label: 'Eximibles', detail: 'por el bajo volumen de su giro, según cada jurisdicción' },
+        {
+          label: 'Voluntaria',
+          detail: 'cualquier persona puede pedir inscripción y rúbrica de libros',
+          example: 'un ingeniero independiente que quiere la protección de libros en regla',
+        },
+      ],
+    },
+    {
+      title: 'Otras personas jurídicas privadas',
+      rootLabel: 'Personas jurídicas privadas',
+      branches: [
+        { label: 'Asociaciones civiles', detail: 'comisión revisora de cuentas obligatoria con más de 100 asociados (art. 172)' },
+        {
+          label: 'Simples asociaciones',
+          detail:
+            'por escritura o instrumento certificado, sin autorización ni inscripción; con menos de 20 asociados pueden prescindir de fiscalización, pero certifican sus estados contables',
+        },
+        { label: 'Fundaciones', detail: 'Ley 19.836' },
+        { label: 'Mutuales', detail: 'Ley 20.321 (en la diapositiva figura 20.322)' },
+        { label: 'Cooperativas', detail: 'Ley 20.337: rúbrica de libros ante el órgano local' },
+        {
+          label: 'Consorcio de propiedad horizontal',
+          detail: 'persona jurídica (art. 2044); órganos: asamblea, consejo de propietarios y administrador',
+        },
+      ],
+    },
+  ],
+  comparisonTables: [
+    {
+      title: 'Tipos societarios más usados (SC, SRL, SA)',
+      headers: ['Aspecto', 'Colectiva (SC)', 'SRL', 'SA'],
+      rows: [
+        ['Capital', 'Aportes de los socios (partes de interés)', 'Cuotas', 'Acciones'],
+        ['Responsabilidad de los socios', 'Ilimitada, solidaria y subsidiaria', 'Limitada a las cuotas suscriptas', 'Limitada a las acciones suscriptas'],
+        ['Cantidad de socios', 'Dos o más', 'De 2 a 50', 'Uno (SAU) o más'],
+        ['Uso típico', 'Poco frecuente', 'Pymes, empresas familiares', 'Empresas grandes; obligatoria para operar con un solo socio bajo la LGS'],
+      ],
+    },
+  ],
+  classNotes: [
+    'Reforma de 2015 (Ley 26.994, vigente desde el 1/8/2015): unificó el Código Civil y el Comercial en el CCyCN; la Ley 19.550 pasó a ser la Ley General de Sociedades.',
+    'La reforma derogó las sociedades civiles: las constituidas antes de 2015 quedan como sociedades de la Sección IV.',
+    'Se admite la sociedad unipersonal, pero sólo como SA (SAU), y no puede constituirla otra sociedad unipersonal. Fuera de la LGS, la SAS (Ley 27.349) también admite un socio.',
+    'Registros indispensables (art. 322 CCyCN): libro Diario y libro de Inventario y Balances, más los que correspondan a la actividad.',
+    'Eficacia probatoria: la contabilidad llevada en forma legal es medio de prueba en juicio; no se pueden dejar espacios en blanco ni alterar los asientos.',
+    'La UT es un contrato asociativo: no es persona jurídica, pero la ley le exige llevar contabilidad.',
+    'La sociedad de hecho o no inscripta igual es persona jurídica privada y debe llevar libros (art. 320, primer párrafo).',
+  ],
 };
 
-const { mc, tf, cs, os } = createUnitQuestionFactory('U7');
+const { mc, tf, cs, os, dc } = createUnitQuestionFactory('U7');
 
 export const questionsU7: readonly Question[] = [
   mc({
@@ -398,5 +519,201 @@ export const questionsU7: readonly Question[] = [
     explanation:
       'Cualquier persona puede llevar contabilidad si solicita su inscripción y la habilitación de sus registros o la rúbrica de sus libros. Luego asienta las operaciones día por día y al cierre confecciona inventario y balance.',
     legalRef: 'Arts. 320, 321 y 326 CCyCN',
+  }),
+  dc({
+    id: 'u7-dc-01',
+    topic: 'Concepto de sociedad',
+    difficulty: 1,
+    firstMidterm: false,
+    prompt: 'Completá el esquema: ¿qué elemento del concepto de sociedad falta?',
+    diagramTitle: 'Elementos conceptuales de la sociedad (art. 1 LGS)',
+    rootLabel: 'Sociedad',
+    rootSubtitle: 'Persona jurídica privada con personalidad propia',
+    relationLabel: 'requiere',
+    nodes: [
+      { label: 'Uno o más socios', detail: 'Unipersonal sólo como SA' },
+      { label: 'Organización según tipo legal', detail: 'Tipicidad' },
+      { label: 'Aportes', detail: 'Forman el capital', isMissing: true },
+      { label: 'Producción o intercambio', detail: 'De bienes o servicios' },
+      { label: 'Beneficios y pérdidas', detail: 'Los socios participan de ambos' },
+    ],
+    answer: 'Aportes',
+    distractors: ['Inscripción en SIPRO', 'Relación de dependencia', 'Autorización estatal'],
+    at: 2,
+    explanation:
+      'Art. 1 LGS: una o más personas, organizadas según un tipo legal, se obligan a realizar aportes para producir o intercambiar bienes o servicios, participando de beneficios y soportando pérdidas. La inscripción en SIPRO es para ofertar al Estado (U5) y la dependencia es propia del contrato de trabajo (U8).',
+    legalRef: 'Art. 1 LGS 19.550',
+  }),
+  dc({
+    id: 'u7-dc-02',
+    topic: 'Obligados a llevar contabilidad',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: 'Completá la definición conceptual del grupo señalado en el art. 320.',
+    diagramTitle: 'Obligados y excluidos de contabilidad (art. 320 CCyCN)',
+    rootLabel: 'Art. 320 CCyCN',
+    rootSubtitle: 'Quiénes deben llevar contabilidad',
+    relationLabel: 'comprende',
+    nodes: [
+      { label: 'Personas jurídicas privadas', detail: 'Todas, incluidas las informales' },
+      {
+        label: 'Entes contables sin personalidad',
+        detail: 'Contratos asociativos: UT y agrupaciones',
+        isMissing: true,
+        missingTarget: 'detail',
+      },
+      { label: 'Personas humanas con empresa', detail: 'Actividad económica organizada' },
+      { label: 'Excluidos', detail: 'Profesionales liberales y agro sin empresa' },
+    ],
+    answer: 'Contratos asociativos: UT y agrupaciones',
+    distractors: [
+      'Profesionales liberales sin empresa',
+      'Sociedades de la Sección IV inscriptas',
+      'Fundaciones con autorización estatal',
+    ],
+    at: 1,
+    explanation:
+      'El art. 320 suma a los obligados ciertos entes sin personalidad jurídica: los contratos asociativos, como las uniones transitorias, las agrupaciones de colaboración y los consorcios de cooperación. Los profesionales liberales están excluidos; sociedades y fundaciones son personas jurídicas privadas.',
+    legalRef: 'Art. 320 CCyCN',
+  }),
+  dc({
+    id: 'u7-dc-03',
+    topic: 'Sociedades de la Sección IV',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: 'Completá el esquema de las sociedades informales: ¿qué clase falta?',
+    diagramTitle: 'Sociedades regulares vs. informales de la Sección IV',
+    rootLabel: 'Informales (Sección IV)',
+    rootSubtitle: 'Igual son personas jurídicas privadas y llevan libros',
+    relationLabel: 'comprenden',
+    nodes: [
+      { label: 'Atípicas', detail: 'Omiten requisitos del tipo' },
+      { label: 'De hecho', detail: 'Tres socios abren un taller sin inscribir nada' },
+      { label: 'Típicas no inscriptas', detail: 'Adoptan un tipo pero no se registran', isMissing: true },
+      { label: 'Ex sociedades civiles', detail: 'Constituidas antes de 2015' },
+      { label: 'Regulares (por contraste)', detail: 'Inscriptas y de un tipo legal: SC, SRL, SA…' },
+    ],
+    answer: 'Típicas no inscriptas',
+    distractors: ['Uniones transitorias', 'Sociedades anónimas unipersonales', 'Consorcios de propiedad horizontal'],
+    at: 0,
+    explanation:
+      'La Sección IV de la LGS agrupa a las sociedades atípicas, de hecho, típicas no inscriptas y las ex sociedades civiles. La UT es un contrato asociativo sin personalidad; la SAU es una SA regular y el consorcio es otra persona jurídica privada (art. 2044).',
+    legalRef: 'Arts. 21–26 LGS (Sección IV)',
+  }),
+  dc({
+    id: 'u7-dc-04',
+    topic: 'Consorcio de propiedad horizontal',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: 'Completá el esquema: ¿qué órgano del consorcio falta?',
+    diagramTitle: 'Órganos del consorcio de propiedad horizontal (art. 2044 CCyCN)',
+    rootLabel: 'Consorcio de PH',
+    rootSubtitle: 'Persona jurídica privada',
+    relationLabel: 'órganos',
+    nodes: [
+      { label: 'Asamblea', detail: 'Reúne a los propietarios' },
+      { label: 'Consejo de propietarios', detail: 'Colabora y controla', isMissing: true },
+      { label: 'Administrador', detail: 'Representa al consorcio' },
+    ],
+    answer: 'Consejo de propietarios',
+    distractors: ['Directorio', 'Sindicatura', 'Gerencia'],
+    at: 3,
+    explanation:
+      'El art. 2044 reconoce al consorcio como persona jurídica y le asigna tres órganos: asamblea, consejo de propietarios y administrador. Directorio y sindicatura son órganos de la SA; la gerencia, de la SRL.',
+    legalRef: 'Art. 2044 CCyCN',
+  }),
+  mc({
+    id: 'u7-mc-11',
+    topic: 'Tipos societarios',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: '¿Cómo se divide el capital en la SC, la SRL y la SA, respectivamente?',
+    answer: 'Partes de interés, cuotas y acciones',
+    distractors: ['Acciones, cuotas y partes de interés', 'Cuotas, acciones y partes de interés', 'Partes de interés, acciones y cuotas'],
+    at: 0,
+    explanation:
+      'En la colectiva el capital son los aportes de los socios (partes de interés); en la SRL, cuotas (de 2 a 50 socios); en la SA, acciones (uno o más socios). La responsabilidad es ilimitada en la SC y limitada a lo suscripto en la SRL y la SA.',
+    legalRef: 'Tabla U7 — Tipos societarios más usados',
+  }),
+  tf({
+    id: 'u7-tf-05',
+    topic: 'Sociedad colectiva',
+    difficulty: 2,
+    firstMidterm: false,
+    statement: 'En la sociedad colectiva los socios responden en forma ilimitada, solidaria y subsidiaria.',
+    isTrue: true,
+    justification: 'A diferencia de la SRL y la SA, su responsabilidad no se limita a lo aportado.',
+    wrongJustifications: [
+      'Responden sólo hasta el valor de las cuotas suscriptas.',
+      'Responden únicamente si la sociedad no está inscripta.',
+    ],
+    at: 1,
+    explanation:
+      'En la SC la responsabilidad es ilimitada, solidaria y subsidiaria (primero se ejecuta a la sociedad). En la SRL y la SA se limita a las cuotas o acciones suscriptas; por eso la colectiva es hoy poco frecuente.',
+    legalRef: 'Art. 125 LGS; tabla U7 — Tipos societarios',
+  }),
+  mc({
+    id: 'u7-mc-12',
+    topic: 'Simples asociaciones',
+    difficulty: 3,
+    firstMidterm: false,
+    prompt: '¿Qué caracteriza a las simples asociaciones?',
+    answer: 'Se forman sin autorización ni inscripción; con menos de 20 asociados prescinden de fiscalización',
+    distractors: [
+      'Necesitan autorización estatal y comisión revisora desde los 20 asociados',
+      'Son contratos asociativos sin personalidad, como la unión transitoria',
+      'Sólo pueden constituirse por escritura con más de 100 asociados',
+    ],
+    at: 0,
+    explanation:
+      'La simple asociación se constituye por escritura o instrumento certificado, sin autorización ni inscripción; con menos de 20 asociados puede prescindir de fiscalización, pero certifica sus estados contables. En la asociación civil la comisión revisora es obligatoria con más de 100 asociados.',
+    legalRef: 'Arts. 172 y 187–189 CCyCN',
+  }),
+  tf({
+    id: 'u7-tf-06',
+    topic: 'Asociaciones civiles',
+    difficulty: 2,
+    firstMidterm: false,
+    statement: 'En una asociación civil, la comisión revisora de cuentas es obligatoria con más de 100 asociados.',
+    isTrue: true,
+    justification: 'Así lo dispone el art. 172 CCyCN para las asociaciones civiles.',
+    wrongJustifications: [
+      'Es obligatoria desde los 20 asociados, como en las simples asociaciones.',
+      'Nunca es obligatoria porque la asociación no persigue lucro.',
+    ],
+    at: 0,
+    explanation:
+      'Según el cuadro de otras personas jurídicas privadas, la asociación civil debe tener comisión revisora de cuentas con más de 100 asociados (art. 172). El umbral de 20 corresponde a las simples asociaciones, que debajo de él pueden prescindir de fiscalización.',
+    legalRef: 'Art. 172 CCyCN',
+  }),
+  mc({
+    id: 'u7-mc-13',
+    topic: 'Fundaciones y cooperativas',
+    difficulty: 2,
+    firstMidterm: false,
+    prompt: '¿Qué leyes especiales regulan a las fundaciones y a las cooperativas?',
+    answer: 'Ley 19.836 y Ley 20.337',
+    distractors: ['Ley 19.550 y Ley 26.994', 'Ley 20.744 y Ley 19.552', 'Ley 24.156 y Ley 20.321'],
+    at: 3,
+    explanation:
+      'Fundaciones: Ley 19.836. Cooperativas: Ley 20.337 (rúbrica de libros ante el órgano local). Mutuales: Ley 20.321. La 19.550 es la LGS, la 26.994 aprobó el CCyCN y la 20.744 es la Ley de Contrato de Trabajo.',
+    legalRef: 'Cuadro sinóptico U7 — Otras personas jurídicas privadas',
+  }),
+  tf({
+    id: 'u7-tf-07',
+    topic: 'Reforma de la Ley 26.994',
+    difficulty: 1,
+    firstMidterm: false,
+    statement: 'Después de la reforma de 2015 todavía pueden constituirse sociedades civiles.',
+    isTrue: false,
+    justification: 'La Ley 26.994 las derogó; las anteriores quedan como sociedades de la Sección IV.',
+    wrongJustifications: [
+      'Siguen vigentes para los profesionales liberales que se asocian.',
+      'Sólo se derogaron las sociedades comerciales, no las civiles.',
+    ],
+    at: 2,
+    explanation:
+      'La Ley 26.994 unificó el Derecho civil y comercial, derogó las sociedades civiles (las constituidas antes de 2015 pasan a la Sección IV) y convirtió a la Ley 19.550 en Ley General de Sociedades.',
+    legalRef: 'Ley 26.994; Sección IV LGS',
   }),
 ];
