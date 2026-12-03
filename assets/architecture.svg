@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-label="Arquitectura de Ingeniero Legal por capas">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F14" />
+      <stop offset="50%" stop-color="#0E141C" />
+      <stop offset="100%" stop-color="#070A0F" />
+    </linearGradient>
+
+    <linearGradient id="layerBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111822" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0B1017" stop-opacity="0.95" />
+    </linearGradient>
+
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#00E5FF" />
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#D4AF37" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#10B981" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#B24BF3" />
+    </marker>
+
+    <pattern id="archGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#131C26" stroke-width="0.8" stroke-opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .layer-title { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
+    .box-title { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+    .box-desc { font-size: 9.5px; fill: #7E93A8; font-weight: 400; }
+    .stat-num { font-size: 20px; font-weight: 800; fill: #FFFFFF; }
+    .stat-label { font-size: 8.5px; font-weight: 700; letter-spacing: 0.6px; fill: #6EE7B7; }
+    .flow-label { font-size: 9px; font-weight: 600; fill: #526C84; }
+    .inv { font-size: 9.5px; fill: #A5B6CF; }
+  </style>
+
+  <!-- Lienzo -->
+  <rect x="0" y="0" width="960" height="720" fill="url(#bgGrad)" stroke="#1A2735" stroke-width="1.5" rx="16" />
+  <rect x="1" y="1" width="958" height="718" fill="url(#archGrid)" rx="15" />
+
+  <!-- Encabezado -->
+  <g transform="translate(40, 26)">
+    <text x="0" y="18" class="mono" font-size="16" font-weight="800" fill="#FFFFFF" letter-spacing="2">INGENIERO LEGAL // ARQUITECTURA POR CAPAS</text>
+    <text x="0" y="34" class="sans" font-size="11" fill="#657E96">SPA 100 % cliente sin backend · motor puro y testeable · banco curricular validado · PWA offline</text>
+    <line x1="0" y1="44" x2="880" y2="44" stroke="#1B2836" stroke-width="1.2" />
+  </g>
+
+  <!-- ==================== NIVEL 1: PRESENTACIÓN, AUDIO Y PWA (CIAN) ==================== -->
+  <g transform="translate(40, 84)">
+    <rect x="0" y="0" width="880" height="134" rx="10" fill="url(#layerBg)" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.4" />
+    <text x="16" y="22" class="mono layer-title" fill="#00E5FF">NIVEL 1 — PRESENTACIÓN, AUDIO Y PWA // REACT 19 + TAILWIND V4</text>
+
+    <g transform="translate(16, 34)">
+      <rect x="0" y="0" width="203" height="40" rx="6" fill="#0D1620" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="16" class="mono box-title">Dashboard de Campaña</text>
+      <text x="10" y="31" class="sans box-desc">U1–U8 · estrellas · simulacros</text>
+    </g>
+    <g transform="translate(231, 34)">
+      <rect x="0" y="0" width="203" height="40" rx="6" fill="#0D1620" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="16" class="mono box-title">Arena de Juego</text>
+      <text x="10" y="31" class="sans box-desc">5 tipos de pregunta + feedback legal</text>
+    </g>
+    <g transform="translate(446, 34)">
+      <rect x="0" y="0" width="203" height="40" rx="6" fill="#0D1620" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="16" class="mono box-title">Pizarrón y Guía Oral</text>
+      <text x="10" y="31" class="sans box-desc">Mapas, pirámide, timeline U5</text>
+    </g>
+    <g transform="translate(661, 34)">
+      <rect x="0" y="0" width="203" height="40" rx="6" fill="#0D1620" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="16" class="mono box-title">Mazo de Errores</text>
+      <text x="10" y="31" class="sans box-desc">Repaso con graduación 2/2</text>
+    </g>
+
+    <g transform="translate(16, 82)">
+      <rect x="0" y="0" width="203" height="40" rx="6" fill="#0D1620" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="16" class="mono box-title">Glosario</text>
+      <text x="10" y="31" class="sans box-desc">28 términos latinos y técnicos</text>
+    </g>
+    <g transform="translate(231, 82)">
+      <rect x="0" y="0" width="203" height="40" rx="6" fill="#0D1620" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="16" class="mono box-title">Perfil</text>
+      <text x="10" y="31" class="sans box-desc">Estadísticas · exportar / importar</text>
+    </g>
+    <g transform="translate(446, 82)">
+      <rect x="0" y="0" width="203" height="40" rx="6" fill="#120F1E" stroke="#B24BF3" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="16" class="mono box-title">Web Audio API</text>
+      <text x="10" y="31" class="sans box-desc">SFX + pad lo-fi 68 BPM (sintetizado)</text>
+    </g>
+    <g transform="translate(661, 82)">
+      <rect x="0" y="0" width="203" height="40" rx="6" fill="#0C1A16" stroke="#10B981" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="16" class="mono box-title">Service Worker</text>
+      <text x="10" y="31" class="sans box-desc">Workbox · precache offline</text>
+    </g>
+  </g>
+
+  <!-- Conector N1 -> N2 -->
+  <line x1="480" y1="218" x2="480" y2="240" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrowCyan)" />
+  <text x="490" y="233" class="mono flow-label">Llamadas puras: construir sesión · evaluar · otorgar XP</text>
+
+  <!-- ==================== NIVEL 2: MOTOR DE JUEGO PURO (ORO) ==================== -->
+  <g transform="translate(40, 242)">
+    <rect x="0" y="0" width="880" height="104" rx="10" fill="url(#layerBg)" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.45" />
+    <text x="16" y="22" class="mono layer-title" fill="#D4AF37">NIVEL 2 — MOTOR DE JUEGO PURO // src/engine/ (SIN REACT NI I/O)</text>
+
+    <g transform="translate(16, 34)">
+      <rect x="0" y="0" width="160" height="56" rx="6" fill="#17140A" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="17" class="mono box-title">evaluator.ts</text>
+      <text x="10" y="32" class="sans box-desc">Evalúa las 5 variantes</text>
+      <text x="10" y="45" class="sans box-desc">de pregunta, puro</text>
+    </g>
+    <g transform="translate(188, 34)">
+      <rect x="0" y="0" width="160" height="56" rx="6" fill="#17140A" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="17" class="mono box-title">sessionBuilder.ts</text>
+      <text x="10" y="32" class="sans box-desc">6 modos de sesión</text>
+      <text x="10" y="45" class="sans box-desc">displayOrder inmutable</text>
+    </g>
+    <g transform="translate(360, 34)">
+      <rect x="0" y="0" width="160" height="56" rx="6" fill="#17140A" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="17" class="mono box-title">mistakeDeck.ts</text>
+      <text x="10" y="32" class="sans box-desc">Mazo de errores</text>
+      <text x="10" y="45" class="sans box-desc">graduación 2/2 seguidos</text>
+    </g>
+    <g transform="translate(532, 34)">
+      <rect x="0" y="0" width="160" height="56" rx="6" fill="#17140A" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="17" class="mono box-title">progression.ts</text>
+      <text x="10" y="32" class="sans box-desc">XP, rachas, estrellas</text>
+      <text x="10" y="45" class="sans box-desc">6 rangos de carrera</text>
+    </g>
+    <g transform="translate(704, 34)">
+      <rect x="0" y="0" width="160" height="56" rx="6" fill="#17140A" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="17" class="mono box-title">storage.ts</text>
+      <text x="10" y="32" class="sans box-desc">Saneamiento del perfil</text>
+      <text x="10" y="45" class="sans box-desc">anti-prototype pollution</text>
+    </g>
+  </g>
+
+  <!-- Conector N2 -> N3 -->
+  <line x1="480" y1="346" x2="480" y2="368" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrowGold)" />
+  <text x="490" y="361" class="mono flow-label">Lectura readonly del banco validado</text>
+
+  <!-- ==================== NIVEL 3: BANCO CURRICULAR Y VALIDADOR (ESMERALDA) ==================== -->
+  <g transform="translate(40, 370)">
+    <rect x="0" y="0" width="880" height="140" rx="10" fill="url(#layerBg)" stroke="#10B981" stroke-width="1" stroke-opacity="0.45" />
+    <text x="16" y="22" class="mono layer-title" fill="#10B981">NIVEL 3 — BANCO CURRICULAR Y VALIDADOR // src/data/</text>
+
+    <g transform="translate(16, 34)">
+      <rect x="0" y="0" width="133" height="46" rx="6" fill="#0C1A16" stroke="#10B981" stroke-width="1" stroke-opacity="0.6" />
+      <text x="10" y="22" class="mono stat-num">8</text>
+      <text x="10" y="37" class="mono stat-label">UNIDADES U1–U8</text>
+    </g>
+    <g transform="translate(159, 34)">
+      <rect x="0" y="0" width="133" height="46" rx="6" fill="#0C1A16" stroke="#10B981" stroke-width="1" stroke-opacity="0.6" />
+      <text x="10" y="22" class="mono stat-num">256</text>
+      <text x="10" y="37" class="mono stat-label">PREGUNTAS</text>
+    </g>
+    <g transform="translate(302, 34)">
+      <rect x="0" y="0" width="133" height="46" rx="6" fill="#0C1A16" stroke="#10B981" stroke-width="1" stroke-opacity="0.6" />
+      <text x="10" y="22" class="mono stat-num">33</text>
+      <text x="10" y="37" class="mono stat-label">ESQUEMAS GRÁFICOS</text>
+    </g>
+    <g transform="translate(445, 34)">
+      <rect x="0" y="0" width="133" height="46" rx="6" fill="#0C1A16" stroke="#10B981" stroke-width="1" stroke-opacity="0.6" />
+      <text x="10" y="22" class="mono stat-num">41</text>
+      <text x="10" y="37" class="mono stat-label">CUADROS SINÓPTICOS</text>
+    </g>
+    <g transform="translate(588, 34)">
+      <rect x="0" y="0" width="133" height="46" rx="6" fill="#0C1A16" stroke="#10B981" stroke-width="1" stroke-opacity="0.6" />
+      <text x="10" y="22" class="mono stat-num">21</text>
+      <text x="10" y="37" class="mono stat-label">TABLAS COMPARATIVAS</text>
+    </g>
+    <g transform="translate(731, 34)">
+      <rect x="0" y="0" width="133" height="46" rx="6" fill="#0C1A16" stroke="#10B981" stroke-width="1" stroke-opacity="0.6" />
+      <text x="10" y="22" class="mono stat-num">28</text>
+      <text x="10" y="37" class="mono stat-label">TÉRMINOS GLOSARIO</text>
+    </g>
+
+    <g transform="translate(16, 88)">
+      <rect x="0" y="0" width="848" height="40" rx="6" fill="#0C1A16" stroke="#10B981" stroke-width="1" stroke-opacity="0.8" />
+      <text x="10" y="16" class="mono box-title">validateContentBank()  ·  validator.ts</text>
+      <text x="10" y="31" class="sans box-desc">Pisos por unidad y por tipo · anti-sesgo de posición (correctIndex 15–40 %) · V/F 35–65 % · largo de la correcta ≤ 1,25× distractores · IDs seguros</text>
+    </g>
+  </g>
+
+  <!-- Conector N3 -> N4 -->
+  <line x1="480" y1="510" x2="480" y2="532" stroke="#10B981" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrowGreen)" />
+  <text x="490" y="525" class="mono flow-label">npm run build → dist/ + manifest + precache Workbox</text>
+
+  <!-- ==================== NIVEL 4: PERSISTENCIA Y DESPLIEGUE MÓVIL (VIOLETA) ==================== -->
+  <g transform="translate(40, 534)">
+    <rect x="0" y="0" width="880" height="88" rx="10" fill="url(#layerBg)" stroke="#B24BF3" stroke-width="1" stroke-opacity="0.45" />
+    <text x="16" y="22" class="mono layer-title" fill="#B24BF3">NIVEL 4 — PERSISTENCIA Y DESPLIEGUE MÓVIL // LOCALSTORAGE + TAILSCALE</text>
+
+    <g transform="translate(16, 34)">
+      <rect x="0" y="0" width="203" height="42" rx="6" fill="#140E1C" stroke="#B24BF3" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="17" class="mono box-title">localStorage</text>
+      <text x="10" y="32" class="sans box-desc">Perfil v1 saneado al cargar</text>
+    </g>
+    <g transform="translate(231, 34)">
+      <rect x="0" y="0" width="203" height="42" rx="6" fill="#140E1C" stroke="#B24BF3" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="17" class="mono box-title">Respaldo .json</text>
+      <text x="10" y="32" class="sans box-desc">Exportar / importar progreso</text>
+    </g>
+    <g transform="translate(446, 34)">
+      <rect x="0" y="0" width="203" height="42" rx="6" fill="#140E1C" stroke="#B24BF3" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="17" class="mono box-title">Iniciar-Juego.bat</text>
+      <text x="10" y="32" class="sans box-desc">PC Windows · npm run dev</text>
+    </g>
+    <g transform="translate(661, 34)">
+      <rect x="0" y="0" width="203" height="42" rx="6" fill="#140E1C" stroke="#B24BF3" stroke-width="1" stroke-opacity="0.7" />
+      <text x="10" y="17" class="mono box-title">Iniciar-Tailscale.bat</text>
+      <text x="10" y="32" class="sans box-desc">tailscale serve → HTTPS PWA móvil</text>
+    </g>
+  </g>
+
+  <!-- Flujo lateral: motor <-> persistencia -->
+  <path d="M 26 300 L 26 576" fill="none" stroke="#B24BF3" stroke-width="1.2" stroke-dasharray="3 3" marker-start="url(#arrowPurple)" marker-end="url(#arrowPurple)" />
+  <text transform="translate(17, 438) rotate(-90)" text-anchor="middle" class="mono flow-label">perfil JSON saneado (isSafeId)</text>
+
+  <!-- ==================== INVARIANTES ==================== -->
+  <g transform="translate(40, 638)">
+    <rect x="0" y="0" width="880" height="60" rx="8" fill="#0D131A" stroke="#1B2836" stroke-width="1" />
+    <text x="16" y="20" class="mono layer-title" fill="#FFE082">INVARIANTES DEL MOTOR Y DEL VALIDADOR</text>
+    <text x="16" y="37" class="mono inv"><tspan fill="#D4AF37">[1]</tspan> Banco inmutable + displayOrder</text>
+    <text x="290" y="37" class="mono inv"><tspan fill="#D4AF37">[2]</tspan> isSafeId bloquea __proto__ / constructor / prototype</text>
+    <text x="16" y="52" class="mono inv"><tspan fill="#D4AF37">[3]</tspan> Graduación 2/2 en el Mazo de Errores</text>
+    <text x="290" y="52" class="mono inv"><tspan fill="#D4AF37">[4]</tspan> Anti-sesgo de posición, V/F y largo ≤ 1,25×</text>
+    <text x="610" y="52" class="mono inv"><tspan fill="#D4AF37">[5]</tspan> Audio tras el 1.er gesto</text>
+  </g>
+</svg>
