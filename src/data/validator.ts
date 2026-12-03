@@ -2,6 +2,7 @@ import { isSafeId } from '../engine/storage';
 import {
   FIRST_MIDTERM_UNIT_IDS,
   UNIT_IDS,
+  PROCUREMENT_PHASE_NAMES,
   type GlossaryItem,
   type LawBranch,
   type Question,
@@ -44,6 +45,13 @@ export const BANK_RULES = {
   keyPoints: { min: 5, max: 7 },
   minProfessorQuestions: 5,
   minGlossaryItems: 22,
+  /** Etapa 6 — Plan de Estudio. */
+  minConceptMapBranches: 3,
+  solvedExamples: { min: 3, max: 6 },
+  lawPyramidLevels: 5,
+  lawProcessSteps: 5,
+  /** Línea de tiempo de U5 tal como figura en el Plan de Estudio: 6 + 5 + 3 + 4 pasos. */
+  procurementSteps: 18,
 } as const;
 
 /** Las 3 columnas del pizarrón del examen oral, en orden. */
@@ -307,6 +315,83 @@ function validateStudyBlocks(unit: UnitMetadata, where: string, errors: string[]
   return texts;
 }
 
+/** Normaliza una pregunta para detectar duplicados aunque cambien tildes, artículos o signos. */
+function questionKey(value: string): string {
+  return value
+    .toLocaleLowerCase('es')
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/(un|una|el|la)/g, ' ')
+    .replace(/[^a-z0-9]+/g, '');
+}
+
+/** Bloques visuales del Plan de Estudio: mapa conceptual y ejemplos en todas; pirámide/flujo en U1 y línea de tiempo en U5. */
+function validateStudyPlanBlocks(unit: UnitMetadata, where: string, errors: string[]): string[] {
+  const texts: string[] = [];
+  const map = unit.conceptMap;
+  if (!map || isBlank(map.rootLabel ?? '') || isBlank(map.caption ?? '')) {
+    errors.push(`${where}: falta el mapa conceptual o su raíz/epígrafe está vacío`);
+  }
+  const branches = map?.branches ?? [];
+  if (branches.length < BANK_RULES.minConceptMapBranches) {
+    errors.push(`${where}: el mapa conceptual necesita al menos ${BANK_RULES.minConceptMapBranches} nodos de nivel 1`);
+  }
+  for (const branch of branches) {
+    if (isBlank(branch.label)) errors.push(`${where}: el mapa conceptual tiene un nodo de nivel 1 sin label`);
+    if (branch.children.length === 0 || branch.children.some((child) => isBlank(child.label))) {
+      errors.push(`${where}: el nodo «${branch.label}» del mapa conceptual no tiene hijos válidos`);
+    }
+    texts.push(branch.label, branch.detail ?? '', branch.relation ?? '', ...branch.children.flatMap((c) => [c.label, c.detail ?? '']));
+  }
+  if (map) texts.push(map.caption, map.rootLabel, map.rootDetail ?? '', map.rootRelation ?? '');
+
+  const examples = unit.solvedExamples ?? [];
+  const { min, max } = BANK_RULES.solvedExamples;
+  if (examples.length < min || examples.length > max) errors.push(`${where}: debe tener entre ${min} y ${max} ejemplos resueltos`);
+  if (examples.some((e) => isBlank(e.title) || isBlank(e.situation) || isBlank(e.solution))) {
+    errors.push(`${where}: hay ejemplos resueltos con título, situación o solución vacíos`);
+  }
+  texts.push(...examples.flatMap((e) => [e.title, e.situation, e.solution]));
+
+  const isU1 = unit.id === 'U1';
+  const pyramid = unit.lawPyramid;
+  if (isU1 && pyramid?.levels.length !== BANK_RULES.lawPyramidLevels) {
+    errors.push(`${where}: la pirámide normativa debe tener ${BANK_RULES.lawPyramidLevels} niveles`);
+  }
+  const process = unit.lawProcess;
+  if (isU1 && process?.steps.length !== BANK_RULES.lawProcessSteps) {
+    errors.push(`${where}: el flujo de sanción de la ley debe tener ${BANK_RULES.lawProcessSteps} pasos`);
+  }
+  for (const item of [...(pyramid?.levels ?? []), ...(process?.steps ?? [])]) {
+    if (isBlank(item.title) || isBlank(item.detail)) errors.push(`${where}: pirámide o flujo de ley con título o detalle vacío`);
+    texts.push(item.title, item.detail);
+  }
+  if (pyramid && isBlank(pyramid.note)) errors.push(`${where}: la pirámide normativa no tiene nota`);
+  if (process && isBlank(process.note)) errors.push(`${where}: el flujo de sanción de la ley no tiene nota`);
+  texts.push(pyramid?.note ?? '', process?.note ?? '');
+
+  const timeline = unit.procurementTimeline;
+  if (unit.id === 'U5') {
+    const names = (timeline ?? []).map((phase) => phase.name);
+    if (names.join('|') !== PROCUREMENT_PHASE_NAMES.join('|')) {
+      errors.push(`${where}: la línea de tiempo debe tener las fases ${PROCUREMENT_PHASE_NAMES.join(', ')} en ese orden`);
+    }
+    const steps = (timeline ?? []).reduce((total, phase) => total + phase.steps.length, 0);
+    if (steps !== BANK_RULES.procurementSteps) {
+      errors.push(`${where}: la línea de tiempo debe tener ${BANK_RULES.procurementSteps} pasos y tiene ${steps}`);
+    }
+  }
+  for (const phase of timeline ?? []) {
+    for (const step of phase.steps) {
+      if (isBlank(step.title) || isBlank(step.detail) || (step.badge !== undefined && isBlank(step.badge))) {
+        errors.push(`${where}: la fase ${phase.name} tiene pasos con texto vacío`);
+      }
+      texts.push(step.title, step.detail, step.badge ?? '');
+    }
+  }
+  return texts;
+}
+
 function validateUnits(units: readonly UnitMetadata[], errors: string[]): void {
   if (units.length !== UNIT_IDS.length) errors.push(`Se esperaban ${UNIT_IDS.length} unidades y hay ${units.length}`);
   UNIT_IDS.forEach((expectedId, index) => {
@@ -336,10 +421,13 @@ function validateUnits(units: readonly UnitMetadata[], errors: string[]): void {
     if (unit.professorQuestions.some((pq) => isBlank(pq.question) || isBlank(pq.answer))) {
       errors.push(`${where}: hay preguntas del profesor sin texto o sin respuesta`);
     }
+    const questionKeys = unit.professorQuestions.map((pq) => questionKey(pq.question));
+    if (new Set(questionKeys).size !== questionKeys.length) errors.push(`${where}: hay preguntas del profesor duplicadas`);
 
     const texts = [unit.title, unit.subtitle, unit.summary, ...unit.keyPoints, ...unit.chalkboard.flatMap((c) => [c.title, ...c.bullets])];
     texts.push(...unit.professorQuestions.flatMap((pq) => [pq.question, pq.answer]));
     texts.push(...validateStudyBlocks(unit, where, errors));
+    texts.push(...validateStudyPlanBlocks(unit, where, errors));
     for (const text of texts) {
       const hit = FORBIDDEN_PATTERNS.find((pattern) => pattern.test(text));
       if (hit) errors.push(`${where}: contiene texto prohibido (${hit.source})`);

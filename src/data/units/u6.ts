@@ -69,6 +69,18 @@ export const unitU6: UnitMetadata = {
       question: '¿Qué distingue la posesión de la tenencia?',
       answer: 'El animus domini: el poseedor se comporta como dueño; el tenedor reconoce que el dueño es otro, como el inquilino.',
     },
+    {
+      question: '¿Qué significa numerus clausus?',
+      answer: 'Que sólo existen los derechos reales que crea la ley; las partes no pueden inventar otros.',
+    },
+    {
+      question: 'Nombrá tres derechos reales de garantía.',
+      answer: 'Hipoteca, prenda y anticresis.',
+    },
+    {
+      question: '¿Por qué la prenda industrial debe inscribirse?',
+      answer: 'Para que sea válida y oponible a terceros: la publicidad registral reemplaza la entrega de la cosa.',
+    },
   ],
   oralScript: [
     {
@@ -233,6 +245,71 @@ export const unitU6: UnitMetadata = {
     'Usucapión: la propiedad pasa a quien la poseyó 20 años, en forma pacífica e ininterrumpida y como dueño. El inquilino no puede usucapir.',
     'Hay bienes del Estado de dominio público (una plaza) y de dominio privado (por ejemplo, el edificio del Estado Mayor).',
     'A confirmar con el profesor: en las notas figura que «no se admiten grados en la hipoteca», pero el CCyCN permite varias hipotecas sobre el mismo inmueble, con prioridad según la fecha de inscripción.',
+  ],
+  conceptMap: {
+    caption: 'Los bienes y cosas de la U2 son el objeto de los derechos reales; las garantías reales aseguran las obligaciones de la U3.',
+    rootLabel: 'Derecho real',
+    rootDetail: 'poder jurídico directo e inmediato de una persona sobre una cosa (art. 1882)',
+    rootRelation: 'se caracteriza por',
+    branches: [
+      {
+        relation: 'tiene',
+        label: 'Caracteres',
+        children: [
+          { label: 'Numerus clausus', detail: 'sólo existen los que crea la ley' },
+          { label: 'Persecución', detail: 'sigue a la cosa en manos de quien esté' },
+          { label: 'Preferencia', detail: 'primero en el tiempo, mejor en el derecho' },
+          { label: 'Oponible a todos', detail: 'erga omnes; requiere publicidad' },
+        ],
+      },
+      {
+        relation: 'se agrupan en',
+        label: 'Clases',
+        children: [
+          { label: 'Sobre cosa propia', detail: 'dominio, condominio, propiedad horizontal' },
+          { label: 'Sobre cosa ajena', detail: 'usufructo, uso, habitación, servidumbre' },
+          { label: 'De garantía', detail: 'hipoteca, prenda, anticresis' },
+        ],
+      },
+      {
+        relation: 'puede ser',
+        label: 'Relación de hecho',
+        children: [
+          { label: 'Posesión', detail: 'corpus + ánimo de dueño' },
+          { label: 'Tenencia', detail: 'corpus, reconociendo a otro como dueño' },
+        ],
+      },
+      {
+        relation: 'aparece en',
+        label: 'En ingeniería',
+        children: [
+          { label: 'Prenda industrial', detail: 'la máquina garantiza el crédito y sigue produciendo' },
+          { label: 'Servidumbre de electroducto', detail: 'líneas eléctricas sobre campos privados (Ley 19.552)' },
+        ],
+      },
+    ],
+  },
+  solvedExamples: [
+    {
+      title: 'Hipoteca y persecución',
+      situation: 'Una pyme hipoteca su nave industrial y luego la vende sin cancelar el crédito.',
+      solution: 'La hipoteca sigue a la cosa: el banco puede ejecutar la nave aunque ahora sea de otro (persecución) y cobra antes que otros acreedores (preferencia).',
+    },
+    {
+      title: 'Prenda industrial',
+      situation: 'Un taller necesita capital y prenda su centro de mecanizado.',
+      solution: 'Sigue usándolo para producir, pero no puede venderlo ni dejar que pierda valor hasta cancelar la deuda.',
+    },
+    {
+      title: 'Electroducto',
+      situation: 'Una línea de alta tensión atraviesa un campo.',
+      solution: 'El dueño debe tolerar la franja de seguridad y el acceso para mantenimiento; a cambio recibe una indemnización según los coeficientes de restricción del ENRE.',
+    },
+    {
+      title: '¿Poseedor o tenedor?',
+      situation: 'Un inquilino vive 25 años en una casa y pretende quedarse con ella por usucapión.',
+      solution: 'No puede: es tenedor, porque reconoce al locador como dueño. La usucapión exige posesión con ánimo de dueño.',
+    },
   ],
 };
 

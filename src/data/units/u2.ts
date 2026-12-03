@@ -77,6 +77,30 @@ export const unitU2: UnitMetadata = {
       answer:
         'Autarquía: el ente se administra dentro de normas que le dan. Autonomía: además dicta sus propias normas (universidades nacionales y municipios desde 1994).',
     },
+    {
+      question: '¿Por qué una persona jurídica no tiene capacidad de hecho?',
+      answer: 'Porque no puede actuar por sí misma: siempre lo hace a través de sus representantes u órganos.',
+    },
+    {
+      question: '¿Qué diferencia al delito del cuasidelito civil?',
+      answer: 'En el delito hay intención de dañar (dolo); en el cuasidelito el daño viene de negligencia, imprudencia o impericia (culpa).',
+    },
+    {
+      question: '¿Cuándo el error de hecho permite anular un acto?',
+      answer: 'Cuando es esencial (recae sobre el objeto, la causa o la persona) y excusable (no hubo negligencia de quien se equivocó).',
+    },
+    {
+      question: 'Nombrá los cuatro elementos del acto jurídico.',
+      answer: 'Sujeto capaz, objeto, forma y causa.',
+    },
+    {
+      question: '¿Qué diferencia hay entre un fruto y un producto?',
+      answer: 'El fruto se produce periódicamente sin alterar la cosa (cosecha); el producto, una vez extraído, no se regenera (mineral).',
+    },
+    {
+      question: '¿Una plaza pública puede venderse?',
+      answer: 'No mientras sea bien del dominio público: está fuera del comercio. Primero debe desafectarse por ley.',
+    },
   ],
   oralScript: [
     {
@@ -414,6 +438,67 @@ export const unitU2: UnitMetadata = {
     'Ejemplos de vicio de forma: un acto administrativo sin dictamen jurídico; algo que debía ser escrito y se hizo verbal; la firma de alguien que se presenta como escribano sin serlo.',
     'El dolo no se presume: hay que probar la malicia. El error debe ser excusable: nadie puede alegar su propia torpeza.',
     'Pregunta de examen: diferencia entre instrumento público y privado.',
+  ],
+  conceptMap: {
+    caption: 'La persona realiza hechos y actos jurídicos; esos actos recaen sobre bienes y cosas. Las tres ramas reaparecen en todas las unidades siguientes.',
+    rootLabel: 'Unidad 2',
+    rootDetail: 'sujetos, actos y objetos del derecho',
+    rootRelation: 'estudia',
+    branches: [
+      {
+        relation: 'puede ser',
+        label: 'Persona',
+        detail: 'ente apto para adquirir derechos y contraer obligaciones',
+        children: [
+          { label: 'Humana', detail: 'existe desde la concepción hasta la muerte' },
+          { label: 'Jurídica', detail: 'creada por personas o por la ley; personalidad distinta de sus miembros' },
+          { label: 'Atributos', detail: 'nombre, domicilio, patrimonio, capacidad; estado civil sólo la humana' },
+        ],
+      },
+      {
+        relation: 'incluyen',
+        label: 'Hechos jurídicos',
+        detail: 'acontecimientos con efectos jurídicos',
+        children: [
+          { label: 'Naturales y humanos', detail: 'un terremoto / una compra' },
+          { label: 'Ilícitos', detail: 'delito (con dolo) y cuasidelito (con culpa)' },
+          { label: 'Acto jurídico', detail: 'acto voluntario lícito con fin jurídico inmediato' },
+          { label: 'Vicios', detail: 'error, dolo, violencia, simulación, fraude' },
+        ],
+      },
+      {
+        relation: 'se dividen en',
+        label: 'Bienes y cosas',
+        detail: 'objetos susceptibles de valor',
+        children: [
+          { label: 'Bienes', detail: 'inmateriales: derechos personales, reales e intelectuales' },
+          { label: 'Cosas', detail: 'materiales: muebles o inmuebles, fungibles, consumibles…' },
+          { label: 'Según el titular', detail: 'bienes públicos o privados del Estado, de particulares' },
+        ],
+      },
+    ],
+  },
+  solvedExamples: [
+    {
+      title: 'Capacidad',
+      situation: 'Un chico de 15 años hereda un terreno y quiere venderlo.',
+      solution: 'Tiene capacidad de derecho (es dueño) pero no de ejercicio: vende su representante legal, con autorización judicial.',
+    },
+    {
+      title: 'Principio de especialidad',
+      situation: 'Una SRL cuyo objeto es la construcción quiere vender seguros.',
+      solution: 'No puede: la persona jurídica sólo actúa dentro de su objeto. Una aseguradora tampoco puede operar como banco.',
+    },
+    {
+      title: 'Simulación y fraude',
+      situation: 'Un empresario endeudado “vende” su camioneta a un cuñado por un precio simbólico para que no se la embarguen.',
+      solution: 'Es una venta simulada y, además, en fraude de los acreedores: pueden pedir que el acto sea declarado inoponible.',
+    },
+    {
+      title: 'Clasificar una cosa',
+      situation: 'Bolsas de cemento y una grúa torre identificada por su número de serie.',
+      solution: 'Cemento: mueble, fungible, consumible y divisible. Grúa: mueble, no fungible, no consumible e indivisible.',
+    },
   ],
 };
 

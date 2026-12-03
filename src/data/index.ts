@@ -10,6 +10,18 @@ import { questionsU8, unitU8 } from './units/u8';
 
 export { GLOSSARY_ITEMS } from './glossary';
 export {
+  CHALKBOARD_TECHNIQUE,
+  COURSE_THREAD,
+  GENERAL_MAP_CAPTION,
+  GENERAL_MAP_LEGEND,
+  GENERAL_MAP_NODES,
+  GENERAL_MAP_TIERS,
+  type ChalkboardTechnique,
+  type GeneralMapNode,
+  type GeneralMapNodeId,
+  type GeneralMapTier,
+} from './studyOverview';
+export {
   BANK_RULES,
   CHALKBOARD_TITLES,
   FORBIDDEN_PATTERNS,

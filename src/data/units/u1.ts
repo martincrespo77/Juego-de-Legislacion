@@ -75,6 +75,26 @@ export const unitU1: UnitMetadata = {
       question: '¿Qué diferencia hay entre una ley y una sentencia?',
       answer: 'La ley es general y obliga a todos. La sentencia resuelve un caso y obliga a las partes de ese juicio; para usarla en otro caso hay que invocarla en una nueva demanda.',
     },
+    {
+      question: '¿Qué diferencia hay entre derecho objetivo y derecho subjetivo?',
+      answer: 'El objetivo es la norma (por ejemplo, la LCT). El subjetivo es la facultad que esa norma le da a una persona (por ejemplo, el derecho del trabajador a cobrar vacaciones).',
+    },
+    {
+      question: '¿Qué es el orden público y qué efecto tiene sobre un contrato?',
+      answer: 'Es el conjunto de principios y normas que la sociedad considera esenciales. Un contrato no puede dejarlos sin efecto; la cláusula que lo intente es nula.',
+    },
+    {
+      question: '¿La doctrina es obligatoria para un juez?',
+      answer: 'No. Orienta la interpretación. La ley sí es obligatoria y la jurisprudencia de la Corte tiene fuerte peso.',
+    },
+    {
+      question: '¿En qué rama ubicás la licitación de una obra pública? ¿Y una compraventa entre dos empresas?',
+      answer: 'Licitación: derecho público (administrativo). Compraventa entre empresas: derecho privado (civil y comercial).',
+    },
+    {
+      question: 'Ordená de mayor a menor jerarquía: Dto. 1030/16, Ley 24.156, Constitución, Disposición ONC 62/2024, Dto. 1023/01.',
+      answer: 'Constitución → Ley 24.156 → Dto. 1023/01 (delegado, con rango de ley) → Dto. 1030/16 (reglamentario) → Disposición ONC 62/2024.',
+    },
   ],
   oralScript: [
     {
@@ -297,6 +317,115 @@ export const unitU1: UnitMetadata = {
     'Sentencia y ley: la sentencia obliga a las partes de ese juicio; para invocarla en otro caso hay que plantearla en una nueva demanda. La ley es general.',
     'Derecho objetivo: la norma (por ejemplo, la LCT). Derecho subjetivo: la facultad que esa norma le da a una persona (el derecho del trabajador a cobrar vacaciones).',
   ],
+  conceptMap: {
+    caption: 'El Derecho se apoya en tres pilares; lo crea el Estado (que no es lo mismo que la Nación); se ordena en un orden jurídico; nace de las fuentes y se reparte en ramas.',
+    rootLabel: 'Derecho',
+    rootDetail: 'estudia la conducta humana en sociedad; no es sólo la ley',
+    rootRelation: 'se apoya en',
+    branches: [
+      {
+        relation: 'son',
+        label: 'Pilares',
+        detail: 'las tres dimensiones',
+        children: [
+          { label: 'Realidad', detail: 'hechos y conductas: la norma debe poder cumplirse' },
+          { label: 'Normas', detail: 'la ley en sentido amplio' },
+          { label: 'Principios', detail: 'lo justo: no todo lo que pasa se legaliza' },
+        ],
+      },
+      {
+        relation: 'no es igual a',
+        label: 'Estado',
+        detail: 'población, territorio, poder y gobierno',
+        children: [
+          { label: 'Nación', detail: 'comunidad con historia, lengua y cultura comunes' },
+          { label: 'Gobierno', detail: 'órganos que ejercen el poder; cambia, el Estado queda' },
+        ],
+      },
+      {
+        relation: 'incluye',
+        label: 'Orden jurídico',
+        detail: 'normas vigentes en un lugar y tiempo',
+        children: [
+          { label: 'Orden público', detail: 'normas que nadie puede dejar sin efecto (art. 12)' },
+          { label: 'Jerarquía', detail: 'Constitución, leyes, decretos, disposiciones' },
+        ],
+      },
+      {
+        relation: 'son',
+        label: 'Fuentes',
+        detail: 'de dónde nace la norma',
+        children: [
+          { label: 'Ley', detail: 'obliga; sentido amplio y estricto' },
+          { label: 'Costumbre' },
+          { label: 'Jurisprudencia', detail: 'fallos reiterados' },
+          { label: 'Doctrina', detail: 'orienta, no obliga' },
+        ],
+      },
+      {
+        relation: 'se divide en',
+        label: 'Ramas',
+        children: [
+          { label: 'Público', detail: 'constitucional, administrativo, penal, procesal, tributario' },
+          { label: 'Privado', detail: 'civil, comercial, laboral, internacional privado' },
+        ],
+      },
+    ],
+  },
+  solvedExamples: [
+    {
+      title: 'Orden público',
+      situation: 'Un contratista acuerda con sus obreros que renuncian a las vacaciones pagas a cambio de un bono.',
+      solution: 'La cláusula no vale: los derechos laborales mínimos son de orden público y las partes no pueden dejarlos sin efecto (art. 12 CCyCN).',
+    },
+    {
+      title: 'Jerarquía normativa',
+      situation: 'Un pliego particular (PBCP) agrega una causal de desestimación no subsanable que el reglamento no prevé.',
+      solution: 'Es inválida: una norma inferior no puede contradecir a una superior, y el art. 66 Dto. 1030/16 prohíbe a los pliegos crear otras causales no subsanables.',
+    },
+    {
+      title: 'Jurisprudencia como fuente',
+      situation: 'En “Rivademar” (1989) la Corte reconoció que los municipios no son simples entes autárquicos.',
+      solution: 'El criterio judicial luego pasó a la Constitución de 1994 (art. 123 CN, autonomía municipal). La jurisprudencia influye en la ley.',
+    },
+    {
+      title: 'Ramas en una empresa de ingeniería',
+      situation: 'Una constructora compra hierro, licita una ruta con Vialidad, contrata obreros y paga impuestos.',
+      solution: 'Compra: derecho privado (civil y comercial). Licitación: derecho administrativo. Obreros: derecho del trabajo. Impuestos: derecho tributario.',
+    },
+  ],
+  lawPyramid: {
+    levels: [
+      {
+        title: 'Constitución Nacional y tratados de derechos humanos con jerarquía constitucional',
+        detail: 'arts. 31 y 75 inc. 22 CN',
+      },
+      { title: 'Tratados internacionales', detail: 'están por encima de las leyes' },
+      { title: 'Leyes del Congreso', detail: 'ej.: Ley 24.156 de Administración Financiera' },
+      { title: 'Decretos del Poder Ejecutivo', detail: 'delegados (Dto. 1023/01) y reglamentarios (Dto. 1030/16)' },
+      {
+        title: 'Resoluciones y disposiciones',
+        detail: 'ej.: Disposición ONC 62/2024, Pliego Único de Bases y Condiciones Generales',
+      },
+    ],
+    note: 'Una norma de abajo nunca puede contradecir a una de arriba (art. 31 CN). La Unidad 5 recorre esta pirámide completa: Ley 24.156 → Dto. 1023/01 → Dto. 1030/16 → Disposición ONC 62/2024.',
+  },
+  lawProcess: {
+    steps: [
+      {
+        title: 'Iniciativa',
+        detail: 'presentan el proyecto legisladores, el Poder Ejecutivo o los ciudadanos (iniciativa popular, art. 39 CN)',
+      },
+      { title: 'Cámara de origen', detail: 'aprueba el proyecto' },
+      { title: 'Cámara revisora', detail: 'si también lo aprueba, la ley está sancionada' },
+      {
+        title: 'Poder Ejecutivo',
+        detail: 'la promulga en forma expresa (decreto) o tácita (si no la veta en 10 días hábiles, art. 80 CN), o la veta en todo o en parte',
+      },
+      { title: 'Publicación', detail: 'en el Boletín Oficial; rige a los 8 días si no dice otra cosa (art. 5 CCyCN)' },
+    ],
+    note: 'Etapas: iniciativa, constitutiva (las cámaras y el Ejecutivo) y de eficacia (publicación). Otras posibilidades: rechazo total de una cámara, rechazo o modificación parcial de la revisora (vuelve a la de origen) y veto del Ejecutivo. Clases de leyes que dicta el Congreso: de derecho común (los códigos), federales y locales.',
+  },
 };
 
 const { mc, tf, cs, os, dc } = createUnitQuestionFactory('U1');

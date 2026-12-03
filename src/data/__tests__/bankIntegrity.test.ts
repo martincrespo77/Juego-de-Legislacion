@@ -27,7 +27,10 @@ import {
 import {
   ALL_QUESTIONS,
   BANK_RULES,
+  CHALKBOARD_TECHNIQUE,
   CHALKBOARD_TITLES,
+  COURSE_THREAD,
+  GENERAL_MAP_NODES,
   GLOSSARY_ITEMS,
   QUESTIONS_BY_ID,
   QUESTIONS_BY_UNIT,
@@ -467,6 +470,198 @@ describe('5 ter. Resumen de cátedra (bloques obligatorios en U1–U8)', () => {
     expect(withU1({ keyPhrases: ['ok', ''] })).toContain('Unidad U1: hay palabras que suman vacías');
     expect(withU1({ oralScript: [{ column: 'Columna 1', speech: ' ' }] })).toContain('Unidad U1: guión oral con columna o texto vacío');
     expect(withU1({ classNotes: ['Nota con TODO pendiente'] })).toContain('Unidad U1: contiene texto prohibido (\\bTODO\\b)');
+  });
+});
+
+describe('5 quater. Plan de Estudio: mapas, pirámide, flujo de ley, línea de tiempo y ejemplos (Etapa 6)', () => {
+  const withUnit = (index: number, patch: Partial<(typeof UNITS_METADATA)[number]>) =>
+    errorsOf({ ...REAL_BANK, units: UNITS_METADATA.map((unit, i) => (i === index ? { ...unit, ...patch } : unit)) });
+  type Unit = (typeof UNITS_METADATA)[number];
+  /** Quita un bloque opcional (exactOptionalPropertyTypes no admite asignarle `undefined`). */
+  const withoutKey = (index: number, key: 'lawPyramid' | 'lawProcess' | 'procurementTimeline') =>
+    errorsOf({
+      ...REAL_BANK,
+      units: UNITS_METADATA.map((unit, i) => {
+        if (i !== index) return unit;
+        const { [key]: _removed, ...rest } = unit;
+        return rest as Unit;
+      }),
+    });
+  const u1 = UNITS_METADATA[0]!;
+  const u5 = UNITS_METADATA[4]!;
+
+  /** Nodos de nivel 1 que trae cada mapa conceptual del HTML de cátedra. */
+  const EXPECTED_MAP_BRANCHES: Readonly<Record<UnitId, number>> = { U1: 5, U2: 3, U3: 6, U4: 5, U5: 4, U6: 4, U7: 4, U8: 4 };
+  const EXPECTED_EXAMPLES: Readonly<Record<UnitId, number>> = { U1: 4, U2: 4, U3: 4, U4: 4, U5: 6, U6: 4, U7: 3, U8: 4 };
+
+  it.each(UNIT_IDS)('%s trae su mapa conceptual completo (raíz, relaciones y 2 niveles) y sus ejemplos resueltos', (unitId) => {
+    const { conceptMap, solvedExamples } = UNITS_BY_ID[unitId];
+    expect(conceptMap.rootLabel.trim()).not.toBe('');
+    expect(conceptMap.rootRelation?.trim()).toBeTruthy();
+    expect(conceptMap.branches).toHaveLength(EXPECTED_MAP_BRANCHES[unitId]);
+    for (const branch of conceptMap.branches) {
+      expect(branch.relation?.trim()).toBeTruthy();
+      expect(branch.children.length).toBeGreaterThanOrEqual(2);
+    }
+    expect(solvedExamples).toHaveLength(EXPECTED_EXAMPLES[unitId]);
+    expect(new Set(solvedExamples.map((e) => e.title)).size).toBe(solvedExamples.length);
+  });
+
+  it('U1 trae las relaciones exactas del mapa del Plan de Estudio', () => {
+    const map = UNITS_BY_ID.U1.conceptMap;
+    expect(map.rootRelation).toBe('se apoya en');
+    expect(map.branches.map((b) => [b.label, b.relation])).toEqual([
+      ['Pilares', 'son'],
+      ['Estado', 'no es igual a'],
+      ['Orden jurídico', 'incluye'],
+      ['Fuentes', 'son'],
+      ['Ramas', 'se divide en'],
+    ]);
+    expect(map.branches[3]?.children.map((c) => c.label)).toEqual(['Ley', 'Costumbre', 'Jurisprudencia', 'Doctrina']);
+  });
+
+  it('U1 trae la pirámide normativa de 5 niveles y el flujo de 5 pasos de sanción de la ley', () => {
+    expect(u1.lawPyramid?.levels.map((l) => l.title)).toEqual([
+      'Constitución Nacional y tratados de derechos humanos con jerarquía constitucional',
+      'Tratados internacionales',
+      'Leyes del Congreso',
+      'Decretos del Poder Ejecutivo',
+      'Resoluciones y disposiciones',
+    ]);
+    expect(u1.lawPyramid?.note).toMatch(/art\. 31 CN/);
+    expect(u1.lawProcess?.steps.map((s) => s.title)).toEqual(['Iniciativa', 'Cámara de origen', 'Cámara revisora', 'Poder Ejecutivo', 'Publicación']);
+    expect(u1.lawProcess?.note).toMatch(/^Etapas: iniciativa, constitutiva/);
+  });
+
+  it('U5 trae la línea de tiempo en 4 fases con los 18 pasos y plazos del Plan de Estudio', () => {
+    const timeline = u5.procurementTimeline ?? [];
+    expect(timeline.map((p) => [p.name, p.steps.length])).toEqual([
+      ['Preparatoria', 6],
+      ['Selección', 5],
+      ['Adjudicación', 3],
+      ['Ejecución', 4],
+    ]);
+    const badges = timeline.flatMap((p) => p.steps.map((s) => s.badge).filter(Boolean));
+    expect(badges).toEqual([
+      'obligatorio',
+      '2 días BO · 20/7 días corridos de antelación',
+      '5%',
+      'SIPRO: 2 días',
+      'subsanar: 3 días',
+      '5 días · comunicar 2 · impugnar 3',
+      'obligatorio',
+      'notificar en 3 días',
+      'OC: 10 días · firma: 3 días',
+      '10% en 5 días',
+      '10 días',
+      '30 días corridos',
+      'prescripción: 2 años',
+    ]);
+  });
+
+  it('sólo U1 tiene pirámide/flujo y sólo U5 tiene línea de tiempo', () => {
+    for (const unit of UNITS_METADATA) {
+      expect(Boolean(unit.lawPyramid && unit.lawProcess)).toBe(unit.id === 'U1');
+      expect(Boolean(unit.procurementTimeline)).toBe(unit.id === 'U5');
+    }
+  });
+
+  it('las preguntas de autoevaluación del Plan se suman a las del profesor sin duplicados', () => {
+    expect(UNITS_BY_ID.U1.professorQuestions.map((q) => q.question)).toContain('¿La doctrina es obligatoria para un juez?');
+    expect(UNITS_BY_ID.U5.professorQuestions.map((q) => q.question)).toContain('¿Qué es una cláusula exorbitante? Da dos ejemplos.');
+    expect(UNITS_BY_ID.U5.professorQuestions.filter((q) => /penalidad y una sanción/.test(q.question))).toHaveLength(1);
+    expect(UNITS_BY_ID.U8.professorQuestions.filter((q) => /empleador ser/.test(q.question))).toHaveLength(1);
+    for (const unit of UNITS_METADATA) expect(unit.professorQuestions.length).toBeGreaterThanOrEqual(7);
+  });
+
+  it('el validador detecta un mapa conceptual incompleto', () => {
+    const map = u1.conceptMap;
+    expect(withUnit(0, { conceptMap: { ...map, rootLabel: ' ' } })).toContain('Unidad U1: falta el mapa conceptual o su raíz/epígrafe está vacío');
+    expect(withUnit(0, { conceptMap: { ...map, branches: map.branches.slice(0, 2) } })).toContain(
+      'Unidad U1: el mapa conceptual necesita al menos 3 nodos de nivel 1',
+    );
+    expect(withUnit(0, { conceptMap: { ...map, branches: [...map.branches.slice(1), { label: 'Hueco', children: [] }] } })).toContain(
+      'Unidad U1: el nodo «Hueco» del mapa conceptual no tiene hijos válidos',
+    );
+    const { conceptMap: _m, ...withoutMap } = u1;
+    expect(errorsOf({ ...REAL_BANK, units: [withoutMap as typeof u1, ...UNITS_METADATA.slice(1)] })).toContain(
+      'Unidad U1: falta el mapa conceptual o su raíz/epígrafe está vacío',
+    );
+  });
+
+  it('el validador exige entre 3 y 6 ejemplos resueltos sin huecos ni textos prohibidos', () => {
+    const examples = u1.solvedExamples;
+    expect(withUnit(0, { solvedExamples: examples.slice(0, 2) })).toContain('Unidad U1: debe tener entre 3 y 6 ejemplos resueltos');
+    expect(withUnit(0, { solvedExamples: [...examples, ...examples] })).toContain('Unidad U1: debe tener entre 3 y 6 ejemplos resueltos');
+    expect(withUnit(0, { solvedExamples: [...examples.slice(1), { title: 'X', situation: 'Y', solution: ' ' }] })).toContain(
+      'Unidad U1: hay ejemplos resueltos con título, situación o solución vacíos',
+    );
+    expect(withUnit(0, { solvedExamples: [...examples.slice(1), { title: 'X', situation: 'lorem ipsum', solution: 'Z' }] })).toContain(
+      'Unidad U1: contiene texto prohibido (lorem)',
+    );
+  });
+
+  it('el validador exige la pirámide y el flujo de ley de U1', () => {
+    const pyramid = u1.lawPyramid!;
+    expect(withoutKey(0, 'lawPyramid')).toContain('Unidad U1: la pirámide normativa debe tener 5 niveles');
+    expect(withUnit(0, { lawPyramid: { ...pyramid, levels: pyramid.levels.slice(1) } })).toContain(
+      'Unidad U1: la pirámide normativa debe tener 5 niveles',
+    );
+    expect(withUnit(0, { lawPyramid: { ...pyramid, note: '' } })).toContain('Unidad U1: la pirámide normativa no tiene nota');
+    expect(withoutKey(0, 'lawProcess')).toContain('Unidad U1: el flujo de sanción de la ley debe tener 5 pasos');
+  });
+
+  it('el validador exige las 4 fases en orden y los 18 pasos de U5', () => {
+    const timeline = u5.procurementTimeline!;
+    expect(withoutKey(4, 'procurementTimeline')).toEqual(
+      expect.arrayContaining([
+        'Unidad U5: la línea de tiempo debe tener las fases Preparatoria, Selección, Adjudicación, Ejecución en ese orden',
+        'Unidad U5: la línea de tiempo debe tener 18 pasos y tiene 0',
+      ]),
+    );
+    expect(withUnit(4, { procurementTimeline: [timeline[1]!, timeline[0]!, timeline[2]!, timeline[3]!] })).toContain(
+      'Unidad U5: la línea de tiempo debe tener las fases Preparatoria, Selección, Adjudicación, Ejecución en ese orden',
+    );
+    const [first, ...rest] = timeline;
+    expect(withUnit(4, { procurementTimeline: [{ ...first!, steps: first!.steps.slice(1) }, ...rest] })).toContain(
+      'Unidad U5: la línea de tiempo debe tener 18 pasos y tiene 17',
+    );
+    expect(withUnit(4, { procurementTimeline: [{ ...first!, steps: [...first!.steps.slice(1), { title: 'X', detail: 'Y', badge: ' ' }] }, ...rest] })).toContain(
+      'Unidad U5: la fase Preparatoria tiene pasos con texto vacío',
+    );
+  });
+
+  it('el validador detecta preguntas del profesor duplicadas aunque cambien tildes o artículos', () => {
+    const pq = u1.professorQuestions;
+    const dup = { question: '¿Cuales son los pilares del derecho', answer: 'Realidad, normas y principios.' };
+    expect(withUnit(0, { professorQuestions: [...pq, dup] })).toContain('Unidad U1: hay preguntas del profesor duplicadas');
+  });
+});
+
+describe('5 quinquies. Visión general del Plan de Estudio', () => {
+  it('el mapa general tiene 10 nodos con destino válido y relaciones a nodos existentes', () => {
+    expect(GENERAL_MAP_NODES).toHaveLength(10);
+    const ids = new Set(GENERAL_MAP_NODES.map((n) => n.id));
+    expect(ids.size).toBe(10);
+    expect(new Set(GENERAL_MAP_NODES.map((n) => n.unitId))).toEqual(new Set(UNIT_IDS));
+    const relations = GENERAL_MAP_NODES.flatMap((n) => n.relations);
+    expect(relations).toHaveLength(12);
+    for (const relation of relations) expect(ids.has(relation.to)).toBe(true);
+    for (const node of GENERAL_MAP_NODES) expect(node.branch).toBe(UNITS_BY_ID[node.unitId].branch);
+  });
+
+  it('la técnica del pizarrón trae 6 reglas, 3 columnas de plantilla y 3 preguntas generales; hilo conductor no vacío', () => {
+    expect(CHALKBOARD_TECHNIQUE.rules.map((r) => r.title)).toEqual([
+      'Antes de hablar',
+      'Orden fijo',
+      'Poco texto',
+      'Hablá mientras escribís',
+      'Siempre un ejemplo',
+      'Si te trabás',
+    ]);
+    expect(CHALKBOARD_TECHNIQUE.template.map((c) => c.title)).toEqual(['Definición', 'Clasificación', 'Ejemplo y relación']);
+    expect(CHALKBOARD_TECHNIQUE.questions).toHaveLength(3);
+    expect(COURSE_THREAD).toMatch(/^Todo empieza con el Derecho \(U1\)/);
   });
 });
 

@@ -67,6 +67,18 @@ export const unitU8: UnitMetadata = {
       question: '¿Qué le está prohibido a un trabajador de 17 años?',
       answer: 'Los trabajos peligrosos o insalubres, las horas extra y el trabajo nocturno.',
     },
+    {
+      question: '¿Cuál es el elemento que distingue al contrato de trabajo de una locación de servicios?',
+      answer: 'La dependencia: el trabajador presta servicios bajo la dirección y organización del empleador.',
+    },
+    {
+      question: '¿Cuál es el máximo de un contrato a plazo fijo?',
+      answer: '5 años, y debe ser escrito y con causa.',
+    },
+    {
+      question: 'Si la jornada habitual es de 45 h semanales, ¿hasta cuántas horas es tiempo parcial?',
+      answer: 'Menos de 2/3: hasta 30 h semanales.',
+    },
   ],
   oralScript: [
     {
@@ -197,6 +209,73 @@ export const unitU8: UnitMetadata = {
     'Límites del ius variandi (art. 66 LCT): el empleador puede cambiar formas y modalidades sólo si es razonable, no altera modalidades esenciales y no causa perjuicio material ni moral al trabajador.',
     'Pasantía vs relación laboral: la pasantía es un contrato educativo entre la institución y la empresa, no genera indemnización; si encubre una relación de dependencia, es contrato de trabajo.',
     'Plazo fijo sin preaviso: se convierte en contrato por tiempo indeterminado.',
+  ],
+  conceptMap: {
+    caption: 'El contrato de trabajo es un contrato (U4) donde una parte depende de la otra; por eso sus reglas son de orden público (U1) y protegen al trabajador.',
+    rootLabel: 'Contrato de trabajo',
+    rootDetail: 'una persona humana presta servicios a otra, bajo su dependencia, a cambio de una remuneración (art. 21 LCT)',
+    rootRelation: 'se compone de',
+    branches: [
+      {
+        relation: 'son',
+        label: 'Elementos',
+        children: [
+          { label: 'Trabajador', detail: 'siempre persona humana' },
+          { label: 'Empleador', detail: 'persona humana o jurídica' },
+          { label: 'Objeto', detail: 'tarea lícita' },
+          { label: 'Causa', detail: 'la remuneración' },
+        ],
+      },
+      {
+        relation: 'es',
+        label: 'Caracteres',
+        children: [
+          { label: 'Consensual y personal' },
+          { label: 'De forma libre', detail: 'escrito o verbal; importa la realidad' },
+          { label: 'De plazo cierto o incierto' },
+        ],
+      },
+      {
+        relation: 'puede ser',
+        label: 'Capacidad',
+        children: [
+          { label: 'Plena', detail: 'desde los 18 años' },
+          { label: 'Limitada', detail: '16 a 18 con autorización; 14 a 16 en empresa familiar' },
+        ],
+      },
+      {
+        relation: 'pueden ser',
+        label: 'Modalidades',
+        children: [
+          { label: 'Tiempo indeterminado', detail: 'regla general, con período de prueba' },
+          { label: 'Plazo fijo', detail: 'por escrito, hasta 5 años' },
+          { label: 'Temporada y eventual' },
+          { label: 'Equipo, tiempo parcial, aprendizaje' },
+        ],
+      },
+    ],
+  },
+  solvedExamples: [
+    {
+      title: 'Monotributista en relación de dependencia',
+      situation: 'Un técnico factura como monotributista, pero cumple horario fijo y recibe órdenes desde hace 6 meses.',
+      solution: 'Es contrato de trabajo: no importa el nombre que le den las partes sino la dependencia real (arts. 21 y 23 LCT).',
+    },
+    {
+      title: 'Plazo fijo mal cerrado',
+      situation: 'Contrato a plazo fijo de 2 años; el empleador no preavisa el vencimiento.',
+      solution: 'Se convierte en contrato por tiempo indeterminado.',
+    },
+    {
+      title: 'Adolescente en la empresa familiar',
+      situation: 'Un chico de 15 años trabaja en la empresa de su madre.',
+      solution: 'Puede hacerlo como máximo 3 h diarias y 15 h semanales, nunca de noche ni en tareas peligrosas o insalubres.',
+    },
+    {
+      title: 'Pasantía',
+      situation: 'Un alumno de 5.º año hace una pasantía por convenio entre la facultad y una empresa.',
+      solution: 'No es contrato de trabajo: es un contrato educativo y no genera indemnización.',
+    },
   ],
 };
 

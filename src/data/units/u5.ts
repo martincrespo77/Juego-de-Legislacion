@@ -76,6 +76,30 @@ export const unitU5: UnitMetadata = {
       question: '¿Qué diferencia hay entre una penalidad y una sanción?',
       answer: 'La penalidad la aplica el organismo dentro del contrato y es patrimonial. La sanción la aplica la ONC e impide contratar con el Estado mientras dure.',
     },
+    {
+      question: '¿Qué es una cláusula exorbitante? Da dos ejemplos.',
+      answer: 'Una prerrogativa de la Administración que sería ilícita entre particulares. Ejemplos: ius variandi (modificar hasta un 20%) y rescisión unilateral por interés público.',
+    },
+    {
+      question: '¿Qué diferencia hay entre compulsa abreviada y adjudicación simple?',
+      answer: 'En la compulsa hay varios posibles proveedores y se invita a varios. En la adjudicación simple sólo uno puede cumplir (exclusividad, especialidad, otro organismo estatal).',
+    },
+    {
+      question: '¿Por qué existen causales subsanables?',
+      answer: 'Por el principio de concurrencia: se busca tener la mayor cantidad de ofertas válidas y no perder una buena oferta por un error formal.',
+    },
+    {
+      question: '¿El dictamen de evaluación obliga a la autoridad que adjudica?',
+      answer: 'No, no es vinculante. La autoridad puede apartarse fundadamente.',
+    },
+    {
+      question: '¿Cuándo se perfecciona el contrato?',
+      answer: 'Con la notificación de la orden de compra o con la firma del contrato.',
+    },
+    {
+      question: '¿La Administración debe indemnizar si deja sin efecto una licitación antes de adjudicar?',
+      answer: 'No: puede dejarla sin efecto antes del perfeccionamiento sin indemnizar a los oferentes (art. 20 Dto. 1023/01). Complemento',
+    },
   ],
   oralScript: [
     {
@@ -397,6 +421,181 @@ export const unitU5: UnitMetadata = {
     'La oferta hasta la apertura es del oferente; después de la apertura es del Estado. Retirarla genera responsabilidad precontractual: se cobra la póliza de mantenimiento.',
     'Los oferentes deben estar inscriptos en SIPRO, para asegurar seriedad y capacidad de cumplir. El contrato queda configurado con la notificación de la orden de compra.',
     'Caso fortuito: hecho de la naturaleza (una inundación). Fuerza mayor: hecho del hombre o de la autoridad (una huelga, una prohibición de importar). El CCyCN los equipara.',
+  ],
+  conceptMap: {
+    caption: 'El contrato administrativo es un contrato (U4) con el Estado como parte. La normativa fija los principios; los principios explican cada etapa del procedimiento.',
+    rootLabel: 'Contrato administrativo',
+    rootDetail: 'acuerdo entre el Estado y un particular para un fin público, con cláusulas exorbitantes',
+    rootRelation: 'se organiza en',
+    branches: [
+      {
+        relation: 'integrada por',
+        label: 'Normativa',
+        children: [
+          { label: 'Ley 24.156', detail: 'administración financiera: sin crédito no hay compromiso' },
+          { label: 'Dto. 1023/01', detail: 'régimen de contrataciones de la APN' },
+          { label: 'Dto. 1030/16', detail: 'reglamento del régimen' },
+          { label: 'Disp. ONC 62/2024', detail: 'pliego único; trámite por COMPR.AR' },
+        ],
+      },
+      {
+        relation: 'exige',
+        label: 'Principios',
+        detail: 'art. 3 Dto. 1023/01',
+        children: [
+          { label: 'Concurrencia y competencia' },
+          { label: 'Transparencia y publicidad' },
+          { label: 'Igualdad de trato' },
+          { label: 'Eficiencia y razonabilidad' },
+        ],
+      },
+      {
+        relation: 'puede ser',
+        label: 'Procedimientos de selección',
+        children: [
+          { label: 'Licitación o concurso público', detail: 'regla general' },
+          { label: 'Licitación privada', detail: 'invitación a proveedores' },
+          { label: 'Contratación directa', detail: 'compulsa abreviada o adjudicación simple' },
+        ],
+      },
+      {
+        relation: 'avanza por',
+        label: 'Etapas',
+        children: [
+          { label: 'Preparatoria', detail: 'solicitud, crédito, pliego, dictamen jurídico' },
+          { label: 'Selección', detail: 'convocatoria, ofertas, apertura, evaluación' },
+          { label: 'Adjudicación', detail: 'acto administrativo y orden de compra' },
+          { label: 'Ejecución', detail: 'recepción, pago, penalidades' },
+        ],
+      },
+    ],
+  },
+  procurementTimeline: [
+    {
+      name: 'Preparatoria',
+      steps: [
+        {
+          title: 'Solicitud de contratación',
+          detail: 'La unidad requirente pide por COMPR.AR: cantidades, especificaciones con número de catálogo, calidad y sustentabilidad, prioridad y costo estimado. Parte del Plan Anual de Contrataciones.',
+        },
+        {
+          title: 'Afectación presupuestaria',
+          detail: 'Registro preventivo del crédito: no se puede comprometer un gasto sin crédito disponible (art. 33 Ley 24.156).',
+        },
+        {
+          title: 'Elección del procedimiento',
+          detail: 'Licitación, concurso, subasta o contratación directa, según monto y circunstancias.',
+        },
+        {
+          title: 'Pliego de Bases y Condiciones Particulares',
+          detail: 'Reglas de esa contratación, dentro del Pliego Único (PUBCG).',
+        },
+        {
+          title: 'Dictamen jurídico previo',
+          detail: 'El servicio jurídico revisa el proyecto de acto. Es obligatorio antes de dictar actos que afecten derechos: sin él, el acto está viciado (art. 7 inc. d Ley 19.549).',
+          badge: 'obligatorio',
+        },
+        {
+          title: 'Acto de autorización',
+          detail: 'Autoriza la convocatoria, aprueba el pliego y designa la comisión evaluadora.',
+        },
+      ],
+    },
+    {
+      name: 'Selección',
+      steps: [
+        {
+          title: 'Convocatoria',
+          detail: 'Publicidad en el Boletín Oficial y difusión en el sitio de la ONC y COMPR.AR; invitaciones al rubro.',
+          badge: '2 días BO · 20/7 días corridos de antelación',
+        },
+        { title: 'Presentación de ofertas', detail: 'Sólo por COMPR.AR, con garantía de mantenimiento.', badge: '5%' },
+        {
+          title: 'Apertura',
+          detail: 'Acto público electrónico; el acta se genera sola. Después se verifica a cada oferente en SIPRO.',
+          badge: 'SIPRO: 2 días',
+        },
+        {
+          title: 'Evaluación',
+          detail: 'La comisión arma el cuadro comparativo, intima subsanaciones y separa ofertas admisibles e inadmisibles.',
+          badge: 'subsanar: 3 días',
+        },
+        {
+          title: 'Dictamen de evaluación',
+          detail: 'Orden de mérito por renglón. No es vinculante y puede impugnarse.',
+          badge: '5 días · comunicar 2 · impugnar 3',
+        },
+      ],
+    },
+    {
+      name: 'Adjudicación',
+      steps: [
+        {
+          title: 'Proyecto de adjudicación + dictamen jurídico',
+          detail: 'Segunda intervención obligatoria del servicio jurídico.',
+          badge: 'obligatorio',
+        },
+        {
+          title: 'Acto de adjudicación',
+          detail: 'Lo dicta la autoridad competente según el monto; resuelve las impugnaciones.',
+          badge: 'notificar en 3 días',
+        },
+        {
+          title: 'Perfeccionamiento',
+          detail: 'Notificación de la orden de compra o firma del contrato. Si la orden no llega a tiempo por causas ajenas al adjudicatario, puede desistir sin penalidad.',
+          badge: 'OC: 10 días · firma: 3 días',
+        },
+      ],
+    },
+    {
+      name: 'Ejecución',
+      steps: [
+        { title: 'Garantía de cumplimiento', detail: 'La integra el adjudicatario.', badge: '10% en 5 días' },
+        {
+          title: 'Entrega y recepción',
+          detail: 'Recepción provisoria; la comisión de recepción verifica y da la conformidad.',
+          badge: '10 días',
+        },
+        { title: 'Facturación y pago', detail: 'La factura se presenta después de la conformidad.', badge: '30 días corridos' },
+        {
+          title: 'Extinción',
+          detail: 'Cumplimiento o rescisión; penalidades y sanciones si hubo incumplimiento.',
+          badge: 'prescripción: 2 años',
+        },
+      ],
+    },
+  ],
+  solvedExamples: [
+    {
+      title: 'Subsanable o no',
+      situation: 'Oferente A no presentó la garantía de mantenimiento. Oferente B no adjuntó una constancia de AFIP que figura en bases públicas. Oferente C tachó el precio sin salvarlo.',
+      solution: 'A y C: desestimación no subsanable. B: subsanable; la comisión lo intima a completar en al menos 3 días.',
+    },
+    {
+      title: 'Ofertas concertadas',
+      situation: 'Dos empresas cuyos titulares son cónyuges se presentan en la misma licitación.',
+      solution: 'Se presume concertación de posturas: ambas son inelegibles, salvo prueba en contrario (art. 68).',
+    },
+    {
+      title: 'Fuerza mayor',
+      situation: 'Una inundación corta la ruta y el proveedor no puede entregar a tiempo.',
+      solution: 'Si lo documenta y comunica dentro de los 10 días y la Administración lo acepta, no se aplican penalidades. Caso fortuito: hecho natural; fuerza mayor: hecho del hombre o de la autoridad (huelga, prohibición de importar). El CCyCN los equipara.',
+    },
+    {
+      title: 'Multa por mora',
+      situation: 'Se entregan $10.000.000 en bienes con 6 días hábiles de atraso.',
+      solution: '0,05% × 6 días = 0,3% → multa de $30.000, que se descuenta de las facturas al cobro.',
+    },
+    {
+      title: 'Ius variandi',
+      situation: 'La Administración necesita un 20% más de las notebooks contratadas. Después quiere un 30% en total.',
+      solution: 'El 20% puede imponerlo, al mismo precio unitario. Para llegar al 30% necesita la conformidad del proveedor (tope 35%).',
+    },
+    {
+      title: 'Penalidad y sanción a la vez',
+      situation: 'Un oferente retira su oferta en medio del plazo de mantenimiento.',
+      solution: 'Penalidad: pierde la garantía de mantenimiento. Sanción: la ONC puede suspenderlo. Es un caso de responsabilidad precontractual del oferente.',
+    },
   ],
 };
 

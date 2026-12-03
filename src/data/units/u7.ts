@@ -70,6 +70,14 @@ export const unitU7: UnitMetadata = {
       answer:
         'Las personas humanas con profesiones liberales y las actividades agropecuarias no organizadas como empresa; además, la jurisdicción local puede eximir por bajo volumen de giro.',
     },
+    {
+      question: '¿Una sociedad no inscripta debe llevar contabilidad?',
+      answer: 'Sí. Sigue siendo persona jurídica privada (art. 320, primer párrafo).',
+    },
+    {
+      question: '¿El consorcio de propiedad horizontal es persona jurídica?',
+      answer: 'Sí, lo dice el art. 2044 CCyCN. Sus órganos son la asamblea, el consejo de propietarios y el administrador.',
+    },
   ],
   oralScript: [
     {
@@ -191,6 +199,67 @@ export const unitU7: UnitMetadata = {
     'Eficacia probatoria: la contabilidad llevada en forma legal es medio de prueba en juicio; no se pueden dejar espacios en blanco ni alterar los asientos.',
     'La UT es un contrato asociativo: no es persona jurídica, pero la ley le exige llevar contabilidad.',
     'La sociedad de hecho o no inscripta igual es persona jurídica privada y debe llevar libros (art. 320, primer párrafo).',
+  ],
+  conceptMap: {
+    caption: 'La sociedad es una especie de persona jurídica privada (U2) que nace de un contrato (U4) y suele ser oferente en licitaciones (U5).',
+    rootLabel: 'Sociedad',
+    rootDetail: 'una o más personas organizadas según un tipo legal aportan para producir o intercambiar bienes o servicios (art. 1 LGS)',
+    rootRelation: 'se analiza por',
+    branches: [
+      {
+        relation: 'requiere',
+        label: 'Elementos',
+        children: [
+          { label: 'Socios', detail: 'uno o más; la unipersonal sólo como SA' },
+          { label: 'Aportes' },
+          { label: 'Tipo legal', detail: 'una organización prevista por la ley' },
+          { label: 'Beneficios y pérdidas', detail: 'los socios los comparten' },
+        ],
+      },
+      {
+        relation: 'pueden ser',
+        label: 'Clases',
+        children: [
+          { label: 'Regulares', detail: 'típicas e inscriptas: SC, SCS, SCI, SRL, SA, SCA' },
+          { label: 'Informales', detail: 'atípicas, de hecho o no inscriptas (Sección IV)' },
+        ],
+      },
+      {
+        relation: 'obliga a',
+        label: 'Contabilidad (art. 320)',
+        children: [
+          { label: 'Personas jurídicas privadas' },
+          { label: 'Entes sin personalidad', detail: 'UT, agrupaciones de colaboración, consorcios de cooperación' },
+          { label: 'Personas humanas con empresa', detail: 'actividad económica organizada' },
+          { label: 'Auxiliares de comercio', detail: 'martilleros y corredores' },
+        ],
+      },
+      {
+        relation: 'es',
+        label: 'Marco legal',
+        children: [
+          { label: 'CCyCN', detail: 'vigente desde el 1/8/2015' },
+          { label: 'Ley 26.994', detail: 'deroga las sociedades civiles; la Ley 19.550 pasa a ser la LGS' },
+        ],
+      },
+    ],
+  },
+  solvedExamples: [
+    {
+      title: 'Emprender solo',
+      situation: 'Un ingeniero quiere crear una empresa sin socios y con responsabilidad limitada.',
+      solution: 'Dentro de la LGS, sólo puede ser una SA unipersonal (SAU); no existe la SRL unipersonal. Fuera de la LGS, la SAS (Ley 27.349) también admite un socio. Complemento',
+    },
+    {
+      title: 'Unión transitoria',
+      situation: 'Dos constructoras se unen para presentarse juntas en la licitación de un hospital.',
+      solution: 'Forman una UT: es un contrato asociativo, no una persona jurídica, pero la ley le exige llevar contabilidad.',
+    },
+    {
+      title: 'Sociedad de hecho',
+      situation: 'Tres amigos abren un taller de reparación sin inscribir la sociedad.',
+      solution: 'Es una sociedad de la Sección IV: igual es persona jurídica privada y debe llevar libros.',
+    },
   ],
 };
 

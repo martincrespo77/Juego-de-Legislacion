@@ -1,16 +1,21 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
+  CalendarClock,
   ChevronDown,
   GitBranch,
+  Lightbulb,
+  Map as MapIcon,
   ListChecks,
   MessageCircleQuestion,
   Network,
   Play,
   Presentation,
+  Pyramid,
   Quote,
   StickyNote,
   Table2,
   Tags,
+  Waypoints,
 } from 'lucide-react';
 import { UNITS_BY_ID } from '../data';
 import { UNIT_IDS, type ComparisonTable, type SynopticBranch, type SynopticChart, type UnitId, type UnitMetadata } from '../types/game';
@@ -18,6 +23,14 @@ import { BRANCH_THEME } from '../ui/theme';
 import { cx, stripDecorations } from '../ui/format';
 import { BranchBadge, Button, Card, FirstMidtermBadge, Segmented } from './ui/primitives';
 import { useAudio } from '../hooks/useAudio';
+import { CourseOverviewPanel, OVERVIEW_PANEL_DOM_ID, OVERVIEW_PANEL_TITLES, type OverviewPanelId } from './study/CourseOverviewPanel';
+import {
+  ConceptMapView,
+  LawProcessView,
+  LawPyramidView,
+  ProcurementTimelineView,
+  SolvedExamplesView,
+} from './study/UnitVisualBlocks';
 
 const UNIT_OPTIONS = UNIT_IDS.map((id) => ({ value: id, label: id }));
 
@@ -35,10 +48,16 @@ interface SectionLink {
 
 /** Secciones navegables del resumen; una sección sólo aparece si la unidad tiene contenido para ella. */
 function sectionLinks(unit: UnitMetadata): SectionLink[] {
-  const links: SectionLink[] = [{ id: 'study-board', label: 'Pizarrón' }];
+  const links: SectionLink[] = [
+    { id: 'study-board', label: 'Pizarrón' },
+    { id: 'study-concept-map', label: 'Mapa conceptual' },
+  ];
+  if (unit.lawPyramid || unit.lawProcess) links.push({ id: 'study-law', label: 'Pirámide y ley' });
+  if (unit.procurementTimeline) links.push({ id: 'study-timeline', label: 'Etapas y plazos' });
   if (unit.oralScript.length > 0 || unit.keyPhrases.length > 0) links.push({ id: 'study-oral', label: 'Guión oral' });
   if (unit.synopticCharts.length > 0) links.push({ id: 'study-synoptic', label: 'Cuadros sinópticos' });
   if (unit.comparisonTables.length > 0) links.push({ id: 'study-tables', label: 'Tablas comparativas' });
+  if (unit.solvedExamples.length > 0) links.push({ id: 'study-examples', label: 'Ejemplos resueltos' });
   if (unit.classNotes.length > 0) links.push({ id: 'study-notes', label: 'Notas de clase' });
   links.push({ id: 'study-questions', label: 'Preguntas de examen oral' });
   return links;
@@ -59,6 +78,34 @@ export function StudyGuideView({ unitId, onSelectUnit, onPractice, onPracticeCon
   const theme = BRANCH_THEME[unit.branch];
   const links = sectionLinks(unit);
   const { oralScript, keyPhrases, synopticCharts: charts, comparisonTables: tables, classNotes: notes } = unit;
+  const [overview, setOverview] = useState<OverviewPanelId | null>(null);
+  // Al saltar desde el mapa general, el foco va al título de la unidad elegida una vez renderizada.
+  const focusUnitTitle = useRef(false);
+
+  useEffect(() => {
+    if (!focusUnitTitle.current) return;
+    focusUnitTitle.current = false;
+    const title = document.getElementById('unit-study-title');
+    title?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    title?.focus({ preventScroll: true });
+  }, [unitId]);
+
+  const toggleOverview = (panel: OverviewPanelId) => {
+    playClick();
+    setOverview((current) => (current === panel ? null : panel));
+  };
+
+  const selectFromMap = (target: UnitId) => {
+    playClick();
+    setOverview(null);
+    focusUnitTitle.current = target !== unitId;
+    if (target === unitId) {
+      const title = document.getElementById('unit-study-title');
+      title?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+      title?.focus({ preventScroll: true });
+    }
+    onSelectUnit(target);
+  };
 
   const jumpTo = (id: string) => {
     playClick();
@@ -97,6 +144,26 @@ export function StudyGuideView({ unitId, onSelectUnit, onPractice, onPracticeCon
             </Button>
           </div>
         </div>
+        <div className="flex flex-wrap gap-2">
+          {(['general-map', 'chalk-technique'] as const).map((panel) => (
+            <Button
+              key={panel}
+              variant={overview === panel ? 'primary' : 'secondary'}
+              aria-expanded={overview === panel}
+              aria-controls={OVERVIEW_PANEL_DOM_ID[panel]}
+              onClick={() => toggleOverview(panel)}
+              icon={
+                panel === 'general-map' ? (
+                  <MapIcon aria-hidden="true" className="h-4 w-4" />
+                ) : (
+                  <Lightbulb aria-hidden="true" className="h-4 w-4" />
+                )
+              }
+            >
+              {OVERVIEW_PANEL_TITLES[panel]}
+            </Button>
+          ))}
+        </div>
         <Segmented label="Elegir unidad" options={UNIT_OPTIONS} value={unitId} onChange={onSelectUnit} />
         <nav aria-label="Secciones del resumen" className="flex flex-wrap items-center gap-2 text-sm">
           <span className="font-semibold text-muted">Ir a:</span>
@@ -113,6 +180,8 @@ export function StudyGuideView({ unitId, onSelectUnit, onPractice, onPracticeCon
         </nav>
       </Card>
 
+      {overview && <CourseOverviewPanel panel={overview} onClose={() => toggleOverview(overview)} onSelectUnit={selectFromMap} />}
+
       <Card className={cx('space-y-4 border-t-4', theme.border)} aria-labelledby="unit-study-title">
         <header className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
@@ -120,7 +189,7 @@ export function StudyGuideView({ unitId, onSelectUnit, onPractice, onPracticeCon
             <BranchBadge branch={unit.branch} />
             {unit.isFirstMidtermUnit && <FirstMidtermBadge />}
           </div>
-          <h3 id="unit-study-title" className="text-2xl font-extrabold text-ink">
+          <h3 id="unit-study-title" tabIndex={-1} className="scroll-mt-4 text-2xl font-extrabold text-ink">
             {stripDecorations(unit.title)}
           </h3>
           <p className="text-muted">{stripDecorations(unit.subtitle)}</p>
@@ -166,6 +235,46 @@ export function StudyGuideView({ unitId, onSelectUnit, onPractice, onPracticeCon
           ))}
         </div>
       </section>
+
+      <Card id="study-concept-map" tabIndex={-1} aria-labelledby="concept-map-title" className="scroll-mt-4 space-y-4">
+        <SectionTitle id="concept-map-title" icon={<Waypoints aria-hidden="true" className="h-5 w-5 text-inst" />}>
+          Mapa conceptual · {unit.id}
+        </SectionTitle>
+        <ConceptMapView map={unit.conceptMap} branch={unit.branch} unitNumber={unit.number} />
+      </Card>
+
+      {(unit.lawPyramid || unit.lawProcess) && (
+        <Card id="study-law" tabIndex={-1} aria-labelledby="law-title" className="scroll-mt-4 space-y-5">
+          <SectionTitle id="law-title" icon={<Pyramid aria-hidden="true" className="h-5 w-5 text-inst" />}>
+            Pirámide normativa y sanción de la ley
+          </SectionTitle>
+          {unit.lawPyramid && (
+            <section aria-labelledby="pyramid-title" className="space-y-2">
+              <h4 id="pyramid-title" className="font-bold text-ink">
+                Jerarquía normativa
+              </h4>
+              <LawPyramidView pyramid={unit.lawPyramid} branch={unit.branch} />
+            </section>
+          )}
+          {unit.lawProcess && (
+            <section aria-labelledby="law-process-title" className="space-y-2">
+              <h4 id="law-process-title" className="font-bold text-ink">
+                Cómo se sanciona una ley
+              </h4>
+              <LawProcessView process={unit.lawProcess} branch={unit.branch} />
+            </section>
+          )}
+        </Card>
+      )}
+
+      {unit.procurementTimeline && (
+        <Card id="study-timeline" tabIndex={-1} aria-labelledby="timeline-title" className="scroll-mt-4 space-y-4">
+          <SectionTitle id="timeline-title" icon={<CalendarClock aria-hidden="true" className="h-5 w-5 text-publico" />}>
+            Ubicación temporal: etapas del procedimiento
+          </SectionTitle>
+          <ProcurementTimelineView phases={unit.procurementTimeline} />
+        </Card>
+      )}
 
       {(oralScript.length > 0 || keyPhrases.length > 0) && (
         <Card id="study-oral" tabIndex={-1} aria-labelledby="oral-title" className="scroll-mt-4 space-y-4">
@@ -221,6 +330,15 @@ export function StudyGuideView({ unitId, onSelectUnit, onPractice, onPracticeCon
           {tables.map((table) => (
             <ComparisonTableView key={table.title} table={table} />
           ))}
+        </Card>
+      )}
+
+      {unit.solvedExamples.length > 0 && (
+        <Card id="study-examples" tabIndex={-1} aria-labelledby="examples-title" className="scroll-mt-4 space-y-4">
+          <SectionTitle id="examples-title" icon={<Lightbulb aria-hidden="true" className="h-5 w-5 text-ok" />}>
+            Ejemplos resueltos
+          </SectionTitle>
+          <SolvedExamplesView examples={unit.solvedExamples} branch={unit.branch} />
         </Card>
       )}
 

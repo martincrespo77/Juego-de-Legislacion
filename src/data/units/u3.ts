@@ -74,6 +74,30 @@ export const unitU3: UnitMetadata = {
       question: '¿Qué son las astreintes?',
       answer: 'Condenas pecuniarias que fija el juez por cada día de retardo en cumplir un mandato judicial. Presionan al deudor sin reemplazar la obligación.',
     },
+    {
+      question: '¿Qué diferencia hay entre una obligación alternativa y una facultativa?',
+      answer: 'En la alternativa hay varias prestaciones y el deudor cumple con cualquiera. En la facultativa hay una sola prestación exigible; el deudor puede liberarse con otra prevista.',
+    },
+    {
+      question: '¿Qué efectos produce el pago?',
+      answer: 'Extingue la obligación, satisface al acreedor y libera al deudor.',
+    },
+    {
+      question: 'Nombrá los cuatro presupuestos de la responsabilidad civil.',
+      answer: 'Antijuridicidad, daño, relación causal y factor de atribución.',
+    },
+    {
+      question: '¿Qué incluye el daño patrimonial?',
+      answer: 'Daño emergente (lo que se perdió o gastó) y lucro cesante (la ganancia que se dejó de obtener).',
+    },
+    {
+      question: '¿Por qué el CCyCN dejó de hablar de delito y cuasidelito en la responsabilidad civil?',
+      answer: 'Porque esa terminología pertenece al derecho penal. En lo civil se habla de factores de atribución (culpa, dolo, riesgo).',
+    },
+    {
+      question: '¿Cuánto tiempo hay para reclamar daños?',
+      answer: '3 años, tanto en la órbita contractual como en la extracontractual.',
+    },
   ],
   oralScript: [
     {
@@ -418,6 +442,90 @@ export const unitU3: UnitMetadata = {
     'Las obligaciones son derechos personales. No hay obligación sin causa. El contrato es fuente de obligaciones (también la ley y los hechos).',
     'Enriquecimiento sin causa: por ejemplo, cuando te depositan dinero de más o por error.',
     'El CCyCN dejó de hablar de delito y cuasidelito en la responsabilidad civil: esa terminología es del derecho penal; en lo civil se habla de factores de atribución (culpa, dolo, riesgo).',
+  ],
+  conceptMap: {
+    caption: 'La obligación nace de una fuente (causa), se cumple con el pago y, si se incumple, abre la ejecución y la responsabilidad civil.',
+    rootLabel: 'Obligación',
+    rootDetail: 'el acreedor puede exigir al deudor una prestación y, si no cumple, obtenerla por la fuerza (art. 724)',
+    rootRelation: 'se estudia por',
+    branches: [
+      {
+        relation: 'son',
+        label: 'Elementos',
+        children: [
+          { label: 'Sujetos', detail: 'acreedor (activo) y deudor (pasivo)' },
+          { label: 'Objeto', detail: 'prestación de dar, hacer o no hacer' },
+          { label: 'Causa', detail: 'fuente: contrato, hecho ilícito, enriquecimiento sin causa…' },
+        ],
+      },
+      {
+        relation: 'puede ser',
+        label: 'Clasificación',
+        detail: 'según el objeto',
+        children: [
+          { label: 'Genérica / específica' },
+          { label: 'Divisible / indivisible' },
+          { label: 'Alternativa / facultativa' },
+        ],
+      },
+      {
+        relation: 'se logra por',
+        label: 'Cumplimiento',
+        children: [
+          { label: 'Pago', detail: 'extingue la deuda y libera al deudor' },
+          { label: 'Ejecución forzada', detail: 'embargo, subasta, astreintes, cumplimiento por un tercero' },
+        ],
+      },
+      {
+        relation: 'puede ser',
+        label: 'Incumplimiento',
+        children: [
+          { label: 'Imputable', detail: 'mora del deudor: responde por daños' },
+          { label: 'Inimputable', detail: 'caso fortuito, imposibilidad, imprevisión' },
+        ],
+      },
+      {
+        relation: 'incluye',
+        label: 'Garantías y extinción',
+        children: [
+          { label: 'Garantías', detail: 'fianza, prenda, hipoteca, fiducia, cláusula penal' },
+          { label: 'Extinción', detail: 'pago, novación, compensación, imposibilidad' },
+        ],
+      },
+      {
+        relation: 'requiere',
+        label: 'Responsabilidad civil',
+        detail: 'deber de no dañar a otro',
+        children: [
+          { label: 'Antijuridicidad' },
+          { label: 'Daño cierto' },
+          { label: 'Relación causal' },
+          { label: 'Factor de atribución', detail: 'subjetivo (culpa o dolo) u objetivo (riesgo)' },
+        ],
+      },
+    ],
+  },
+  solvedExamples: [
+    {
+      title: 'Accidente en obra',
+      situation: 'Desde un andamio cae una herramienta y lesiona a un peatón.',
+      solution: 'Responsabilidad extracontractual objetiva por actividad riesgosa: el peatón no prueba culpa. La empresa sólo se libera probando caso fortuito, hecho de un tercero o de la víctima. Reclama daño emergente (gastos médicos), lucro cesante (días sin trabajar) y daño moral. Plazo: 3 años. Puede haber, además, causa penal.',
+    },
+    {
+      title: 'Mora y caso fortuito',
+      situation: 'Un proveedor se atrasa en entregar un transformador; después una inundación lo destruye en su depósito.',
+      solution: 'Como ya estaba en mora, asume el riesgo aunque la pérdida sea por caso fortuito: debe indemnizar.',
+    },
+    {
+      title: 'Astreintes',
+      situation: 'Una sentencia ordena a una empresa retirar escombros de la vereda y no lo hace.',
+      solution: 'El juez fija una suma por cada día de retardo hasta que cumpla. Presiona sin reemplazar la obligación.',
+    },
+    {
+      title: 'Medios o resultado',
+      situation: 'Un ingeniero entrega un galpón con filtraciones; un abogado pierde un juicio pese a actuar bien.',
+      solution: 'El ingeniero responde: prometió un resultado (obra sin defectos). El abogado no, si empleó la diligencia debida.',
+    },
   ],
 };
 

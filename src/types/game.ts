@@ -128,6 +128,72 @@ export interface ComparisonTable {
   readonly rows: readonly (readonly string[])[];
 }
 
+/** Nodo de nivel 2 del mapa conceptual de una unidad. */
+export interface ConceptMapChild {
+  readonly label: string;
+  readonly detail?: string;
+}
+
+/** Nodo de nivel 1: `relation` es la etiqueta de la flecha que lo une con sus hijos. */
+export interface ConceptMapBranch {
+  readonly relation?: string;
+  readonly label: string;
+  readonly detail?: string;
+  readonly children: readonly ConceptMapChild[];
+}
+
+/** Mapa conceptual de 3 niveles del Plan de Estudio (raíz → nivel 1 → nivel 2). */
+export interface UnitConceptMap {
+  readonly caption: string;
+  readonly rootLabel: string;
+  readonly rootDetail?: string;
+  /** Etiqueta de la flecha que une la raíz con los nodos de nivel 1 (p. ej. «se apoya en»). */
+  readonly rootRelation?: string;
+  readonly branches: readonly ConceptMapBranch[];
+}
+
+export interface PyramidLevel {
+  readonly title: string;
+  readonly detail: string;
+}
+
+export interface LawProcessStep {
+  readonly title: string;
+  readonly detail: string;
+}
+
+export interface ProcurementStep {
+  readonly title: string;
+  readonly detail: string;
+  /** Plazo, porcentaje u obligatoriedad del paso (p. ej. «10% en 5 días»). */
+  readonly badge?: string;
+}
+
+export const PROCUREMENT_PHASE_NAMES = ['Preparatoria', 'Selección', 'Adjudicación', 'Ejecución'] as const;
+export type ProcurementPhaseName = (typeof PROCUREMENT_PHASE_NAMES)[number];
+
+export interface ProcurementPhase {
+  readonly name: ProcurementPhaseName;
+  readonly steps: readonly ProcurementStep[];
+}
+
+/** Ejemplo práctico resuelto: «Situación → Cómo se resuelve». */
+export interface SolvedExample {
+  readonly title: string;
+  readonly situation: string;
+  readonly solution: string;
+}
+
+export interface LawPyramid {
+  readonly levels: readonly PyramidLevel[];
+  readonly note: string;
+}
+
+export interface LawProcess {
+  readonly steps: readonly LawProcessStep[];
+  readonly note: string;
+}
+
 export interface UnitMetadata {
   readonly id: UnitId;
   readonly number: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
@@ -147,6 +213,13 @@ export interface UnitMetadata {
   readonly synopticCharts: readonly SynopticChart[];
   readonly comparisonTables: readonly ComparisonTable[];
   readonly classNotes: readonly string[];
+  /** Etapa 6 — Plan de Estudio: obligatorios en las 8 unidades. */
+  readonly conceptMap: UnitConceptMap;
+  readonly solvedExamples: readonly SolvedExample[];
+  /** Específicos de unidad: el validador exige pirámide y flujo de ley en U1 y la línea de tiempo en U5. */
+  readonly lawPyramid?: LawPyramid;
+  readonly lawProcess?: LawProcess;
+  readonly procurementTimeline?: readonly ProcurementPhase[];
 }
 
 export interface GlossaryItem {

@@ -69,6 +69,26 @@ export const unitU4: UnitMetadata = {
       question: '¿Cómo se ofrece la prueba en un juicio?',
       answer: 'La prueba documental se ofrece y se adjunta con la demanda; las demás se ofrecen y después se producen.',
     },
+    {
+      question: '¿Qué significa pacta sunt servanda?',
+      answer: 'Que lo pactado debe cumplirse: el contrato válido es ley para las partes.',
+    },
+    {
+      question: '¿Qué dos actos forman el consentimiento?',
+      answer: 'La oferta y la aceptación. La aceptación perfecciona el contrato.',
+    },
+    {
+      question: '¿Qué diferencia hay entre forma ad solemnitatem y ad probationem?',
+      answer: 'En la solemne la forma es requisito de validez; en la probatoria sólo sirve para probar el contrato, que existe igual.',
+    },
+    {
+      question: '¿Un juez puede cambiar el precio pactado en un contrato?',
+      answer: 'En principio no. Sólo si la ley lo autoriza a pedido de parte, o de oficio si se afecta el orden público.',
+    },
+    {
+      question: '¿La rescisión tiene efecto retroactivo?',
+      answer: 'No. Opera ex nunc, hacia el futuro. La resolución, en cambio, es retroactiva (ex tunc).',
+    },
   ],
   oralScript: [
     {
@@ -270,6 +290,83 @@ export const unitU4: UnitMetadata = {
     'Las pruebas documentales se ofrecen y se adjuntan con la demanda; las demás se ofrecen y luego se producen.',
     'Resolución: el contrato se disuelve. Nulidad: es como si nunca hubiese existido.',
     'Un catálogo general sin destinatario no es oferta: es sólo una invitación a ofertar.',
+  ],
+  conceptMap: {
+    caption: 'El contrato es un acto jurídico (U2) que crea obligaciones (U3). Sus principios explican por qué obliga; sus elementos, cuándo es válido.',
+    rootLabel: 'Contrato',
+    rootDetail: 'acto jurídico por el que dos o más partes consienten crear, regular, modificar, transferir o extinguir relaciones patrimoniales (art. 957)',
+    rootRelation: 'se estudia por',
+    branches: [
+      {
+        relation: 'son',
+        label: 'Principios',
+        children: [
+          { label: 'Autonomía de la voluntad', detail: 'libertad de celebrar y de configurar el contenido' },
+          { label: 'Buena fe', detail: 'al celebrar, interpretar y ejecutar' },
+          { label: 'Fuerza obligatoria', detail: 'pacta sunt servanda: ley entre las partes' },
+        ],
+      },
+      {
+        relation: 'son',
+        label: 'Elementos esenciales',
+        children: [
+          { label: 'Consentimiento', detail: 'oferta + aceptación' },
+          { label: 'Objeto', detail: 'lícito, posible, determinado o determinable' },
+          { label: 'Causa', detail: 'el por qué y para qué; debe ser lícita' },
+          { label: 'Forma', detail: 'sólo cuando la ley la exige' },
+        ],
+      },
+      {
+        relation: 'en pares',
+        label: 'Clasificación',
+        children: [
+          { label: 'Unilateral / bilateral' },
+          { label: 'Oneroso / gratuito' },
+          { label: 'Conmutativo / aleatorio' },
+          { label: 'Formal / no formal' },
+        ],
+      },
+      {
+        relation: 'permite',
+        label: 'Ante el incumplimiento',
+        children: [
+          { label: 'Pacto comisorio', detail: 'resolver el contrato' },
+          { label: 'Excepción de incumplimiento', detail: 'suspender mi prestación (art. 1031)' },
+        ],
+      },
+      {
+        relation: 'por',
+        label: 'Extinción',
+        children: [
+          { label: 'Cumplimiento', detail: 'modo normal' },
+          { label: 'Rescisión', detail: 'hacia el futuro (ex nunc)' },
+          { label: 'Resolución', detail: 'retroactiva (ex tunc)' },
+          { label: 'Nulidad', detail: 'defecto de origen' },
+        ],
+      },
+    ],
+  },
+  solvedExamples: [
+    {
+      title: '¿Hay oferta?',
+      situation: 'Un proveedor envía a una empresa un presupuesto con precio, cantidad y plazo de entrega; la empresa contesta “aceptamos”.',
+      solution: 'Sí: la oferta estaba dirigida a una persona determinada y tenía las precisiones necesarias. La aceptación perfeccionó el contrato. Un catálogo general sin destinatario sería sólo una invitación a ofertar.',
+    },
+    {
+      title: 'Excepción de incumplimiento',
+      situation: 'Compraventa de un compresor con pago contra entrega. El vendedor no entrega, pero reclama el precio.',
+      solution: 'El comprador puede suspender el pago hasta que el vendedor entregue u ofrezca entregar (art. 1031).',
+    },
+    {
+      title: 'Pacto comisorio',
+      situation: 'El comprador de un terreno en cuotas deja de pagar.',
+      solution: 'El vendedor puede resolver: con pacto tácito, intimando previamente; con pacto expreso, comunicando su decisión de resolver.',
+    },
+    {
+      title: 'Responsabilidad precontractual',
+      situation: 'Una empresa negocia durante meses una obra, hace que el contratista prepare estudios de suelo y corta las tratativas sin motivo.',
+      solution: 'Debe reparar el daño por violar la buena fe en las tratativas (arts. 990–993 CCyCN): gastos hechos por confiar en el contrato. Complemento',
+    },
   ],
 };
 

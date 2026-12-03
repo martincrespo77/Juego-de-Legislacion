@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, Info, X } from 'lucide-react';
+import { AlertTriangle, Info, RefreshCw, X } from 'lucide-react';
 import {
   buildSessionQuestions,
   finalizeSession,
@@ -15,6 +15,8 @@ import type { ActiveSession, AnswerRecord, SessionResult, TabId } from './app/se
 import { pendingMistakes } from './app/deck';
 import { useProfileStore } from './hooks/useProfileStore';
 import { useAudio } from './hooks/useAudio';
+import { useUpdateReady } from './hooks/useUpdateReady';
+import { reloadForUpdate } from './app/pwaUpdate';
 import { AudioProvider } from './audio/AudioProvider';
 import { HeaderHud } from './components/HeaderHud';
 import { CampaignDashboard } from './components/CampaignDashboard';
@@ -45,6 +47,8 @@ function AppShell() {
   const [screen, setScreen] = useState<Screen>({ kind: 'tab', tab: 'campaign' });
   const [studyUnit, setStudyUnit] = useState<UnitId>('U1');
   const [notice, setNotice] = useState<string | null>(null);
+  const updateReady = useUpdateReady();
+  const [updateDismissed, setUpdateDismissed] = useState(false);
   /** Pestaña a la que se quiere ir mientras hay una partida en curso (pide confirmación). */
   const [pendingTab, setPendingTab] = useState<TabId | null>(null);
   const sessionCounter = useRef(0);
@@ -146,6 +150,26 @@ function AppShell() {
       />
 
       <main id="contenido" className="mx-auto max-w-6xl space-y-4 px-4 py-5 sm:px-6 sm:py-6">
+        {updateReady && !updateDismissed && (
+          <div
+            role="status"
+            className="flex flex-wrap items-center gap-3 rounded-xl border border-inst bg-inst-soft px-4 py-3 text-sm font-semibold text-inst"
+          >
+            <RefreshCw aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span className="flex-1">Hay una nueva versión del juego lista. Recargá para ver el contenido actualizado.</span>
+            <Button size="sm" onClick={() => reloadForUpdate()} icon={<RefreshCw aria-hidden="true" className="h-4 w-4" />}>
+              Recargar ahora
+            </Button>
+            <button
+              type="button"
+              aria-label="Más tarde"
+              onClick={() => setUpdateDismissed(true)}
+              className="cursor-pointer rounded p-0.5 hover:bg-card"
+            >
+              <X aria-hidden="true" className="h-4 w-4" />
+            </button>
+          </div>
+        )}
         {pendingTab && screen.kind === 'game' && (
           <div
             role="alertdialog"
